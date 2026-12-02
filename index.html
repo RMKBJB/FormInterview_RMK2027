@@ -25,6 +25,233 @@
                 }
             }
         }
+
+        // ==============================================================
+        // 6. POP-UP PANDUAN DAFTAR PERTANYAAN INTERVIEW (3 PER INDIKATOR)
+        // ==============================================================
+        const BANK_PERTANYAAN_INTERVIEW = [
+            // --- 1. KOMPETENSI INTI ---
+            {
+                kategori: 'inti',
+                labelKategori: '1. Kompetensi Inti',
+                indikator: 'Strive for Excellence',
+                pertanyaan: [
+                    'Ceritakan pencapaian atau target kerja/kuliah tersulit yang pernah Anda tetapkan untuk diri sendiri, dan langkah konkret apa yang Anda ambil untuk melampauinya?',
+                    'Pernahkah Anda menemukan hasil pekerjaan yang sebenarnya sudah memenuhi standar minimum, tetapi Anda tetap memperbaikinya agar jauh lebih optimal? Apa alasannya?',
+                    'Bagaimana cara Anda menjaga kualitas dan ketelitian hasil kerja ketika menghadapi tenggat waktu yang sangat ketat atau tekanan tinggi?'
+                ]
+            },
+            {
+                kategori: 'inti',
+                labelKategori: '1. Kompetensi Inti',
+                indikator: 'Synergistic Collaboration',
+                pertanyaan: [
+                    'Ceritakan pengalaman saat Anda harus bekerja sama dengan rekan atau tim yang memiliki karakter atau gaya kerja yang sangat berbeda dengan Anda. Bagaimana Anda menyelaraskannya?',
+                    'Pernahkah terjadi perbedaan pendapat yang tajam di dalam tim Anda? Bagaimana peran Anda dalam menjembatani perbedaan tersebut hingga tercapai kesepakatan?',
+                    'Ceritakan situasi ketika rekan satu tim mengalami hambatan dalam menyelesaikan tugasnya. Apa yang Anda lakukan untuk membantu tanpa mengabaikan tanggung jawab Anda sendiri?'
+                ]
+            },
+            {
+                kategori: 'inti',
+                labelKategori: '1. Kompetensi Inti',
+                indikator: 'Stakeholder Orientation',
+                pertanyaan: [
+                    'Ceritakan pengalaman saat Anda menangani keluhan atau permintaan mendesak dari pihak eksternal/nasabah/rekan lintas unit. Bagaimana Anda memastikan kebutuhan mereka terpenuhi?',
+                    'Pernahkah Anda harus menolak permintaan pihak lain karena bertentangan dengan aturan atau keterbatasan sumber daya, namun tetap menjaga hubungan baik dengan mereka?',
+                    'Bagaimana cara Anda menggali kebutuhan pihak yang Anda layani sebelum mereka menyampaikannya secara eksplisit?'
+                ]
+            },
+            {
+                kategori: 'inti',
+                labelKategori: '1. Kompetensi Inti',
+                indikator: 'Driving Digital Innovation',
+                pertanyaan: [
+                    'Ceritakan pengalaman Anda memanfaatkan teknologi, aplikasi, atau cara kerja digital baru untuk mempercepat atau mempermudah proses kerja yang sebelumnya manual.',
+                    'Ketika diperkenalkan pada sistem atau perangkat digital baru yang belum Anda kuasai, bagaimana langkah Anda beradaptasi dan mempelajarinya?',
+                    'Menurut Anda, proses kerja konvensional apa di bidang yang Anda lamar saat ini yang paling potensial untuk didigitalisasi, dan seperti apa gambaran idenya?'
+                ]
+            },
+            {
+                kategori: 'inti',
+                labelKategori: '1. Kompetensi Inti',
+                indikator: 'Analytical Problem Solving & Planning',
+                pertanyaan: [
+                    'Ceritakan sebuah masalah kompleks yang pernah Anda hadapi. Data atau fakta apa saja yang Anda kumpulkan untuk menemukan akar penyebab masalah tersebut?',
+                    'Pernahkah rencana kerja yang sudah Anda susun rapi tiba-tiba terganggu oleh kendala tak terduga di tengah jalan? Bagaimana Anda menyusun rencana cadangan?',
+                    'Ketika dihadapkan pada beberapa pekerjaan penting dalam waktu bersamaan, bagaimana metode Anda menentukan skala prioritas dan membagi waktu?'
+                ]
+            },
+
+            // --- 2. PENILAIAN SASARAN JABATAN ---
+            {
+                kategori: 'sasaran',
+                labelKategori: '2. Sasaran Jabatan',
+                indikator: 'Organizational & Product Knowledge',
+                pertanyaan: [
+                    'Apa yang Anda ketahui mengenai profil, layanan utama, serta posisi bank bjb dibandingkan perbankan lainnya saat ini?',
+                    'Mengapa Anda tertarik melamar pada program dan posisi ini, serta kontribusi spesifik apa yang dapat Anda berikan pada 3–6 bulan pertama?',
+                    'Menurut pengamatan Anda, tantangan terbesar apa yang sedang dihadapi industri perbankan saat ini dan bagaimana peran posisi yang Anda lamar dalam menjawabnya?'
+                ]
+            },
+            {
+                kategori: 'sasaran',
+                labelKategori: '2. Sasaran Jabatan',
+                indikator: 'Risk & Regulation Awareness',
+                pertanyaan: [
+                    'Dalam dunia perbankan, kepatuhan terhadap SOP sangat ketat. Ceritakan pengalaman Anda saat berada di situasi yang menggoda untuk mengambil jalan pintas demi kecepatan, namun berisiko melanggar aturan.',
+                    'Bagaimana cara Anda meminimalkan potensi human error atau kesalahan administratif dalam pekerjaan sehari-hari?',
+                    'Jika Anda melihat rekan kerja melakukan kelalaian prosedur yang berpotensi menimbulkan risiko operasional atau reputasi, langkah apa yang akan Anda ambil?'
+                ]
+            },
+            {
+                kategori: 'sasaran',
+                labelKategori: '2. Sasaran Jabatan',
+                indikator: 'Communication Skill',
+                pertanyaan: [
+                    'Ceritakan pengalaman Anda saat harus menjelaskan informasi teknis atau aturan yang rumit kepada orang awam agar mudah dipahami.',
+                    'Pernahkah terjadi kesalahpahaman akibat komunikasi yang kurang jelas dalam pekerjaan atau organisasi Anda? Bagaimana Anda memperbaikinya?',
+                    'Bagaimana Anda menyesuaikan gaya penyampaian saat berkomunikasi dengan atasan, rekan sejawat, dan nasabah/klien?'
+                ]
+            },
+            {
+                kategori: 'sasaran',
+                labelKategori: '2. Sasaran Jabatan',
+                indikator: 'Technology Savvy',
+                pertanyaan: [
+                    'Perangkat lunak atau aplikasi produktivitas apa saja (seperti Excel tingkat lanjut, pengolahan data, atau sistem digital lainnya) yang paling sering Anda gunakan dan sejauh mana penguasaan Anda?',
+                    'Ceritakan pengalaman saat Anda mengalami kendala teknis pada perangkat atau aplikasi kerja saat sedang dibutuhkan segera. Bagaimana Anda mengatasinya?',
+                    'Bagaimana kebiasaan Anda menjaga keamanan data dan informasi digital (seperti kerahasiaan akun, kata sandi, dan dokumen penting) dalam aktivitas sehari-hari?'
+                ]
+            },
+
+            // --- 3. PENILAIAN LAINNYA ---
+            {
+                kategori: 'lainnya',
+                labelKategori: '3. Penilaian Lainnya',
+                indikator: 'Personality',
+                pertanyaan: [
+                    'Ceritakan kegagalan atau kritik paling berkesan yang pernah Anda terima. Bagaimana reaksi pertama Anda dan perubahan apa yang Anda lakukan setelahnya?',
+                    'Situasi kerja seperti apa yang paling membuat Anda merasa bersemangat, dan situasi seperti apa yang biasanya menurunkan motivasi Anda?',
+                    'Ketika menghadapi perubahan aturan atau lingkungan baru secara mendadak, berapa lama waktu yang Anda butuhkan untuk menyesuaikan diri dan bagaimana caranya?'
+                ]
+            },
+            {
+                kategori: 'lainnya',
+                labelKategori: '3. Penilaian Lainnya',
+                indikator: 'Penampilan',
+                pertanyaan: [
+                    'Bagaimana pemahaman Anda mengenai standar kerapian, etika berbusana, dan sikap profesional (grooming) dalam mewakili citra institusi perbankan?',
+                    'Posisi ini menuntut kesiapan tampil prima dan sigap di hadapan nasabah maupun rekan kerja sepanjang jam operasional. Bagaimana Anda menjaga stamina dan pembawaan diri?',
+                    '[Observasi Interviewer] Amati kesesuaian busana, postur tubuh, kontak mata, ekspresi wajah, serta ketenangan bahasa tubuh kandidat selama sesi wawancara berlangsung.'
+                ]
+            },
+            {
+                kategori: 'lainnya',
+                labelKategori: '3. Penilaian Lainnya',
+                indikator: 'Catatan Perilaku & Finansial',
+                pertanyaan: [
+                    'Bagaimana cara Anda mengelola keuangan pribadi sehari-hari agar pengeluaran tetap terkendali dan terhindar dari kewajiban finansial yang bermasalah?',
+                    'Apakah Anda memiliki catatan atau tanggungan pinjaman aktif (termasuk kartu kredit, KTA, atau layanan paylater), dan bagaimana kedisiplinan pembayarannya selama ini?',
+                    'Dalam pekerjaan yang berkaitan dengan pengelolaan dana, data nasabah, dan kepercayaan publik, bagaimana prinsip integritas pribadi yang Anda pegang?'
+                ]
+            }
+        ];
+
+        let activeTabPertanyaan = 'all';
+
+        function bukaModalPanduanPertanyaan() {
+            const modal = document.getElementById('modalPanduanPertanyaan');
+            modal.classList.remove('hidden');
+            renderDaftarPertanyaan();
+        }
+
+        function tutupModalPanduanPertanyaan() {
+            document.getElementById('modalPanduanPertanyaan').classList.add('hidden');
+        }
+
+        function pilihTabPertanyaan(tab) {
+            activeTabPertanyaan = tab;
+            document.querySelectorAll('#tabKategoriPertanyaan .tab-pq').forEach(btn => {
+                if (btn.dataset.tab === tab) {
+                    btn.className = 'tab-pq px-3 py-1.5 rounded-xl text-[12px] font-semibold bg-apple-blue text-white shadow-sm transition-all';
+                } else {
+                    btn.className = 'tab-pq px-3 py-1.5 rounded-xl text-[12px] font-semibold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200/70 transition-all';
+                }
+            });
+            renderDaftarPertanyaan();
+        }
+
+        function resetSearchPertanyaan() {
+            const input = document.getElementById('searchPanduanPertanyaan');
+            input.value = '';
+            renderDaftarPertanyaan();
+            input.focus();
+        }
+
+        function renderDaftarPertanyaan() {
+            const container = document.getElementById('containerDaftarPertanyaan');
+            const searchInput = document.getElementById('searchPanduanPertanyaan');
+            const btnReset = document.getElementById('btnResetSearchPertanyaan');
+            const keyword = (searchInput.value || '').trim().toLowerCase();
+
+            if (keyword.length > 0) {
+                btnReset.classList.remove('hidden');
+            } else {
+                btnReset.classList.add('hidden');
+            }
+
+            const filtered = BANK_PERTANYAAN_INTERVIEW.filter(item => {
+                const matchTab = activeTabPertanyaan === 'all' || item.kategori === activeTabPertanyaan;
+                if (!matchTab) return false;
+                if (!keyword) return true;
+                const matchTitle = item.indikator.toLowerCase().includes(keyword) || item.labelKategori.toLowerCase().includes(keyword);
+                const matchQ = item.pertanyaan.some(q => q.toLowerCase().includes(keyword));
+                return matchTitle || matchQ;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-10 px-4 rounded-2xl bg-slate-50 border border-dashed border-slate-200">
+                        <p class="text-[14px] font-semibold text-slate-700 mb-1">Pertanyaan tidak ditemukan</p>
+                        <p class="text-[12px] text-slate-500">Coba kata kunci lain atau pilih tab kategori "Semua (12)".</p>
+                    </div>`;
+                return;
+            }
+
+            const badgeColorMap = {
+                inti: 'bg-indigo-500/10 text-indigo-700 border-indigo-200/70',
+                sasaran: 'bg-apple-blue/10 text-apple-blue border-blue-200/70',
+                lainnya: 'bg-emerald-500/10 text-emerald-700 border-emerald-200/70'
+            };
+
+            container.innerHTML = filtered.map((item, idx) => `
+                <div class="rounded-2xl bg-white border border-slate-200/80 p-4 shadow-[0_2px_10px_rgba(0,0,0,0.02)]">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-slate-100">
+                        <h4 class="text-[14px] font-bold text-slate-900">${item.indikator}</h4>
+                        <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${badgeColorMap[item.kategori]}">
+                            ${item.labelKategori}
+                        </span>
+                    </div>
+                    <ol class="space-y-2 text-[13px] text-slate-700 leading-relaxed">
+                        ${item.pertanyaan.map((q, qIdx) => `
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-5 h-5 shrink-0 rounded-full bg-slate-100 text-slate-700 font-bold text-[11px] flex items-center justify-center mt-0.5">${qIdx + 1}</span>
+                                <span>${q}</span>
+                            </li>
+                        `).join('')}
+                    </ol>
+                </div>
+            `).join('');
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                const modalPq = document.getElementById('modalPanduanPertanyaan');
+                if (modalPq && !modalPq.classList.contains('hidden')) {
+                    tutupModalPanduanPertanyaan();
+                }
+            }
+        });
     </script>
     <style>
         @keyframes blob {
@@ -178,7 +405,6 @@
                         
                         <div class="relative mb-3.5">
                             <div id="ktpPreview" class="w-56 h-36 bg-white/55 backdrop-blur-lg border border-white/80 shadow-sm rounded-2xl flex items-center justify-center overflow-hidden text-slate-400 text-center text-[11px] relative">
-                                <!-- Panduan visual tata letak e-KTP sebelum foto diunggah -->
                                 <div class="w-full h-full p-2.5 flex flex-col justify-between">
                                     <div class="text-[9px] font-bold tracking-wider text-slate-400 uppercase border-b border-dashed border-slate-300 pb-1">
                                         Posisikan e-KTP Sejajar Bingkai
@@ -262,7 +488,7 @@
                 </div>
                 
                 <div class="space-y-5">
-                    <!-- KOLOM BARU: NIK (16 DIGIT) -->
+                    <!-- KOLOM NIK (16 DIGIT) -->
                     <div>
                         <div class="flex items-center justify-between mb-2 ml-1 mr-1">
                             <label for="nik" class="block text-[14px] font-medium text-slate-700">NIK (Nomor Induk Kependudukan)</label>
@@ -399,13 +625,18 @@
                 </div>
             </div>
 
-            <!-- BAGIAN 3: PENILAIAN INTERVIEW (GUIDANCE MINIMALIS + GROUPED LIST + SKALA 0-5) -->
+            <!-- BAGIAN 3: PENILAIAN INTERVIEW -->
             <div class="bg-white/40 backdrop-blur-2xl rounded-[2rem] shadow-[0_8px_32px_rgba(0,0,0,0.04)] border border-white/60 p-6 md:p-8 space-y-7">
-                <div>
+                <div class="flex flex-wrap items-center justify-between gap-3">
                     <h2 class="text-[17px] font-bold text-slate-800 tracking-tight flex items-center gap-2">
                         <span class="w-8 h-8 rounded-full bg-white/50 shadow-sm flex items-center justify-center text-apple-blue">3</span> 
                         Penilaian Interview
                     </h2>
+                    <button type="button" onclick="bukaModalPanduanPertanyaan()"
+                        class="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-apple-blue/10 hover:bg-apple-blue text-apple-blue hover:text-white border border-apple-blue/25 text-[12px] font-bold shadow-sm transition-all cursor-pointer">
+                        <span>📋</span>
+                        <span>Panduan Pertanyaan</span>
+                    </button>
                 </div>
 
                 <!-- GUIDANCE / DEFINISI UMUM SKORING -->
@@ -460,19 +691,22 @@
                     </div>
                 </div>
 
-                <!-- SUB PENILAIAN 1: KOMPETENSI INTI (BOBOT 35%) -->
-                <div class="space-y-2.5">
+                <!-- SUB PENILAIAN 1: KOMPETENSI INTI (OUTPUT KUALIFIKASI LEVEL TERPISAH) -->
+                <div class="space-y-3">
                     <div class="flex flex-wrap items-center justify-between gap-2 px-1">
                         <div>
                             <h3 class="text-[15px] font-bold text-slate-900">1. Kompetensi Inti</h3>
                             <p class="text-[11px] text-slate-500">0 Tidak Teramati · 1 Basic · 2 Primary · 3 Intermediate · 4 Advance · 5 Expert</p>
                         </div>
                         <div class="flex items-center gap-1.5">
-                            <span class="text-[11px] font-semibold text-apple-blue bg-apple-blue/10 px-2.5 py-0.5 rounded-full">35%</span>
-                            <span id="badge_sub1" class="text-[12px] font-mono font-bold text-slate-700 bg-white/70 border border-white/80 px-2.5 py-0.5 rounded-full">0.00</span>
+                            <span class="text-[11px] font-semibold text-indigo-700 bg-indigo-500/10 px-2.5 py-0.5 rounded-full">Pemetaan Level</span>
+                            <span id="badge_sub1_count" class="text-[12px] font-mono font-bold text-slate-700 bg-white/70 border border-white/80 px-2.5 py-0.5 rounded-full">0/5</span>
                         </div>
                     </div>
-                    <input type="hidden" id="skor_kompetensi_inti" name="skor_kompetensi_inti" value="0.00">
+
+                    <!-- Hidden inputs untuk dikirim ke Google Sheets -->
+                    <input type="hidden" id="kualifikasi_kompetensi_inti" name="kualifikasi_kompetensi_inti" value="">
+                    <input type="hidden" id="detail_kompetensi_inti" name="detail_kompetensi_inti" value="">
 
                     <div class="bg-white/40 backdrop-blur-md rounded-2xl border border-white/70 divide-y divide-white/60 overflow-hidden shadow-sm">
                         <div class="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 hover:bg-white/30 transition-colors">
@@ -535,9 +769,28 @@
                             </div>
                         </div>
                     </div>
+
+                    <!-- OUTPUT OTOMATIS KUALIFIKASI KOMPETENSI INTI KANDIDAT -->
+                    <div id="kompetensi_inti_result_card" class="rounded-2xl border border-white/80 bg-white/55 backdrop-blur-md p-4 transition-all duration-300 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                            <div class="flex items-center gap-2">
+                                <span id="ki_badge_icon" class="w-6 h-6 shrink-0 rounded-full bg-slate-500/15 text-slate-600 flex items-center justify-center text-[12px] font-bold">★</span>
+                                <span class="text-[12px] font-bold uppercase tracking-wider text-slate-500">Hasil Pemetaan Kompetensi Inti Kandidat</span>
+                            </div>
+                            <span id="ki_dominan_tag" class="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-full bg-white/80 border border-white text-slate-600">
+                                Terisi 0 dari 5 indikator
+                            </span>
+                        </div>
+                        <p id="ki_kualifikasi_label" class="text-[16px] font-bold text-slate-700 pl-8">
+                            Lengkapi seluruh 5 indikator Kompetensi Inti di atas
+                        </p>
+                        <p id="ki_kualifikasi_desc" class="text-[12px] text-slate-500 pl-8 mt-0.5">
+                            Sistem akan otomatis menentukan kualifikasi level kandidat (Staff, Officer, Manager, Group Head, atau Pejabat Eksekutif).
+                        </p>
+                    </div>
                 </div>
 
-                <!-- SUB PENILAIAN 2: PENILAIAN SASARAN JABATAN (BOBOT 35%) -->
+                <!-- SUB PENILAIAN 2: PENILAIAN SASARAN JABATAN (BOBOT 70%) -->
                 <div class="space-y-2.5">
                     <div class="flex flex-wrap items-center justify-between gap-2 px-1">
                         <div>
@@ -545,7 +798,7 @@
                             <p class="text-[11px] text-slate-500">0 Tidak Teramati · 1 Basic · 2 Primary · 3 Intermediate · 4 Advance · 5 Expert</p>
                         </div>
                         <div class="flex items-center gap-1.5">
-                            <span class="text-[11px] font-semibold text-apple-blue bg-apple-blue/10 px-2.5 py-0.5 rounded-full">35%</span>
+                            <span class="text-[11px] font-semibold text-apple-blue bg-apple-blue/10 px-2.5 py-0.5 rounded-full">70%</span>
                             <span id="badge_sub2" class="text-[12px] font-mono font-bold text-slate-700 bg-white/70 border border-white/80 px-2.5 py-0.5 rounded-full">0.00</span>
                         </div>
                     </div>
@@ -684,15 +937,22 @@
                 </h2>
                 
                 <div class="space-y-5">
+                    <!-- Ringkasan Kualifikasi Kompetensi Inti (Terpisah dari Skor Terbobot) -->
+                    <div>
+                        <label for="ringkasan_kompetensi_inti" class="block text-[14px] font-medium text-slate-700 mb-2 ml-1">Kualifikasi Kompetensi Inti (Pemetaan Level)</label>
+                        <input type="text" id="ringkasan_kompetensi_inti" readonly placeholder="Terisi otomatis dari Sub-Penilaian 1..."
+                            class="w-full px-4 py-3.5 rounded-2xl border border-white/40 bg-white/30 backdrop-blur-lg text-indigo-700 font-bold cursor-not-allowed outline-none text-center text-[15px] shadow-sm">
+                    </div>
+
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
                         <div>
-                            <label for="skor_akhir" class="block text-[14px] font-medium text-slate-700 mb-2 ml-1">Total Skor Terbobot</label>
+                            <label for="skor_akhir" class="block text-[14px] font-medium text-slate-700 mb-2 ml-1">Skor Terbobot (70% + 30%)</label>
                             <input type="text" id="skor_akhir" name="skor_akhir" readonly value="0.00"
                                 class="w-full px-4 py-4 rounded-2xl border border-white/40 bg-white/30 backdrop-blur-lg text-slate-800 font-mono font-bold cursor-not-allowed outline-none text-center text-[16px] shadow-sm">
                         </div>
                         <div class="md:col-span-2">
                             <label for="hasil_akhir" class="block text-[14px] font-medium text-slate-700 mb-2 ml-1">Sistem Rekomendasi</label>
-                            <input type="text" id="hasil_akhir" name="hasil_akhir" readonly placeholder="Terisi berdasarkan penilaian..."
+                            <input type="text" id="hasil_akhir" name="hasil_akhir" readonly placeholder="Terisi berdasarkan penilaian 2 & 3..."
                                 class="w-full px-4 py-4 rounded-2xl border border-white/40 bg-white/30 backdrop-blur-lg text-apple-blue font-bold cursor-not-allowed outline-none text-center text-[16px] shadow-sm">
                         </div>
                     </div>
@@ -813,14 +1073,86 @@
         </form>
     </div>
 
+    <!-- MODAL POP-UP PANDUAN PERTANYAAN INTERVIEW -->
+    <div id="modalPanduanPertanyaan" onclick="if(event.target === this) tutupModalPanduanPertanyaan()"
+        class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/35 backdrop-blur-md p-3 sm:p-5 transition-all">
+        <div class="bg-white/90 backdrop-blur-2xl border border-white rounded-[2rem] shadow-[0_24px_60px_rgba(0,0,0,0.18)] w-full max-w-2xl max-h-[88vh] flex flex-col overflow-hidden">
+            
+            <!-- Header Modal -->
+            <div class="px-5 sm:px-6 pt-5 pb-3.5 border-b border-slate-200/70 flex items-center justify-between gap-3 shrink-0">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-xl bg-apple-blue/10 text-apple-blue flex items-center justify-center text-[14px]">📋</span>
+                        <h3 class="text-[17px] font-bold text-slate-900 tracking-tight">Panduan Pertanyaan Interview</h3>
+                    </div>
+                    <p class="text-[12px] text-slate-500 mt-0.5 pl-9">3 referensi pertanyaan STAR / observasi untuk setiap indikator penilaian</p>
+                </div>
+                <button type="button" onclick="tutupModalPanduanPertanyaan()" title="Tutup Panduan"
+                    class="w-8 h-8 rounded-full bg-slate-200/70 hover:bg-rose-500 text-slate-600 hover:text-white font-bold flex items-center justify-center transition-colors shrink-0">
+                    ✕
+                </button>
+            </div>
+
+            <!-- Search Bar & Filter Tab Kategori -->
+            <div class="px-5 sm:px-6 py-3 bg-slate-50/70 border-b border-slate-200/60 space-y-2.5 shrink-0">
+                <div class="relative">
+                    <input type="text" id="searchPanduanPertanyaan" oninput="renderDaftarPertanyaan()"
+                        placeholder="Cari indikator atau kata kunci pertanyaan (misal: Risk, Digital, Konflik)..."
+                        class="w-full pl-9 pr-9 py-2 rounded-xl border border-slate-200/90 bg-white focus:ring-2 focus:ring-apple-blue/30 focus:border-apple-blue outline-none text-[13px] text-slate-800 placeholder-slate-400">
+                    <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                    <button type="button" id="btnResetSearchPertanyaan" onclick="resetSearchPertanyaan()"
+                        class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] font-bold text-slate-400 hover:text-slate-700 px-1.5">
+                        ✕
+                    </button>
+                </div>
+
+                <!-- Tab Navigasi Kategori -->
+                <div class="flex flex-wrap gap-1.5" id="tabKategoriPertanyaan">
+                    <button type="button" data-tab="all" onclick="pilihTabPertanyaan('all')"
+                        class="tab-pq px-3 py-1.5 rounded-xl text-[12px] font-semibold bg-apple-blue text-white shadow-sm transition-all">
+                        Semua (12)
+                    </button>
+                    <button type="button" data-tab="inti" onclick="pilihTabPertanyaan('inti')"
+                        class="tab-pq px-3 py-1.5 rounded-xl text-[12px] font-semibold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200/70 transition-all">
+                        1. Kompetensi Inti (5)
+                    </button>
+                    <button type="button" data-tab="sasaran" onclick="pilihTabPertanyaan('sasaran')"
+                        class="tab-pq px-3 py-1.5 rounded-xl text-[12px] font-semibold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200/70 transition-all">
+                        2. Sasaran Jabatan (4)
+                    </button>
+                    <button type="button" data-tab="lainnya" onclick="pilihTabPertanyaan('lainnya')"
+                        class="tab-pq px-3 py-1.5 rounded-xl text-[12px] font-semibold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200/70 transition-all">
+                        3. Penilaian Lainnya (3)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Konten Daftar Pertanyaan Scrollable -->
+            <div id="containerDaftarPertanyaan" class="p-5 sm:p-6 overflow-y-auto space-y-4 flex-1">
+                <!-- Diisi otomatis via JavaScript -->
+            </div>
+
+            <!-- Footer Modal -->
+            <div class="px-5 sm:px-6 py-3 border-t border-slate-200/70 bg-white/80 flex items-center justify-between gap-2 shrink-0">
+                <span class="text-[11px] text-slate-500">Tip: Tekan <kbd class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-300 font-mono text-[10px]">ESC</kbd> atau klik luar area untuk kembali mengisi skor</span>
+                <button type="button" onclick="tutupModalPanduanPertanyaan()"
+                    class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-[12px] font-bold transition-colors">
+                    Tutup Panduan
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- MODAL KAMERA TERPANDU KHUSUS FOTO e-KTP PRESISI -->
     <div id="modalKameraKtp" class="hidden fixed inset-0 z-50 flex flex-col justify-between bg-slate-950 text-white p-4">
-        <div class="flex items-center justify-between max-w-2xl mx-auto w-full pt-1">
-            <div>
-                <h3 class="text-[16px] font-bold tracking-tight">Pindai e-KTP Presisi</h3>
-                <p class="text-[12px] text-slate-300">Posisikan kartu tepat di dalam bingkai pemandu</p>
+        <div class="flex items-center justify-between max-w-2xl mx-auto w-full pt-1 gap-2">
+            <div class="min-w-0">
+                <h3 class="text-[15px] sm:text-[16px] font-bold tracking-tight truncate">Pindai e-KTP Presisi</h3>
+                <p class="text-[11px] sm:text-[12px] text-slate-300 truncate">Sejajarkan kartu tepat di tengah bingkai</p>
             </div>
-            <button type="button" onclick="tutupKameraKtp()" class="px-3.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-[13px] font-semibold">
+            <button type="button" onclick="tutupKameraKtp()" class="shrink-0 px-3.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-[13px] font-semibold">
                 Tutup ✕
             </button>
         </div>
@@ -830,37 +1162,38 @@
             <video id="videoKtpStream" autoplay playsinline muted class="w-full h-full object-cover"></video>
             
             <!-- Frame Guide Overlay -->
-            <div id="ktpFrameGuide" class="relative w-[88%] max-w-[440px] aspect-[1.586/1] rounded-2xl border-2 border-white shadow-[0_0_0_9999px_rgba(2,6,23,0.62)] pointer-events-none flex flex-col justify-between p-3.5">
-                <!-- Sudut Presisi -->
-                <div class="flex justify-between items-start">
-                    <span class="text-[10px] font-bold uppercase tracking-wider bg-apple-blue/90 text-white px-2 py-0.5 rounded">Provinsi / Kab / Kota</span>
-                    <span class="text-[10px] font-semibold text-white/80 bg-black/40 px-2 py-0.5 rounded">e-KTP Indonesia</span>
+            <div id="ktpFrameGuide" class="relative w-[86%] max-w-[340px] sm:max-w-[440px] aspect-[1.586/1] rounded-2xl border-2 border-white shadow-[0_0_0_9999px_rgba(2,6,23,0.65)] pointer-events-none flex flex-col justify-between p-2.5 sm:p-3.5">
+                <div class="flex items-center justify-between gap-1">
+                    <span class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-apple-blue/90 text-white px-2 py-0.5 rounded truncate">
+                        Kab / Kota e-KTP
+                    </span>
+                    <span class="text-[9px] sm:text-[10px] font-semibold text-white/85 bg-black/45 px-2 py-0.5 rounded shrink-0">
+                        16:10 / KTP
+                    </span>
                 </div>
 
-                <!-- Area Tengah: Panduan NIK & Pas Foto -->
-                <div class="flex items-center justify-between gap-3 my-auto">
-                    <div class="flex-1 space-y-2">
-                        <div class="border border-dashed border-amber-300/90 bg-amber-400/15 rounded-lg px-2.5 py-1 text-[11px] font-mono font-bold text-amber-200">
-                            Area NIK (16 Digit)
+                <div class="flex items-center justify-between gap-2 my-auto">
+                    <div class="flex-1 min-w-0 space-y-1.5">
+                        <div class="border border-dashed border-amber-300/90 bg-amber-400/15 rounded-lg px-2 py-1 text-[10px] sm:text-[11px] font-mono font-bold text-amber-200 truncate">
+                            NIK (16 Digit)
                         </div>
-                        <div class="border border-dashed border-white/50 bg-white/10 rounded-lg px-2.5 py-1 text-[10px] text-white/85">
-                            Area Nama, Tgl Lahir & Jenis Kelamin
+                        <div class="border border-dashed border-white/50 bg-white/10 rounded-lg px-2 py-1 text-[9px] sm:text-[10px] text-white/85 truncate">
+                            Nama, Tgl Lahir & JK
                         </div>
                     </div>
-                    <div class="w-[24%] aspect-[3/4] border-2 border-dashed border-emerald-300/90 bg-emerald-400/10 rounded-xl flex items-center justify-center text-center text-[10px] font-semibold text-emerald-200 p-1">
-                        Pas Foto KTP
+                    <div class="w-14 sm:w-20 aspect-[3/4] shrink-0 border-2 border-dashed border-emerald-300/90 bg-emerald-400/10 rounded-xl flex items-center justify-center text-center text-[9px] sm:text-[10px] font-semibold text-emerald-200 p-1 leading-tight">
+                        Pas Foto
                     </div>
                 </div>
 
-                <div class="text-center text-[11px] font-medium text-white/90 bg-black/45 rounded-lg py-1 px-2">
-                    Pastikan tulisan NIK & Nama tajam serta tidak silau pantulan cahaya
+                <div class="text-center text-[9px] sm:text-[11px] font-medium text-white/90 bg-black/50 rounded-lg py-1 px-2 truncate">
+                    Hindari pantulan cahaya & pastikan teks tajam
                 </div>
             </div>
         </div>
 
-        <!-- Kontrol Jepret -->
-        <div class="max-w-2xl mx-auto w-full pb-2 flex items-center justify-center gap-4">
-            <button type="button" onclick="jepretDariKameraKtp()"
+        <div class="max-w-2xl mx-auto w-full pb-2 flex items-center justify-center">
+            <button type="button" id="btnJepretKtp" onclick="jepretDariKameraKtp()"
                 class="w-full max-w-xs py-3.5 px-6 rounded-2xl bg-apple-blue hover:bg-apple-blueHover text-white font-bold text-[15px] shadow-lg flex items-center justify-center gap-2 transition-all">
                 📸 Ambil Foto & Pindai OCR
             </button>
@@ -1089,575 +1422,322 @@
         inputBerat.addEventListener('change', hitungPosturDanIMT);
 
         // ==============================================================
-        // 1. PERHITUNGAN SKOR BERBOBOT (SKALA 0–5 | 35% + 35% + 30%)
+        // 1. PEMETAAN KUALIFIKASI KOMPETENSI INTI & SKOR SUB 2 (70%) + SUB 3 (30%)
         // ==============================================================
+        const LEVEL_JABATAN_MAP = {
+            1: 'Level Staff',
+            2: 'Level Officer',
+            3: 'Level Manager',
+            4: 'Level Group Head',
+            5: 'Level Pejabat Eksekutif'
+        };
+
+        function evaluasiKompetensiInti(scores) {
+            const freq = { 0: 0, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+            scores.forEach(s => { freq[s] = (freq[s] || 0) + 1; });
+
+            let dominantLevel = 0;
+            let maxCount = -1;
+            for (let lvl = 0; lvl <= 5; lvl++) {
+                if (freq[lvl] >= maxCount) {
+                    maxCount = freq[lvl];
+                    dominantLevel = lvl;
+                }
+            }
+
+            if (dominantLevel === 0) {
+                const positiveScores = scores.filter(s => s > 0);
+                if (positiveScores.length === 0) {
+                    return {
+                        kualifikasi: 'Belum Teramati (Semua Level 0)',
+                        status: 'catatan',
+                        dominantLevel: 0,
+                        keterangan: 'Seluruh 5 indikator Kompetensi Inti berada di level 0 (Tidak Teramati).'
+                    };
+                }
+                return {
+                    kualifikasi: 'Level Staff dengan Catatan',
+                    status: 'catatan',
+                    dominantLevel: 0,
+                    keterangan: `Dominan kompetensi belum teramati (Level 0) dengan rincian skor [${scores.join(', ')}].`
+                };
+            }
+
+            const baseTitle = LEVEL_JABATAN_MAP[dominantLevel];
+            const hasAbove = scores.some(s => s > dominantLevel);
+            const hasBelow = scores.some(s => s < dominantLevel);
+
+            if (!hasAbove && !hasBelow) {
+                return {
+                    kualifikasi: baseTitle,
+                    status: 'exact',
+                    dominantLevel,
+                    keterangan: `Seluruh 5 indikator kompetensi berada tepat di Level ${dominantLevel}.`
+                };
+            }
+
+            if (hasBelow && !hasAbove) {
+                return {
+                    kualifikasi: `${baseTitle} dengan Catatan`,
+                    status: 'catatan',
+                    dominantLevel,
+                    keterangan: `Kompetensi dominan di Level ${dominantLevel}, namun terdapat indikator di bawah Level ${dominantLevel} [${scores.join(', ')}].`
+                };
+            }
+
+            if (hasAbove && !hasBelow) {
+                return {
+                    kualifikasi: `${baseTitle} Berpengalaman`,
+                    status: 'berpengalaman',
+                    dominantLevel,
+                    keterangan: `Kompetensi dominan di Level ${dominantLevel} dan terdapat indikator di atas Level ${dominantLevel} [${scores.join(', ')}].`
+                };
+            }
+
+            return {
+                kualifikasi: `${baseTitle} Berpengalaman dengan Catatan`,
+                status: 'catatan',
+                dominantLevel,
+                keterangan: `Kompetensi dominan di Level ${dominantLevel}, terdapat indikator di atas maupun di bawah Level ${dominantLevel} [${scores.join(', ')}].`
+            };
+        }
+
         function hitungSkor() {
             const sub1Names = ['skala_strive_excellence', 'skala_synergistic_collab', 'skala_stakeholder_orient', 'skala_digital_innovation', 'skala_analytical_planning'];
             const sub2Names = ['skala_org_product', 'skala_risk_regulation', 'skala_communication', 'skala_tech_savvy'];
             const sub3Names = ['skala_personality', 'skala_penampilan', 'skala_perilaku_finansial'];
 
-            let sum1 = 0, count1 = 0;
-            sub1Names.forEach(name => { const c = document.querySelector(`input[name="${name}"]:checked`); if (c) { sum1 += parseInt(c.value); count1++; } });
+            // 1. Sub-Penilaian 1: Kompetensi Inti (Pemetaan Level Terpisah)
+            const sub1Scores = [];
+            sub1Names.forEach(name => {
+                const c = document.querySelector(`input[name="${name}"]:checked`);
+                if (c) sub1Scores.push(parseInt(c.value, 10));
+            });
 
-            let sum2 = 0, count2 = 0;
-            sub2Names.forEach(name => { const c = document.querySelector(`input[name="${name}"]:checked`); if (c) { sum2 += parseInt(c.value); count2++; } });
+            document.getElementById('badge_sub1_count').textContent = `${sub1Scores.length}/${sub1Names.length}`;
 
-            let sum3 = 0, count3 = 0;
-            sub3Names.forEach(name => { const c = document.querySelector(`input[name="${name}"]:checked`); if (c) { sum3 += parseInt(c.value); count3++; } });
+            const kiCard = document.getElementById('kompetensi_inti_result_card');
+            const kiIcon = document.getElementById('ki_badge_icon');
+            const kiDomTag = document.getElementById('ki_dominan_tag');
+            const kiLabel = document.getElementById('ki_kualifikasi_label');
+            const kiDesc = document.getElementById('ki_kualifikasi_desc');
+            const hiddenKiKualifikasi = document.getElementById('kualifikasi_kompetensi_inti');
+            const hiddenKiDetail = document.getElementById('detail_kompetensi_inti');
+            const ringkasanKiInput = document.getElementById('ringkasan_kompetensi_inti');
 
-            const skorSub1 = (sum1 / (sub1Names.length * 5)) * 35;
-            const skorSub2 = (sum2 / (sub2Names.length * 5)) * 35;
-            const skorSub3 = (sum3 / (sub3Names.length * 5)) * 30;
-            const totalTerbobot = skorSub1 + skorSub2 + skorSub3;
+            if (sub1Scores.length === sub1Names.length) {
+                const hasilKi = evaluasiKompetensiInti(sub1Scores);
+                hiddenKiKualifikasi.value = hasilKi.kualifikasi;
+                hiddenKiDetail.value = `Dominan Level ${hasilKi.dominantLevel} [${sub1Scores.join(', ')}]`;
+                ringkasanKiInput.value = hasilKi.kualifikasi;
 
-            document.getElementById('badge_sub1').textContent = skorSub1.toFixed(2);
-            document.getElementById('badge_sub2').textContent = skorSub2.toFixed(2);
-            document.getElementById('badge_sub3').textContent = skorSub3.toFixed(2);
+                kiDomTag.textContent = `Dominan Level ${hasilKi.dominantLevel} · Skor [${sub1Scores.join(', ')}]`;
+                kiLabel.textContent = `Kualifikasi: ${hasilKi.kualifikasi}`;
+                kiDesc.textContent = hasilKi.keterangan;
 
-            document.getElementById('skor_kompetensi_inti').value = skorSub1.toFixed(2);
-            document.getElementById('skor_sasaran_jabatan').value = skorSub2.toFixed(2);
-            document.getElementById('skor_penilaian_lainnya').value = skorSub3.toFixed(2);
-
-            const totalItem = sub1Names.length + sub2Names.length + sub3Names.length;
-            const totalTerisi = count1 + count2 + count3;
-
-            const inputSkorAkhir = document.getElementById('skor_akhir');
-            const inputHasil = document.getElementById('hasil_akhir');
-
-            inputSkorAkhir.value = totalTerbobot.toFixed(2);
-            inputHasil.classList.remove('text-apple-blue', 'text-emerald-600', 'text-amber-600', 'text-rose-600');
-
-            if (totalTerisi === totalItem) {
-                if (totalTerbobot >= 80) {
-                    inputHasil.value = "Disarankan";
-                    inputHasil.classList.add('text-emerald-600');
-                } else if (totalTerbobot >= 60) {
-                    inputHasil.value = "Dipertimbangkan";
-                    inputHasil.classList.add('text-amber-600');
+                if (hasilKi.status === 'berpengalaman') {
+                    kiCard.className = 'rounded-2xl border border-emerald-500/35 bg-emerald-500/10 backdrop-blur-md p-4 transition-all duration-300 shadow-sm';
+                    kiIcon.className = 'w-6 h-6 shrink-0 rounded-full bg-emerald-500 text-white flex items-center justify-center text-[12px] font-bold';
+                    kiIcon.textContent = '★';
+                    kiLabel.className = 'text-[16px] font-bold text-emerald-950 pl-8';
+                    kiDesc.className = 'text-[12px] text-emerald-900/80 pl-8 mt-0.5';
+                } else if (hasilKi.status === 'exact') {
+                    kiCard.className = 'rounded-2xl border border-indigo-500/35 bg-indigo-500/10 backdrop-blur-md p-4 transition-all duration-300 shadow-sm';
+                    kiIcon.className = 'w-6 h-6 shrink-0 rounded-full bg-indigo-600 text-white flex items-center justify-center text-[12px] font-bold';
+                    kiIcon.textContent = '✓';
+                    kiLabel.className = 'text-[16px] font-bold text-indigo-950 pl-8';
+                    kiDesc.className = 'text-[12px] text-indigo-900/80 pl-8 mt-0.5';
                 } else {
-                    inputHasil.value = "Tidak Direkomendasikan";
-                    inputHasil.classList.add('text-rose-600');
+                    kiCard.className = 'rounded-2xl border border-amber-500/35 bg-amber-500/10 backdrop-blur-md p-4 transition-all duration-300 shadow-sm';
+                    kiIcon.className = 'w-6 h-6 shrink-0 rounded-full bg-amber-500 text-white flex items-center justify-center text-[12px] font-bold';
+                    kiIcon.textContent = '!';
+                    kiLabel.className = 'text-[16px] font-bold text-amber-950 pl-8';
+                    kiDesc.className = 'text-[12px] text-amber-900/80 pl-8 mt-0.5';
                 }
             } else {
-                inputHasil.value = `Belum Lengkap (${totalTerisi}/${totalItem})...`;
-                inputHasil.classList.add('text-apple-blue');
+                hiddenKiKualifikasi.value = '';
+                hiddenKiDetail.value = '';
+                ringkasanKiInput.value = `Belum Lengkap (${sub1Scores.length}/${sub1Names.length})...`;
+
+                kiCard.className = 'rounded-2xl border border-white/80 bg-white/55 backdrop-blur-md p-4 transition-all duration-300 shadow-sm';
+                kiIcon.className = 'w-6 h-6 shrink-0 rounded-full bg-slate-500/15 text-slate-600 flex items-center justify-center text-[12px] font-bold';
+                kiIcon.textContent = '★';
+                kiDomTag.textContent = `Terisi ${sub1Scores.length} dari ${sub1Names.length} indikator`;
+                kiLabel.className = 'text-[16px] font-bold text-slate-700 pl-8';
+                kiLabel.textContent = 'Lengkapi seluruh 5 indikator Kompetensi Inti di atas';
+                kiDesc.className = 'text-[12px] text-slate-500 pl-8 mt-0.5';
+                kiDesc.textContent = 'Sistem akan otomatis menentukan kualifikasi level kandidat (Staff, Officer, Manager, Group Head, atau Pejabat Eksekutif).';
+            }
+
+            // 2. Sub-Penilaian 2: Penilaian Sasaran Jabatan (Bobot 70%, Maks 20)
+            let raw2 = 0, count2 = 0;
+            sub2Names.forEach(name => {
+                const c = document.querySelector(`input[name="${name}"]:checked`);
+                if (c) { raw2 += parseInt(c.value, 10); count2++; }
+            });
+            const score2 = (raw2 / 20) * 70;
+            document.getElementById('badge_sub2').textContent = score2.toFixed(2);
+            document.getElementById('skor_sasaran_jabatan').value = score2.toFixed(2);
+
+            // 3. Sub-Penilaian 3: Penilaian Lainnya (Bobot 30%, Maks 15)
+            let raw3 = 0, count3 = 0;
+            sub3Names.forEach(name => {
+                const c = document.querySelector(`input[name="${name}"]:checked`);
+                if (c) { raw3 += parseInt(c.value, 10); count3++; }
+            });
+            const score3 = (raw3 / 15) * 30;
+            document.getElementById('badge_sub3').textContent = score3.toFixed(2);
+            document.getElementById('skor_penilaian_lainnya').value = score3.toFixed(2);
+
+            // Total Skor Terbobot (Sub 2 70% + Sub 3 30%)
+            const totalScore = score2 + score3;
+            document.getElementById('skor_akhir').value = totalScore.toFixed(2);
+
+            const totalEvaluasiTerisi = count2 + count3;
+            const hasilInput = document.getElementById('hasil_akhir');
+            if (totalEvaluasiTerisi === 7) {
+                if (totalScore >= 80) { 
+                    hasilInput.value = 'Sangat Direkomendasikan'; 
+                    hasilInput.style.color = '#10b981'; 
+                } else if (totalScore >= 65) { 
+                    hasilInput.value = 'Direkomendasikan'; 
+                    hasilInput.style.color = '#007AFF'; 
+                } else if (totalScore >= 50) { 
+                    hasilInput.value = 'Dipertimbangkan (Cadangan)'; 
+                    hasilInput.style.color = '#f59e0b'; 
+                } else { 
+                    hasilInput.value = 'Tidak Direkomendasikan'; 
+                    hasilInput.style.color = '#ef4444'; 
+                }
+            } else {
+                hasilInput.value = `Belum Lengkap (${totalEvaluasiTerisi}/7 Penilaian 2 & 3)...`; 
+                hasilInput.style.color = '#64748b';
             }
         }
+        document.querySelectorAll('input[type="radio"]').forEach(r => r.addEventListener('change', hitungSkor));
 
-        document.querySelectorAll('input[type="radio"]').forEach(radio => {
-            radio.addEventListener('change', hitungSkor);
+        // ==============================================================
+        // 2. KALKULATOR USIA (TAHUN & BULAN)
+        // ==============================================================
+        function hitungUsiaDariTanggal(tglString) {
+            const usiaInput = document.getElementById('usia');
+            if (!tglString) {
+                usiaInput.value = '';
+                return;
+            }
+            const tglLahir = new Date(tglString + 'T00:00:00');
+            if (isNaN(tglLahir.getTime())) {
+                usiaInput.value = '';
+                return;
+            }
+            const hariIni = new Date();
+            let tahun = hariIni.getFullYear() - tglLahir.getFullYear();
+            let bulan = hariIni.getMonth() - tglLahir.getMonth();
+            let hari = hariIni.getDate() - tglLahir.getDate();
+
+            if (hari < 0) {
+                bulan--;
+            }
+            if (bulan < 0) {
+                tahun--;
+                bulan += 12;
+            }
+            if (tahun < 0) {
+                usiaInput.value = 'Tanggal tidak valid';
+                return;
+            }
+            usiaInput.value = `${tahun} Tahun ${bulan} Bulan`;
+        }
+        document.getElementById('tanggal_lahir').addEventListener('change', function() {
+            hitungUsiaDariTanggal(this.value);
         });
 
         // ==============================================================
-        // 2. FOTO KANDIDAT, KAMERA TERPANDU KTP & AUTO-OCR e-KTP
-        // ==============================================================
-        const defaultFotoPlaceholder = `<span class="block px-2"><svg class="w-7 h-7 mx-auto mb-1 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>Pas Foto</span>`;
-
-        const defaultKtpPlaceholder = `
-            <div class="w-full h-full p-2.5 flex flex-col justify-between">
-                <div class="text-[9px] font-bold tracking-wider text-slate-400 uppercase border-b border-dashed border-slate-300 pb-1">
-                    Posisikan e-KTP Sejajar Bingkai
-                </div>
-                <div class="flex items-center justify-between gap-2 my-auto px-1">
-                    <div class="flex-1 space-y-1.5 text-left">
-                        <div class="h-2 w-24 rounded bg-apple-blue/20 border border-apple-blue/30 flex items-center px-1 text-[8px] font-mono text-apple-blue font-bold">NIK 16 DIGIT</div>
-                        <div class="h-1.5 w-20 rounded bg-slate-300/70"></div>
-                        <div class="h-1.5 w-16 rounded bg-slate-300/70"></div>
-                        <div class="h-1.5 w-20 rounded bg-slate-300/70"></div>
-                    </div>
-                    <div class="w-11 h-14 rounded-lg border border-dashed border-slate-400/70 bg-slate-200/40 flex flex-col items-center justify-center text-[8px] text-slate-400 leading-tight">
-                        <span>Foto</span>
-                        <span>KTP</span>
-                    </div>
-                </div>
-                <div class="text-[9px] text-slate-400">
-                    Hindari pantulan lampu & tulisan buram
-                </div>
-            </div>`;
-
-        // Kompresi gambar ke JPEG teroptimasi agar payload upload tetap kecil & cepat
-        function kompresGambarDataURL(sourceDataURL, maxWidth = 1280, quality = 0.84) {
-            return new Promise((resolve) => {
-                const img = new Image();
-                img.onload = () => {
-                    let w = img.width;
-                    let h = img.height;
-                    if (w > maxWidth) {
-                        h = Math.round((h * maxWidth) / w);
-                        w = maxWidth;
-                    }
-                    const canvas = document.createElement('canvas');
-                    canvas.width = w;
-                    canvas.height = h;
-                    const ctx = canvas.getContext('2d');
-                    ctx.drawImage(img, 0, 0, w, h);
-                    resolve(canvas.toDataURL('image/jpeg', quality));
-                };
-                img.src = sourceDataURL;
-            });
-        }
-
-        // --- Foto Kandidat ---
-        let compressedFotoDataURL = null;
-        const fotoInput = document.getElementById('foto_kandidat');
-        const photoPreview = document.getElementById('photoPreview');
-        const fotoErrorMsg = document.getElementById('foto_error');
-        const btnClearFoto = document.getElementById('btnClearFoto');
-
-        function pilihKamera() {
-            fotoInput.setAttribute('capture', 'environment');
-            fotoInput.click();
-        }
-        function pilihGaleri() {
-            fotoInput.removeAttribute('capture');
-            fotoInput.click();
-        }
-        function hapusFotoKandidat() {
-            fotoInput.value = '';
-            compressedFotoDataURL = null;
-            photoPreview.innerHTML = defaultFotoPlaceholder;
-            btnClearFoto.classList.add('hidden');
-            fotoErrorMsg.classList.add('hidden');
-        }
-        fotoInput.addEventListener('change', function(e) {
-            const file = e.target.files[0];
-            if (!file) { hapusFotoKandidat(); return; }
-            if (file.size > 8 * 1024 * 1024) {
-                fotoErrorMsg.classList.remove('hidden');
-                hapusFotoKandidat();
-                return;
-            }
-            fotoErrorMsg.classList.add('hidden');
-            const reader = new FileReader();
-            reader.onload = async function(event) {
-                compressedFotoDataURL = await kompresGambarDataURL(event.target.result, 900, 0.84);
-                photoPreview.innerHTML = `<img src="${compressedFotoDataURL}" alt="Foto Kandidat" class="w-full h-full object-cover">`;
-                btnClearFoto.classList.remove('hidden');
-            };
-            reader.readAsDataURL(file);
-        });
-
-        // --- Foto / Upload KTP + Kamera Terpandu + Auto-OCR ---
-        let compressedKtpDataURL = null;
-        let ktpStream = null;
-
-        const ktpInput = document.getElementById('foto_ktp');
-        const ktpPreview = document.getElementById('ktpPreview');
-        const ktpErrorMsg = document.getElementById('ktp_error');
-        const btnClearKtp = document.getElementById('btnClearKtp');
-
-        function pilihGaleriKtp() {
-            ktpInput.removeAttribute('capture');
-            ktpInput.click();
-        }
-
-        function pilihKameraKtpFallback() {
-            ktpInput.setAttribute('capture', 'environment');
-            ktpInput.click();
-        }
-
-        // Buka kamera live dengan overlay bingkai rasio e-KTP; fallback ke kamera OS jika tidak diizinkan
-        async function bukaKameraKtpTerpandu() {
-            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-                pilihKameraKtpFallback();
-                return;
-            }
-            try {
-                const stream = await navigator.mediaDevices.getUserMedia({
-                    video: {
-                        facingMode: { ideal: 'environment' },
-                        width: { ideal: 1920 },
-                        height: { ideal: 1080 }
-                    },
-                    audio: false
-                });
-                ktpStream = stream;
-                const videoEl = document.getElementById('videoKtpStream');
-                videoEl.srcObject = stream;
-                document.getElementById('modalKameraKtp').classList.remove('hidden');
-            } catch (err) {
-                console.warn('Kamera live tidak tersedia, beralih ke kamera perangkat:', err);
-                pilihKameraKtpFallback();
-            }
-        }
-
-        function tutupKameraKtp() {
-            if (ktpStream) {
-                ktpStream.getTracks().forEach(track => track.stop());
-                ktpStream = null;
-            }
-            document.getElementById('modalKameraKtp').classList.add('hidden');
-        }
-
-        async function jepretDariKameraKtp() {
-            const videoEl = document.getElementById('videoKtpStream');
-            const guideEl = document.getElementById('ktpFrameGuide');
-            if (!videoEl.videoWidth || !videoEl.videoHeight) return;
-
-            const vRect = videoEl.getBoundingClientRect();
-            const gRect = guideEl.getBoundingClientRect();
-
-            // Hitung pemotongan presisi sesuai area bingkai panduan e-KTP pada video (object-cover)
-            const videoRatio = videoEl.videoWidth / videoEl.videoHeight;
-            const elemRatio = vRect.width / vRect.height;
-
-            let renderW, renderH, offsetX, offsetY;
-            if (videoRatio > elemRatio) {
-                renderH = vRect.height;
-                renderW = renderH * videoRatio;
-                offsetX = (vRect.width - renderW) / 2;
-                offsetY = 0;
-            } else {
-                renderW = vRect.width;
-                renderH = renderW / videoRatio;
-                offsetX = 0;
-                offsetY = (vRect.height - renderH) / 2;
-            }
-
-            const scaleX = videoEl.videoWidth / renderW;
-            const scaleY = videoEl.videoHeight / renderH;
-
-            const cropX = Math.max(0, (gRect.left - vRect.left - offsetX) * scaleX);
-            const cropY = Math.max(0, (gRect.top - vRect.top - offsetY) * scaleY);
-            const cropW = Math.min(videoEl.videoWidth - cropX, gRect.width * scaleX);
-            const cropH = Math.min(videoEl.videoHeight - cropY, gRect.height * scaleY);
-
-            const canvas = document.createElement('canvas');
-            canvas.width = Math.round(cropW);
-            canvas.height = Math.round(cropH);
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(videoEl, cropX, cropY, cropW, cropH, 0, 0, canvas.width, canvas.height);
-
-            tutupKameraKtp();
-
-            const rawDataURL = canvas.toDataURL('image/jpeg', 0.92);
-            await prosesFotoKtpDanOcr(rawDataURL);
-        }
-
-        function hapusFotoKtp() {
-            ktpInput.value = '';
-            compressedKtpDataURL = null;
-            ktpPreview.innerHTML = defaultKtpPlaceholder;
-            btnClearKtp.classList.add('hidden');
-            ktpErrorMsg.classList.add('hidden');
-            resetStatusOcrUI();
-        }
-
-        ktpInput.addEventListener('change', function(e) {
-            const file = e.target.files[0];
-            if (!file) { hapusFotoKtp(); return; }
-            if (file.size > 8 * 1024 * 1024) {
-                ktpErrorMsg.classList.remove('hidden');
-                hapusFotoKtp();
-                return;
-            }
-            ktpErrorMsg.classList.add('hidden');
-            const reader = new FileReader();
-            reader.onload = async function(event) {
-                await prosesFotoKtpDanOcr(event.target.result);
-            };
-            reader.readAsDataURL(file);
-        });
-
-        async function prosesFotoKtpDanOcr(rawDataURL) {
-            compressedKtpDataURL = await kompresGambarDataURL(rawDataURL, 1400, 0.88);
-            ktpPreview.innerHTML = `<img src="${compressedKtpDataURL}" alt="Foto KTP Kandidat" class="w-full h-full object-contain bg-white/80">`;
-            btnClearKtp.classList.remove('hidden');
-            await jalankanUlangOcrKtp();
-        }
-
-        // --- Pra-pemrosesan Gambar (Grayscale + Contrast Boost) untuk Akurasi OCR KTP ---
-        function buatGambarKontrasOcr(dataURL) {
-            return new Promise((resolve) => {
-                const img = new Image();
-                img.onload = () => {
-                    const targetW = Math.min(1800, Math.max(1100, img.width));
-                    const targetH = Math.round((img.height * targetW) / img.width);
-                    const canvas = document.createElement('canvas');
-                    canvas.width = targetW;
-                    canvas.height = targetH;
-                    const ctx = canvas.getContext('2d');
-                    ctx.drawImage(img, 0, 0, targetW, targetH);
-
-                    const imgData = ctx.getImageData(0, 0, targetW, targetH);
-                    const d = imgData.data;
-                    const contrast = 1.45;
-                    const intercept = 128 * (1 - contrast);
-
-                    for (let i = 0; i < d.length; i += 4) {
-                        const gray = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
-                        const val = Math.min(255, Math.max(0, gray * contrast + intercept));
-                        d[i] = d[i + 1] = d[i + 2] = val;
-                    }
-                    ctx.putImageData(imgData, 0, 0);
-                    resolve(canvas.toDataURL('image/png'));
-                };
-                img.src = dataURL;
-            });
-        }
-
-        // --- Parser Cerdas Ekstraksi Komponen e-KTP Indonesia ---
-        function parseTeksEktp(rawText) {
-            const hasil = { nik: '', nama: '', tanggalLahir: '', jenisKelamin: '', domisili: '' };
-            const lines = rawText
-                .split(/\r?\n/)
-                .map(l => l.trim())
-                .filter(l => l.length > 1);
-
-            // 1. Ekstrak NIK 16 Digit (toleran koreksi karakter mirip angka pada blok NIK)
-            const digitBlockMatch = rawText.replace(/[Oo]/g, '0').replace(/[Il|]/g, '1').match(/\b\d{16}\b/);
-            if (digitBlockMatch) {
-                hasil.nik = digitBlockMatch[0];
-            } else {
-                const nikLine = lines.find(l => /N[I1L]K/i.test(l));
-                if (nikLine) {
-                    const cleaned = nikLine.replace(/^.*?:/, '').replace(/[Oo]/g, '0').replace(/[Il|]/g, '1').replace(/\D/g, '');
-                    if (cleaned.length >= 16) hasil.nik = cleaned.slice(0, 16);
-                }
-            }
-
-            // 2. Ekstrak Nama Lengkap
-            const namaIdx = lines.findIndex(l => /^N\s*a\s*m\s*a\b/i.test(l) || /\bNama\s*:/i.test(l));
-            if (namaIdx !== -1) {
-                let namaRaw = lines[namaIdx].replace(/^.*?Nama\s*[:;\-.]?\s*/i, '').trim();
-                if (namaRaw.length < 3 && lines[namaIdx + 1]) {
-                    namaRaw = lines[namaIdx + 1].trim();
-                }
-                namaRaw = namaRaw.replace(/[^A-Za-z\s'.,-]/g, '').replace(/\s+/g, ' ').trim();
-                if (namaRaw.length >= 2) {
-                    hasil.nama = namaRaw.toUpperCase();
-                }
-            }
-
-            // 3. Ekstrak Tanggal Lahir (DD-MM-YYYY -> YYYY-MM-DD)
-            const dobMatch = rawText.match(/(\d{2})\s*[-/.]\s*(\d{2})\s*[-/.]\s*(19\d{2}|20\d{2})/);
-            if (dobMatch) {
-                const dd = dobMatch[1];
-                const mm = dobMatch[2];
-                const yyyy = dobMatch[3];
-                if (parseInt(mm, 10) >= 1 && parseInt(mm, 10) <= 12 && parseInt(dd, 10) >= 1 && parseInt(dd, 10) <= 31) {
-                    hasil.tanggalLahir = `${yyyy}-${mm}-${dd}`;
-                }
-            }
-
-            // 4. Ekstrak Jenis Kelamin
-            if (/LAKI[\s-]*LAKI/i.test(rawText)) {
-                hasil.jenisKelamin = 'Pria';
-            } else if (/PEREMPUAN/i.test(rawText)) {
-                hasil.jenisKelamin = 'Wanita';
-            }
-
-            // 5. Ekstrak Domisili dari tajuk KOTA / KABUPATEN e-KTP
-            const domLine = lines.find(l => /^(KOTA|KABUPATEN|KAB)\s+[A-Z\s]+$/i.test(l.replace(/[^A-Za-z\s]/g, '').trim()));
-            if (domLine) {
-                const cleanDom = domLine.replace(/[^A-Za-z\s]/g, '').replace(/\s+/g, ' ').trim();
-                hasil.domisili = cleanDom
-                    .toLowerCase()
-                    .replace(/\b\w/g, c => c.toUpperCase());
-            }
-
-            return hasil;
-        }
-
-        function tandaiTerisiOcr(inputId, badgeId) {
-            const el = document.getElementById(inputId);
-            const badge = document.getElementById(badgeId);
-            if (!el) return;
-            el.classList.remove('ocr-filled-flash');
-            void el.offsetWidth; // trigger reflow animasi
-            el.classList.add('ocr-filled-flash');
-            if (badge) badge.classList.remove('hidden');
-        }
-
-        function resetStatusOcrUI() {
-            document.getElementById('ocr_tips_default').classList.remove('hidden');
-            document.getElementById('ocr_status_loading').classList.add('hidden');
-            document.getElementById('ocr_status_done').classList.add('hidden');
-            ['badge_ocr_nik', 'badge_ocr_nama', 'badge_ocr_tgl', 'badge_ocr_jk', 'badge_ocr_domisili'].forEach(id => {
-                document.getElementById(id).classList.add('hidden');
-            });
-        }
-
-        async function jalankanUlangOcrKtp() {
-            if (!compressedKtpDataURL) return;
-
-            const tipsDefault = document.getElementById('ocr_tips_default');
-            const statusLoading = document.getElementById('ocr_status_loading');
-            const statusDone = document.getElementById('ocr_status_done');
-            const pctEl = document.getElementById('ocr_progress_pct');
-
-            tipsDefault.classList.add('hidden');
-            statusDone.classList.add('hidden');
-            statusLoading.classList.remove('hidden');
-            pctEl.textContent = '10%';
-
-            try {
-                const processedImg = await buatGambarKontrasOcr(compressedKtpDataURL);
-
-                if (typeof Tesseract === 'undefined') {
-                    throw new Error('Library OCR belum siap.');
-                }
-
-                const result = await Tesseract.recognize(processedImg, 'ind+eng', {
-                    logger: m => {
-                        if (m.status === 'recognizing text' && typeof m.progress === 'number') {
-                            pctEl.textContent = `${Math.round(m.progress * 100)}%`;
-                        }
-                    }
-                });
-
-                const parsed = parseTeksEktp(result.data.text || '');
-                const terisiList = [];
-
-                if (parsed.nik) {
-                    inputNik.value = parsed.nik;
-                    updateNikCounter();
-                    tandaiTerisiOcr('nik', 'badge_ocr_nik');
-                    terisiList.push('NIK');
-                }
-                if (parsed.nama) {
-                    document.getElementById('nama').value = parsed.nama;
-                    tandaiTerisiOcr('nama', 'badge_ocr_nama');
-                    terisiList.push('Nama');
-                }
-                if (parsed.jenisKelamin) {
-                    inputJenisKelamin.value = parsed.jenisKelamin;
-                    inputJenisKelamin.dispatchEvent(new Event('change'));
-                    tandaiTerisiOcr('jenis_kelamin', 'badge_ocr_jk');
-                    terisiList.push('Jenis Kelamin');
-                }
-                if (parsed.tanggalLahir) {
-                    const tglEl = document.getElementById('tanggal_lahir');
-                    tglEl.value = parsed.tanggalLahir;
-                    tglEl.dispatchEvent(new Event('change')); // Otomatis hitung Usia
-                    tandaiTerisiOcr('tanggal_lahir', 'badge_ocr_tgl');
-                    terisiList.push('Tgl Lahir');
-                }
-                if (parsed.domisili) {
-                    document.getElementById('domisili').value = parsed.domisili;
-                    tandaiTerisiOcr('domisili', 'badge_ocr_domisili');
-                    terisiList.push('Domisili');
-                }
-
-                statusLoading.classList.add('hidden');
-                statusDone.classList.remove('hidden');
-
-                const doneIcon = document.getElementById('ocr_done_icon');
-                const doneTitle = document.getElementById('ocr_done_title');
-                const doneSummary = document.getElementById('ocr_done_summary');
-
-                if (terisiList.length > 0) {
-                    doneIcon.className = 'w-5 h-5 shrink-0 rounded-full bg-emerald-500 text-white font-bold flex items-center justify-center text-[11px] mt-0.5';
-                    doneIcon.textContent = '✓';
-                    doneTitle.textContent = `OCR Berhasil Mengisi ${terisiList.length} Komponen (${terisiList.join(', ')})`;
-                    doneSummary.textContent = 'Silakan verifikasi dan ketik koreksi langsung pada kolom isian jika ada huruf/angka yang kurang sesuai.';
-                } else {
-                    doneIcon.className = 'w-5 h-5 shrink-0 rounded-full bg-amber-500 text-white font-bold flex items-center justify-center text-[11px] mt-0.5';
-                    doneIcon.textContent = '!';
-                    doneTitle.textContent = 'Teks KTP Kurang Terbaca Jelas';
-                    doneSummary.textContent = 'Pastikan foto e-KTP terang, fokus, dan tidak terpotong, lalu tekan Pindai Ulang atau isi data secara manual.';
-                }
-            } catch (err) {
-                console.error('OCR Error:', err);
-                statusLoading.classList.add('hidden');
-                statusDone.classList.remove('hidden');
-                document.getElementById('ocr_done_icon').className = 'w-5 h-5 shrink-0 rounded-full bg-amber-500 text-white font-bold flex items-center justify-center text-[11px] mt-0.5';
-                document.getElementById('ocr_done_icon').textContent = '!';
-                document.getElementById('ocr_done_title').textContent = 'Pemindaian Otomatis Tidak Tersedia';
-                document.getElementById('ocr_done_summary').textContent = 'Foto KTP tetap tersimpan untuk diunggah. Silakan lengkapi data diri secara manual.';
-            }
-        }
-
-        // ==============================================================
-        // 3. TANDA TANGAN DIGITAL (CANVAS & UPLOAD PNG)
+        // 3. NO. REFERENSI & LOCAL STORAGE PROFIL + TANDA TANGAN INTERVIEWER
         // ==============================================================
         let ttdMode = 'draw';
-        let hasCanvasSignature = false;
-        let uploadedTtdDataURL = null;
-        let isDrawing = false;
+        let hasDrawnSignature = false;
+        let uploadedTtdBase64 = '';
 
         const sigCanvas = document.getElementById('signatureCanvas');
         const sigCtx = sigCanvas.getContext('2d');
         const canvasPlaceholder = document.getElementById('canvasPlaceholder');
-        const ttdErrorMsg = document.getElementById('ttd_error');
+        let isDrawing = false;
 
-        function setupSignatureCanvas(preserveImage = true) {
-            const existingData = preserveImage && hasCanvasSignature ? sigCanvas.toDataURL('image/png') : null;
+        function initSignatureCanvasSize(preserveImage = true) {
             const rect = sigCanvas.getBoundingClientRect();
             if (rect.width === 0 || rect.height === 0) return;
+
+            let tempImg = null;
+            if (preserveImage && hasDrawnSignature) {
+                tempImg = sigCanvas.toDataURL('image/png');
+            }
 
             const dpr = window.devicePixelRatio || 1;
             sigCanvas.width = rect.width * dpr;
             sigCanvas.height = rect.height * dpr;
             sigCtx.scale(dpr, dpr);
-
-            sigCtx.strokeStyle = '#0f172a';
-            sigCtx.lineWidth = 2.4;
             sigCtx.lineCap = 'round';
             sigCtx.lineJoin = 'round';
+            sigCtx.strokeStyle = '#0f172a';
+            sigCtx.lineWidth = 2.4;
 
-            if (existingData) {
+            if (tempImg) {
                 const img = new Image();
                 img.onload = () => sigCtx.drawImage(img, 0, 0, rect.width, rect.height);
-                img.src = existingData;
+                img.src = tempImg;
             }
         }
 
-        function drawImageToCanvas(dataURL) {
+        function getCanvasCoords(e) {
             const rect = sigCanvas.getBoundingClientRect();
-            const img = new Image();
-            img.onload = () => {
-                sigCtx.clearRect(0, 0, rect.width, rect.height);
-                sigCtx.drawImage(img, 0, 0, rect.width, rect.height);
-                hasCanvasSignature = true;
-                canvasPlaceholder.classList.add('hidden');
+            return {
+                x: e.clientX - rect.left,
+                y: e.clientY - rect.top
             };
-            img.src = dataURL;
-        }
-
-        function getPointerPos(e) {
-            const rect = sigCanvas.getBoundingClientRect();
-            return { x: e.clientX - rect.left, y: e.clientY - rect.top };
         }
 
         sigCanvas.addEventListener('pointerdown', (e) => {
-            isDrawing = true;
+            e.preventDefault();
             sigCanvas.setPointerCapture(e.pointerId);
-            const pos = getPointerPos(e);
+            isDrawing = true;
+            const pos = getCanvasCoords(e);
             sigCtx.beginPath();
             sigCtx.moveTo(pos.x, pos.y);
-            hasCanvasSignature = true;
-            canvasPlaceholder.classList.add('hidden');
-            ttdErrorMsg.classList.add('hidden');
+            if (!hasDrawnSignature) {
+                hasDrawnSignature = true;
+                canvasPlaceholder.classList.add('hidden');
+            }
+            document.getElementById('ttd_error').classList.add('hidden');
         });
 
         sigCanvas.addEventListener('pointermove', (e) => {
             if (!isDrawing) return;
-            const pos = getPointerPos(e);
+            e.preventDefault();
+            const pos = getCanvasCoords(e);
             sigCtx.lineTo(pos.x, pos.y);
             sigCtx.stroke();
         });
 
-        sigCanvas.addEventListener('pointerup', (e) => {
-            if (isDrawing) {
-                isDrawing = false;
-                sigCanvas.releasePointerCapture(e.pointerId);
-            }
-        });
+        function finishStroke() {
+            if (!isDrawing) return;
+            isDrawing = false;
+            sigCtx.closePath();
+            saveTtdToStorage();
+        }
+        sigCanvas.addEventListener('pointerup', finishStroke);
+        sigCanvas.addEventListener('pointercancel', finishStroke);
 
         function clearSignatureCanvas() {
             const rect = sigCanvas.getBoundingClientRect();
             sigCtx.clearRect(0, 0, rect.width, rect.height);
-            hasCanvasSignature = false;
+            hasDrawnSignature = false;
             canvasPlaceholder.classList.remove('hidden');
-            localStorage.removeItem('interviewer_ttd');
-            localStorage.removeItem('interviewer_ttd_mode');
+            localStorage.removeItem('hr_ttd_draw_b64');
         }
 
         function switchTtdMode(mode) {
             ttdMode = mode;
-            ttdErrorMsg.classList.add('hidden');
-
             const tabDraw = document.getElementById('tab_ttd_draw');
             const tabUpload = document.getElementById('tab_ttd_upload');
             const panelDraw = document.getElementById('panel_ttd_draw');
@@ -1668,279 +1748,695 @@
                 tabUpload.className = 'px-3 py-1.5 rounded-lg text-[12px] font-semibold text-slate-600 hover:text-slate-900 transition-all';
                 panelDraw.classList.remove('hidden');
                 panelUpload.classList.add('hidden');
-                requestAnimationFrame(() => setupSignatureCanvas(true));
+                requestAnimationFrame(() => initSignatureCanvasSize(true));
             } else {
                 tabUpload.className = 'px-3 py-1.5 rounded-lg text-[12px] font-semibold bg-white text-apple-blue shadow-sm transition-all';
                 tabDraw.className = 'px-3 py-1.5 rounded-lg text-[12px] font-semibold text-slate-600 hover:text-slate-900 transition-all';
                 panelUpload.classList.remove('hidden');
                 panelDraw.classList.add('hidden');
             }
+            document.getElementById('ttd_error').classList.add('hidden');
         }
 
-        const fileTtdInput = document.getElementById('file_ttd_png');
-        const ttdUploadPreview = document.getElementById('ttdUploadPreview');
-        const ttdUploadPlaceholder = document.getElementById('ttdUploadPlaceholder');
-        const ttdFileName = document.getElementById('ttdFileName');
-
-        fileTtdInput.addEventListener('change', function(e) {
+        document.getElementById('file_ttd_png').addEventListener('change', function(e) {
             const file = e.target.files[0];
             if (!file) return;
-            if (file.type !== 'image/png') { alert('Harap unggah file tanda tangan dengan format PNG (.png).'); fileTtdInput.value = ''; return; }
-            if (file.size > 2 * 1024 * 1024) { alert('Ukuran file tanda tangan maksimal 2 MB.'); fileTtdInput.value = ''; return; }
+            if (file.type !== 'image/png') {
+                alert('Mohon unggah file gambar berformat .PNG');
+                this.value = '';
+                return;
+            }
+            if (file.size > 2 * 1024 * 1024) {
+                alert('Ukuran file tanda tangan maksimal 2 MB.');
+                this.value = '';
+                return;
+            }
 
             const reader = new FileReader();
-            reader.onload = function(event) {
-                uploadedTtdDataURL = event.target.result;
-                ttdUploadPreview.src = uploadedTtdDataURL;
-                ttdUploadPreview.classList.remove('hidden');
-                ttdUploadPlaceholder.classList.add('hidden');
-                ttdFileName.textContent = file.name;
-                ttdErrorMsg.classList.add('hidden');
+            reader.onload = function(ev) {
+                uploadedTtdBase64 = ev.target.result;
+                document.getElementById('ttdUploadPreview').src = uploadedTtdBase64;
+                document.getElementById('ttdUploadPreview').classList.remove('hidden');
+                document.getElementById('ttdUploadPlaceholder').classList.add('hidden');
+                document.getElementById('ttdFileName').textContent = file.name;
+                document.getElementById('ttd_error').classList.add('hidden');
+                saveTtdToStorage();
             };
             reader.readAsDataURL(file);
         });
 
         function clearUploadedTtd() {
-            fileTtdInput.value = '';
-            uploadedTtdDataURL = null;
-            ttdUploadPreview.src = '';
-            ttdUploadPreview.classList.add('hidden');
-            ttdUploadPlaceholder.classList.remove('hidden');
-            ttdFileName.textContent = 'Belum ada file dipilih';
-            localStorage.removeItem('interviewer_ttd');
-            localStorage.removeItem('interviewer_ttd_mode');
+            uploadedTtdBase64 = '';
+            document.getElementById('file_ttd_png').value = '';
+            document.getElementById('ttdUploadPreview').src = '';
+            document.getElementById('ttdUploadPreview').classList.add('hidden');
+            document.getElementById('ttdUploadPlaceholder').classList.remove('hidden');
+            document.getElementById('ttdFileName').textContent = 'Belum ada file dipilih';
+            localStorage.removeItem('hr_ttd_upload_b64');
+            localStorage.removeItem('hr_ttd_upload_name');
         }
 
-        function getFinalSignatureDataURL() {
-            return ttdMode === 'draw' ? (hasCanvasSignature ? sigCanvas.toDataURL('image/png') : null) : uploadedTtdDataURL;
+        function saveTtdToStorage() {
+            localStorage.setItem('hr_ttd_mode', ttdMode);
+            if (ttdMode === 'draw' && hasDrawnSignature) {
+                localStorage.setItem('hr_ttd_draw_b64', sigCanvas.toDataURL('image/png'));
+            } else if (ttdMode === 'upload' && uploadedTtdBase64) {
+                localStorage.setItem('hr_ttd_upload_b64', uploadedTtdBase64);
+                localStorage.setItem('hr_ttd_upload_name', document.getElementById('ttdFileName').textContent);
+            }
         }
+
+        function restoreTtdFromStorage() {
+            const savedMode = localStorage.getItem('hr_ttd_mode') || 'draw';
+            const savedDraw = localStorage.getItem('hr_ttd_draw_b64');
+            const savedUpload = localStorage.getItem('hr_ttd_upload_b64');
+            const savedUploadName = localStorage.getItem('hr_ttd_upload_name');
+
+            initSignatureCanvasSize(false);
+
+            if (savedDraw) {
+                const img = new Image();
+                img.onload = () => {
+                    const rect = sigCanvas.getBoundingClientRect();
+                    sigCtx.drawImage(img, 0, 0, rect.width, rect.height);
+                    hasDrawnSignature = true;
+                    canvasPlaceholder.classList.add('hidden');
+                };
+                img.src = savedDraw;
+            }
+
+            if (savedUpload) {
+                uploadedTtdBase64 = savedUpload;
+                document.getElementById('ttdUploadPreview').src = savedUpload;
+                document.getElementById('ttdUploadPreview').classList.remove('hidden');
+                document.getElementById('ttdUploadPlaceholder').classList.add('hidden');
+                document.getElementById('ttdFileName').textContent = savedUploadName || 'tanda_tangan.png';
+            }
+
+            switchTtdMode(savedMode);
+        }
+
+        function getActiveSignatureBase64() {
+            if (ttdMode === 'draw') {
+                return hasDrawnSignature ? sigCanvas.toDataURL('image/png') : '';
+            }
+            return uploadedTtdBase64 || '';
+        }
+
+        function fetchRefCode() {
+            const inputRef = document.getElementById('id_wawancara');
+            inputRef.value = "Memuat...";
+            fetch(scriptURL + "?action=getNextId")
+                .then(res => res.text())
+                .then(id => { inputRef.value = id; })
+                .catch(() => { inputRef.value = "ERR-SYNC"; });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            fetchRefCode();
+            if(localStorage.getItem('hr_nama_prog')) document.getElementById('nama_program').value = localStorage.getItem('hr_nama_prog');
+            if(localStorage.getItem('hr_nama_int')) document.getElementById('nama_interviewer').value = localStorage.getItem('hr_nama_int');
+            if(localStorage.getItem('hr_jab_int')) document.getElementById('jabatan_interviewer').value = localStorage.getItem('hr_jab_int');
+            if(localStorage.getItem('hr_unit_int')) document.getElementById('unit_kerja').value = localStorage.getItem('hr_unit_int');
+            restoreTtdFromStorage();
+        });
 
         window.addEventListener('resize', () => {
-            if (ttdMode === 'draw') setupSignatureCanvas(true);
+            if (ttdMode === 'draw') initSignatureCanvasSize(true);
         });
 
         // ==============================================================
-        // 4. SINKRONISASI NO REFERENSI & LOCALSTORAGE
+        // 4. FOTO KANDIDAT & FOTO KTP + OCR PARSER PRESISI
         // ==============================================================
-        async function generateInterviewID() {
-            const inputID = document.getElementById('id_wawancara');
-            inputID.value = "Memuat..."; 
-            try {
-                const response = await fetch(`${scriptURL}?action=getLatestID`);
-                const result = await response.json();
-                inputID.value = result.status === 'success' ? result.nextID : "Gagal memuat ID";
-            } catch (error) {
-                console.error('Gagal mengambil ID online:', error);
-                inputID.value = "Offline-Mode";
+        let photoBase64 = "";
+        let ktpBase64 = "";
+        const photoInput = document.getElementById('foto_kandidat');
+        const ktpInput = document.getElementById('foto_ktp');
+
+        function pilihKamera() {
+            photoInput.setAttribute('capture', 'environment');
+            photoInput.click();
+        }
+        function pilihGaleri() {
+            photoInput.removeAttribute('capture');
+            photoInput.click();
+        }
+
+        function pilihGaleriKtp() {
+            ktpInput.removeAttribute('capture');
+            ktpInput.click();
+        }
+
+        function hapusFotoKandidat() {
+            photoBase64 = "";
+            photoInput.value = "";
+            document.getElementById('btnClearFoto').classList.add('hidden');
+            document.getElementById('photoPreview').innerHTML = `
+                <span class="block px-2">
+                    <svg class="w-7 h-7 mx-auto mb-1 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                    Pas Foto
+                </span>`;
+        }
+
+        function hapusFotoKtp() {
+            ktpBase64 = "";
+            ktpInput.value = "";
+            document.getElementById('btnClearKtp').classList.add('hidden');
+            document.getElementById('ktpPreview').innerHTML = `
+                <div class="w-full h-full p-2.5 flex flex-col justify-between">
+                    <div class="text-[9px] font-bold tracking-wider text-slate-400 uppercase border-b border-dashed border-slate-300 pb-1">
+                        Posisikan e-KTP Sejajar Bingkai
+                    </div>
+                    <div class="flex items-center justify-between gap-2 my-auto px-1">
+                        <div class="flex-1 space-y-1.5 text-left">
+                            <div class="h-2 w-24 rounded bg-apple-blue/20 border border-apple-blue/30 flex items-center px-1 text-[8px] font-mono text-apple-blue font-bold">NIK 16 DIGIT</div>
+                            <div class="h-1.5 w-20 rounded bg-slate-300/70"></div>
+                            <div class="h-1.5 w-16 rounded bg-slate-300/70"></div>
+                            <div class="h-1.5 w-20 rounded bg-slate-300/70"></div>
+                        </div>
+                        <div class="w-11 h-14 rounded-lg border border-dashed border-slate-400/70 bg-slate-200/40 flex flex-col items-center justify-center text-[8px] text-slate-400 leading-tight">
+                            <span>Foto</span>
+                            <span>KTP</span>
+                        </div>
+                    </div>
+                    <div class="text-[9px] text-slate-400">
+                        Hindari pantulan lampu & tulisan buram
+                    </div>
+                </div>`;
+            document.getElementById('ocr_tips_default').classList.remove('hidden');
+            document.getElementById('ocr_status_loading').classList.add('hidden');
+            document.getElementById('ocr_status_done').classList.add('hidden');
+            ['badge_ocr_nik', 'badge_ocr_nama', 'badge_ocr_jk', 'badge_ocr_tgl', 'badge_ocr_domisili'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+        }
+
+        function compressImageDataUrl(rawDataUrl, maxSize, quality, callback) {
+            const img = new Image();
+            img.onload = function() {
+                const canvas = document.createElement('canvas');
+                let w = img.width, h = img.height;
+                if (w > h && w > maxSize) { h = Math.round(h * (maxSize / w)); w = maxSize; }
+                else if (h > maxSize) { w = Math.round(w * (maxSize / h)); h = maxSize; }
+                canvas.width = w; canvas.height = h;
+                canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                callback(canvas.toDataURL('image/jpeg', quality));
+            };
+            img.src = rawDataUrl;
+        }
+
+        function compressImageFile(file, maxSize, quality, callback) {
+            const reader = new FileReader();
+            reader.onload = function(ev) {
+                compressImageDataUrl(ev.target.result, maxSize, quality, callback);
+            };
+            reader.readAsDataURL(file);
+        }
+
+        photoInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            if (file.size > 8 * 1024 * 1024) {
+                document.getElementById('foto_error').classList.remove('hidden');
+                this.value = "";
+                return;
             }
-        }
-
-        function simpanDataInterviewer(ttdDataURL) {
-            localStorage.setItem('interviewer_nama', document.getElementById('nama_interviewer').value);
-            localStorage.setItem('interviewer_jabatan', document.getElementById('jabatan_interviewer').value);
-            localStorage.setItem('interviewer_unit', document.getElementById('unit_kerja').value);
-            if (ttdDataURL) {
-                localStorage.setItem('interviewer_ttd', ttdDataURL);
-                localStorage.setItem('interviewer_ttd_mode', ttdMode);
-            }
-        }
-
-        function muatDataInterviewer() {
-            const savedName = localStorage.getItem('interviewer_nama');
-            const savedJabatan = localStorage.getItem('interviewer_jabatan');
-            const savedUnit = localStorage.getItem('interviewer_unit');
-            const savedTtd = localStorage.getItem('interviewer_ttd');
-            const savedTtdMode = localStorage.getItem('interviewer_ttd_mode') || 'draw';
-
-            if (savedName) document.getElementById('nama_interviewer').value = savedName;
-            if (savedJabatan) document.getElementById('jabatan_interviewer').value = savedJabatan;
-            if (savedUnit) document.getElementById('unit_kerja').value = savedUnit;
-
-            if (savedTtd) {
-                switchTtdMode(savedTtdMode);
-                if (savedTtdMode === 'draw') {
-                    requestAnimationFrame(() => { setupSignatureCanvas(false); drawImageToCanvas(savedTtd); });
-                } else {
-                    uploadedTtdDataURL = savedTtd;
-                    ttdUploadPreview.src = savedTtd;
-                    ttdUploadPreview.classList.remove('hidden');
-                    ttdUploadPlaceholder.classList.add('hidden');
-                    ttdFileName.textContent = 'Tersimpan di perangkat (PNG)';
-                }
-            } else {
-                setupSignatureCanvas(false);
-            }
-        }
-
-        function simpanDataProgram() {
-            const today = new Date().toISOString().split('T')[0]; 
-            localStorage.setItem('dataProgramHarian', JSON.stringify({
-                tanggal: today,
-                program: document.getElementById('nama_program').value,
-                posisi: document.getElementById('posisi_lamaran').value,
-                status: document.getElementById('status_kerja').value
-            }));
-        }
-
-        function muatDataProgram() {
-            const savedDataStr = localStorage.getItem('dataProgramHarian');
-            if (savedDataStr) {
-                const savedData = JSON.parse(savedDataStr);
-                const today = new Date().toISOString().split('T')[0];
-                if (savedData.tanggal === today) {
-                    document.getElementById('nama_program').value = savedData.program || '';
-                    document.getElementById('posisi_lamaran').value = savedData.posisi || '';
-                    document.getElementById('status_kerja').value = savedData.status || '';
-                } else {
-                    localStorage.removeItem('dataProgramHarian');
-                }
-            }
-        }
-
-        function simpanDataPendidikan() {
-            const today = new Date().toISOString().split('T')[0];
-            localStorage.setItem('dataPendidikanHarian', JSON.stringify({
-                tanggal: today,
-                domisili: document.getElementById('domisili').value,
-                pendidikan: document.getElementById('pendidikan').value,
-                institusi: document.getElementById('institusi').value,
-                jurusan: document.getElementById('jurusan').value
-            }));
-        }
-
-        function muatDataPendidikan() {
-            const savedDataStr = localStorage.getItem('dataPendidikanHarian');
-            if (savedDataStr) {
-                const savedData = JSON.parse(savedDataStr);
-                const today = new Date().toISOString().split('T')[0];
-                if (savedData.tanggal === today) {
-                    document.getElementById('domisili').value = savedData.domisili || '';
-                    document.getElementById('pendidikan').value = savedData.pendidikan || '';
-                    document.getElementById('institusi').value = savedData.institusi || '';
-                    document.getElementById('jurusan').value = savedData.jurusan || '';
-                } else {
-                    localStorage.removeItem('dataPendidikanHarian');
-                }
-            }
-        }
-
-        // ==============================================================
-        // 5. PERHITUNGAN USIA OTOMATIS (TAHUN & BULAN)
-        // ==============================================================
-        const inputTanggalLahir = document.getElementById('tanggal_lahir');
-        const inputUsia = document.getElementById('usia');
-
-        inputTanggalLahir.addEventListener('change', function() {
-            if (this.value) {
-                const dob = new Date(this.value + 'T00:00:00');
-                const today = new Date();
-
-                let years = today.getFullYear() - dob.getFullYear();
-                let months = today.getMonth() - dob.getMonth();
-
-                if (today.getDate() < dob.getDate()) months--;
-                if (months < 0) { years--; months += 12; }
-
-                inputUsia.value = years < 0 ? '0 Tahun 0 Bulan' : `${years} Tahun ${months} Bulan`;
-            } else {
-                inputUsia.value = '';
-            }
+            document.getElementById('foto_error').classList.add('hidden');
+            compressImageFile(file, 900, 0.85, (dataUrl) => {
+                photoBase64 = dataUrl;
+                document.getElementById('photoPreview').innerHTML = `<img src="${photoBase64}" class="w-full h-full object-cover">`;
+                document.getElementById('btnClearFoto').classList.remove('hidden');
+            });
         });
 
-        // Inisialisasi awal saat halaman dibuka
-        generateInterviewID();
-        muatDataInterviewer(); 
-        muatDataProgram(); 
-        muatDataPendidikan();
-        hitungSkor();
-        updateNikCounter();
+        ktpInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            if (file.size > 8 * 1024 * 1024) {
+                document.getElementById('ktp_error').classList.remove('hidden');
+                this.value = "";
+                return;
+            }
+            document.getElementById('ktp_error').classList.add('hidden');
+            compressImageFile(file, 1400, 0.90, (dataUrl) => {
+                ktpBase64 = dataUrl;
+                document.getElementById('ktpPreview').innerHTML = `<img src="${ktpBase64}" class="w-full h-full object-cover">`;
+                document.getElementById('btnClearKtp').classList.remove('hidden');
+                prosesOcrKtp(ktpBase64);
+            });
+        });
 
         // ==============================================================
-        // 6. SUBMIT DATA KE GOOGLE APPS SCRIPT
+        // 4A. KAMERA LIVE TERPANDU BINGKAI e-KTP + AUTO CROP SESUAI BINGKAI
         // ==============================================================
-        form.addEventListener('submit', async e => {
-            e.preventDefault(); 
+        let ktpStream = null;
 
-            const finalTtdDataURL = getFinalSignatureDataURL();
-            if (!finalTtdDataURL) {
-                ttdErrorMsg.classList.remove('hidden');
-                document.getElementById('area_ttd_wrapper').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        async function bukaKameraKtpTerpandu() {
+            const modal = document.getElementById('modalKameraKtp');
+            const video = document.getElementById('videoKtpStream');
+
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                ktpInput.setAttribute('capture', 'environment');
+                ktpInput.click();
                 return;
             }
 
-            simpanDataInterviewer(finalTtdDataURL);
-            simpanDataProgram(); 
-            simpanDataPendidikan(); 
+            try {
+                ktpStream = await navigator.mediaDevices.getUserMedia({
+                    video: {
+                        facingMode: { ideal: 'environment' },
+                        width: { ideal: 1920 },
+                        height: { ideal: 1080 }
+                    },
+                    audio: false
+                });
+                video.srcObject = ktpStream;
+                modal.classList.remove('hidden');
+            } catch (err) {
+                ktpInput.setAttribute('capture', 'environment');
+                ktpInput.click();
+            }
+        }
 
-            btnSubmit.disabled = true;
-            btnSubmit.innerHTML = `<svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white inline" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Memproses...`;
+        function tutupKameraKtp() {
+            const modal = document.getElementById('modalKameraKtp');
+            const video = document.getElementById('videoKtpStream');
+            if (ktpStream) {
+                ktpStream.getTracks().forEach(track => track.stop());
+                ktpStream = null;
+            }
+            video.srcObject = null;
+            modal.classList.add('hidden');
+        }
+
+        function jepretDariKameraKtp() {
+            const video = document.getElementById('videoKtpStream');
+            const guide = document.getElementById('ktpFrameGuide');
+            if (!video.videoWidth || !video.videoHeight) return;
+
+            const vRect = video.getBoundingClientRect();
+            const gRect = guide.getBoundingClientRect();
+
+            const vw = video.videoWidth;
+            const vh = video.videoHeight;
+            const scale = Math.max(vRect.width / vw, vRect.height / vh);
+            const displayedW = vw * scale;
+            const displayedH = vh * scale;
+            const offsetX = (displayedW - vRect.width) / 2;
+            const offsetY = (displayedH - vRect.height) / 2;
+
+            const pad = 10;
+            const cropX = Math.max(0, ((gRect.left - vRect.left - pad) + offsetX) / scale);
+            const cropY = Math.max(0, ((gRect.top - vRect.top - pad) + offsetY) / scale);
+            const cropW = Math.min(vw - cropX, (gRect.width + pad * 2) / scale);
+            const cropH = Math.min(vh - cropY, (gRect.height + pad * 2) / scale);
+
+            const canvas = document.createElement('canvas');
+            const targetW = Math.min(1400, Math.round(cropW));
+            const targetH = Math.round(targetW * (cropH / cropW));
+            canvas.width = targetW;
+            canvas.height = targetH;
+
+            canvas.getContext('2d').drawImage(video, cropX, cropY, cropW, cropH, 0, 0, targetW, targetH);
+            const croppedDataUrl = canvas.toDataURL('image/jpeg', 0.92);
+
+            tutupKameraKtp();
+            document.getElementById('ktp_error').classList.add('hidden');
+            ktpBase64 = croppedDataUrl;
+            document.getElementById('ktpPreview').innerHTML = `<img src="${ktpBase64}" class="w-full h-full object-cover">`;
+            document.getElementById('btnClearKtp').classList.remove('hidden');
+            prosesOcrKtp(ktpBase64);
+        }
+
+        function jalankanUlangOcrKtp() {
+            if (!ktpBase64) return;
+            prosesOcrKtp(ktpBase64);
+        }
+
+        // ==============================================================
+        // 4B. PRA-PEMROSESAN GAMBAR & ENGINE OCR e-KTP LOKAL (TESSERACT.JS)
+        // ==============================================================
+        function preprocessKtpUntukOcr(dataUrl) {
+            return new Promise((resolve) => {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const targetW = Math.max(1200, Math.min(1800, img.width));
+                    const scale = targetW / img.width;
+                    canvas.width = targetW;
+                    canvas.height = Math.round(img.height * scale);
+
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+                    const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                    const data = imgData.data;
+
+                    const contrast = 1.48;
+                    const intercept = 128 * (1 - contrast);
+
+                    for (let i = 0; i < data.length; i += 4) {
+                        const r = data[i];
+                        const g = data[i + 1];
+                        const b = data[i + 2];
+                        let gray = 0.25 * r + 0.65 * g + 0.10 * b;
+                        gray = Math.max(0, Math.min(255, gray * contrast + intercept));
+                        data[i] = gray;
+                        data[i + 1] = gray;
+                        data[i + 2] = gray;
+                    }
+                    ctx.putImageData(imgData, 0, 0);
+                    resolve(canvas.toDataURL('image/png'));
+                };
+                img.src = dataUrl;
+            });
+        }
+
+        function koreksiDigitOcr(str) {
+            return str
+                .replace(/[OoQqDd]/g, '0')
+                .replace(/[IiLl|!]/g, '1')
+                .replace(/[Zz]/g, '2')
+                .replace(/[Ss$]/g, '5')
+                .replace(/[Gg]/g, '6')
+                .replace(/[Bb]/g, '8');
+        }
+
+        function toTitleCaseNama(str) {
+            return str
+                .toLowerCase()
+                .replace(/\b\w/g, c => c.toUpperCase())
+                .trim();
+        }
+
+        function ekstrakDataDariTeksKtp(rawText) {
+            const hasil = {
+                nik: '',
+                nama: '',
+                jenis_kelamin: '',
+                tanggal_lahir: '',
+                domisili: ''
+            };
+
+            const lines = rawText
+                .split(/\r?\n/)
+                .map(l => l.trim())
+                .filter(l => l.length > 0);
+
+            // 1. EKSTRAK NIK (16 DIGIT)
+            for (const line of lines) {
+                if (/\b(NIK|N1K|HIK|KIK)\b/i.test(line)) {
+                    const afterLabel = line.replace(/^.*?(?:NIK|N1K|HIK|KIK)\s*[:;=\-]?\s*/i, '');
+                    const digits = koreksiDigitOcr(afterLabel).replace(/\D/g, '');
+                    if (digits.length >= 16) {
+                        hasil.nik = digits.slice(0, 16);
+                        break;
+                    }
+                }
+            }
+            if (!hasil.nik) {
+                for (const line of lines) {
+                    const candidate = koreksiDigitOcr(line).replace(/\D/g, '');
+                    if (candidate.length === 16 && /^[1-9]\d{15}$/.test(candidate)) {
+                        hasil.nik = candidate;
+                        break;
+                    }
+                }
+            }
+
+            // 2. EKSTRAK NAMA LENGKAP
+            for (let i = 0; i < lines.length; i++) {
+                const line = lines[i];
+                if (/\b(NAMA|HANA|N4MA)\b/i.test(line)) {
+                    let candidate = line.replace(/^.*?(?:NAMA|HANA|N4MA)\s*[:;=\-]?\s*/i, '').trim();
+                    if (candidate.length < 3 && i + 1 < lines.length) {
+                        candidate = lines[i + 1];
+                    }
+                    candidate = candidate
+                        .replace(/[^A-Za-z\s'.,\-]/g, ' ')
+                        .replace(/\s+/g, ' ')
+                        .trim();
+                    if (candidate.length >= 3 && !/^(TEMPAT|JENIS|ALAMAT|PROVINSI|KABUPATEN|KOTA)/i.test(candidate)) {
+                        hasil.nama = toTitleCaseNama(candidate);
+                        break;
+                    }
+                }
+            }
+
+            // 3. EKSTRAK TANGGAL LAHIR (DARI TEKS ATAU FALLBACK DARI DIGIT KE 7-12 NIK)
+            const tglMatch = rawText.match(/(\d{2})\s*[\-\/\.]\s*(\d{2})\s*[\-\/\.]\s*((?:19|20)\d{2})/);
+            if (tglMatch) {
+                const dd = parseInt(tglMatch[1], 10);
+                const mm = parseInt(tglMatch[2], 10);
+                const yyyy = parseInt(tglMatch[3], 10);
+                if (dd >= 1 && dd <= 31 && mm >= 1 && mm <= 12 && yyyy >= 1940 && yyyy <= 2015) {
+                    hasil.tanggal_lahir = `${yyyy}-${String(mm).padStart(2, '0')}-${String(dd).padStart(2, '0')}`;
+                }
+            }
+
+            // 4. EKSTRAK JENIS KELAMIN
+            if (/\b(PEREMPUAN|WANITA)\b/i.test(rawText)) {
+                hasil.jenis_kelamin = 'Wanita';
+            } else if (/\b(LAKI[\s\-]*LAKI|PRIA)\b/i.test(rawText)) {
+                hasil.jenis_kelamin = 'Pria';
+            }
+
+            // Fallback Jenis Kelamin & Tanggal Lahir akurat dari struktur NIK 16 Digit Indonesia
+            if (hasil.nik && hasil.nik.length === 16) {
+                let nikDay = parseInt(hasil.nik.slice(6, 8), 10);
+                const nikMonth = parseInt(hasil.nik.slice(8, 10), 10);
+                const nikYear2 = parseInt(hasil.nik.slice(10, 12), 10);
+
+                if (!hasil.jenis_kelamin && nikDay >= 1 && nikDay <= 71) {
+                    hasil.jenis_kelamin = nikDay > 40 ? 'Wanita' : 'Pria';
+                }
+
+                if (!hasil.tanggal_lahir && nikMonth >= 1 && nikMonth <= 12) {
+                    const realDay = nikDay > 40 ? nikDay - 40 : nikDay;
+                    if (realDay >= 1 && realDay <= 31) {
+                        const current2DigitYear = new Date().getFullYear() % 100;
+                        const fullYear = nikYear2 <= current2DigitYear ? 2000 + nikYear2 : 1900 + nikYear2;
+                        hasil.tanggal_lahir = `${fullYear}-${String(nikMonth).padStart(2, '0')}-${String(realDay).padStart(2, '0')}`;
+                    }
+                }
+            }
+
+            // 5. EKSTRAK DOMISILI (KOTA / KABUPATEN DARI HEADER KTP ATAU KAB/KOTA)
+            for (const line of lines.slice(0, 4)) {
+                const kabKotaMatch = line.match(/\b(KOTA|KABUPATEN|KAB\.?)\s+([A-Z\s]{3,25})/i);
+                if (kabKotaMatch) {
+                    const prefix = kabKotaMatch[1].toUpperCase().startsWith('KAB') ? 'Kab. ' : 'Kota ';
+                    const namaWilayah = toTitleCaseNama(kabKotaMatch[2].replace(/[^A-Za-z\s]/g, ' ').replace(/\s+/g, ' '));
+                    if (namaWilayah.length >= 3) {
+                        hasil.domisili = `${prefix}${namaWilayah}`;
+                        break;
+                    }
+                }
+            }
+
+            return hasil;
+        }
+
+        function flashAndMarkOcrField(inputEl, badgeId) {
+            if (!inputEl) return;
+            inputEl.classList.remove('ocr-filled-flash');
+            void inputEl.offsetWidth;
+            inputEl.classList.add('ocr-filled-flash');
+            if (badgeId) {
+                document.getElementById(badgeId).classList.remove('hidden');
+            }
+        }
+
+        async function prosesOcrKtp(imageDataUrl) {
+            const tipsDefault = document.getElementById('ocr_tips_default');
+            const statusLoading = document.getElementById('ocr_status_loading');
+            const statusDone = document.getElementById('ocr_status_done');
+            const pctEl = document.getElementById('ocr_progress_pct');
+
+            if (typeof Tesseract === 'undefined') {
+                return;
+            }
+
+            tipsDefault.classList.add('hidden');
+            statusDone.classList.add('hidden');
+            statusLoading.classList.remove('hidden');
+            pctEl.textContent = '10%';
 
             try {
-                const inputID = document.getElementById('id_wawancara');
-                inputID.value = "Sinkronisasi No...";
-                
-                const idResponse = await fetch(`${scriptURL}?action=getLatestID`);
-                const idResult = await idResponse.json();
-                if (idResult.status === 'success') inputID.value = idResult.nextID;
+                const processedDataUrl = await preprocessKtpUntukOcr(imageDataUrl);
+                pctEl.textContent = '25%';
 
-                const formData = new FormData(form);
-                const dataObj = Object.fromEntries(formData.entries());
-
-                // Lampirkan Foto Kandidat (sudah terkompresi)
-                if (compressedFotoDataURL) {
-                    dataObj.foto_base64 = compressedFotoDataURL.split(',')[1];
-                    dataObj.foto_mimeType = 'image/jpeg';
-                    dataObj.foto_name = `${dataObj.id_wawancara}_${dataObj.nama.replace(/\s+/g, '_')}.jpg`;
-                }
-
-                // Lampirkan Foto / Upload KTP (sudah terkompresi)
-                if (compressedKtpDataURL) {
-                    dataObj.ktp_base64 = compressedKtpDataURL.split(',')[1];
-                    dataObj.ktp_mimeType = 'image/jpeg';
-                    dataObj.ktp_name = `KTP_${dataObj.id_wawancara}_${dataObj.nama.replace(/\s+/g, '_')}.jpg`;
-                }
-
-                // Lampirkan Tanda Tangan Interviewer (PNG Base64)
-                dataObj.ttd_base64 = finalTtdDataURL.split(',')[1];
-                dataObj.ttd_mimeType = 'image/png';
-                dataObj.ttd_name = `TTD_${dataObj.id_wawancara}_${dataObj.nama_interviewer.replace(/\s+/g, '_')}.png`;
-
-                const response = await fetch(scriptURL, {
-                    method: 'POST',
-                    body: JSON.stringify(dataObj) 
+                const result = await Tesseract.recognize(processedDataUrl, 'ind+eng', {
+                    logger: (m) => {
+                        if (m.status === 'recognizing text' && typeof m.progress === 'number') {
+                            const pct = Math.min(99, Math.round(25 + m.progress * 74));
+                            pctEl.textContent = `${pct}%`;
+                        }
+                    }
                 });
 
-                const result = await response.json();
+                const rawText = (result && result.data && result.data.text) ? result.data.text : '';
+                const parsed = ekstrakDataDariTeksKtp(rawText);
 
-                if (result.status === 'success') {
-                    const modalDesc = document.querySelector('#modalSukses p');
-                    modalDesc.innerHTML = `Data kandidat telah diunggah ke sistem.<br><br>No. Referensi Final: <b>${dataObj.id_wawancara}</b><br>Total Skor: <b>${dataObj.skor_akhir} (${dataObj.hasil_akhir})</b>`;
+                let filledCount = 0;
 
-                    document.getElementById('modalSukses').style.display = 'flex'; 
-                    
-                    form.reset(); 
+                if (parsed.nik) {
+                    inputNik.value = parsed.nik;
                     updateNikCounter();
-                    hitungPosturDanIMT();
-                    hitungSkor();
-                    hapusFotoKandidat();
-                    hapusFotoKtp();
-                    
-                    generateInterviewID();
-                    muatDataInterviewer(); 
-                    muatDataProgram(); 
-                    muatDataPendidikan(); 
-                    
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                } else {
-                    throw new Error(result.message);
+                    flashAndMarkOcrField(inputNik, 'badge_ocr_nik');
+                    filledCount++;
                 }
-            } catch (error) {
-                console.error('Error:', error);
-                alert('Terjadi kesalahan saat menyimpan data. Pastikan koneksi internet stabil dan coba lagi.');
-            } finally {
-                btnSubmit.disabled = false;
-                btnSubmit.textContent = 'Simpan Hasil Evaluasi';
+
+                if (parsed.nama) {
+                    const namaEl = document.getElementById('nama');
+                    namaEl.value = parsed.nama;
+                    flashAndMarkOcrField(namaEl, 'badge_ocr_nama');
+                    filledCount++;
+                }
+
+                if (parsed.jenis_kelamin) {
+                    inputJenisKelamin.value = parsed.jenis_kelamin;
+                    flashAndMarkOcrField(inputJenisKelamin, 'badge_ocr_jk');
+                    filledCount++;
+                }
+
+                if (parsed.tanggal_lahir) {
+                    const tglEl = document.getElementById('tanggal_lahir');
+                    tglEl.value = parsed.tanggal_lahir;
+                    hitungUsiaDariTanggal(parsed.tanggal_lahir);
+                    flashAndMarkOcrField(tglEl, 'badge_ocr_tgl');
+                    filledCount++;
+                }
+
+                if (parsed.domisili) {
+                    const domisiliEl = document.getElementById('domisili');
+                    domisiliEl.value = parsed.domisili;
+                    flashAndMarkOcrField(domisiliEl, 'badge_ocr_domisili');
+                    filledCount++;
+                }
+
+                if (parsed.jenis_kelamin && inputTinggi.value) {
+                    hitungPosturDanIMT();
+                }
+
+                statusLoading.classList.add('hidden');
+                statusDone.classList.remove('hidden');
+
+                const doneIcon = document.getElementById('ocr_done_icon');
+                const doneTitle = document.getElementById('ocr_done_title');
+                const doneSummary = document.getElementById('ocr_done_summary');
+
+                if (filledCount > 0) {
+                    doneIcon.className = 'w-5 h-5 shrink-0 rounded-full bg-emerald-500 text-white font-bold flex items-center justify-center text-[11px] mt-0.5';
+                    doneIcon.textContent = '✓';
+                    doneTitle.textContent = `Berhasil Mengekstrak ${filledCount} Kolom dari KTP`;
+                    doneSummary.textContent = 'Periksa kembali hasil pengisian otomatis di bawah dan koreksi langsung jika ada huruf/angka yang kurang sesuai.';
+                } else {
+                    doneIcon.className = 'w-5 h-5 shrink-0 rounded-full bg-amber-500 text-white font-bold flex items-center justify-center text-[11px] mt-0.5';
+                    doneIcon.textContent = '!';
+                    doneTitle.textContent = 'Teks KTP Belum Terbaca Optimal';
+                    doneSummary.textContent = 'Coba foto ulang dengan posisi lebih dekat & pencahayaan merata tanpa kilau lampu, atau isi kolom secara manual.';
+                }
+            } catch (err) {
+                statusLoading.classList.add('hidden');
+                statusDone.classList.remove('hidden');
+                document.getElementById('ocr_done_icon').className = 'w-5 h-5 shrink-0 rounded-full bg-amber-500 text-white font-bold flex items-center justify-center text-[11px] mt-0.5';
+                document.getElementById('ocr_done_icon').textContent = '!';
+                document.getElementById('ocr_done_title').textContent = 'Gagal Memproses OCR KTP';
+                document.getElementById('ocr_done_summary').textContent = 'Foto KTP tetap tersimpan untuk diunggah. Silakan isi data kandidat secara manual atau tekan Pindai Ulang.';
             }
+        }
+
+        // ==============================================================
+        // 5. PENGIRIMAN KE GOOGLE APPS SCRIPT
+        // ==============================================================
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+
+            if (inputNik.value.length !== 16) {
+                alert('Nomor Induk Kependudukan (NIK) harus terdiri dari tepat 16 digit angka.');
+                inputNik.focus();
+                return;
+            }
+
+            const signatureData = getActiveSignatureBase64();
+            if (!signatureData) {
+                document.getElementById('ttd_error').classList.remove('hidden');
+                document.getElementById('area_ttd_wrapper').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+            document.getElementById('ttd_error').classList.add('hidden');
+            saveTtdToStorage();
+
+            btnSubmit.disabled = true;
+            btnSubmit.innerHTML = `<svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white inline-block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Mengunggah...`;
+
+            localStorage.setItem('hr_nama_prog', document.getElementById('nama_program').value);
+            localStorage.setItem('hr_nama_int', document.getElementById('nama_interviewer').value);
+            localStorage.setItem('hr_jab_int', document.getElementById('jabatan_interviewer').value);
+            localStorage.setItem('hr_unit_int', document.getElementById('unit_kerja').value);
+
+            const formData = new FormData(form);
+            const dataObj = {};
+            formData.forEach((value, key) => { dataObj[key] = value; });
+            
+            dataObj['foto_kandidat_base64'] = photoBase64;
+            dataObj['foto_ktp_base64'] = ktpBase64;
+            dataObj['ttd_interviewer_base64'] = signatureData;
+
+            fetch(scriptURL, { method: 'POST', body: JSON.stringify(dataObj) })
+            .then(res => {
+                document.getElementById('modalSukses').style.display = 'flex';
+                
+                const pName = document.getElementById('nama_program').value;
+                const iName = document.getElementById('nama_interviewer').value;
+                const iJab = document.getElementById('jabatan_interviewer').value;
+                const iUnit = document.getElementById('unit_kerja').value;
+                
+                form.reset();
+                updateNikCounter();
+                hapusFotoKandidat();
+                hapusFotoKtp();
+                
+                document.getElementById('nama_program').value = pName;
+                document.getElementById('nama_interviewer').value = iName;
+                document.getElementById('jabatan_interviewer').value = iJab;
+                document.getElementById('unit_kerja').value = iUnit;
+                
+                document.getElementById('usia').value = "";
+                document.getElementById('imt_notif_card').classList.add('hidden');
+                document.getElementById('status_tinggi').value = "";
+                document.getElementById('imt_nilai').value = "";
+                document.getElementById('imt_status').value = "";
+                
+                // Reset output Kompetensi Inti & skor
+                document.getElementById('badge_sub1_count').textContent = "0/5";
+                document.getElementById('kualifikasi_kompetensi_inti').value = "";
+                document.getElementById('detail_kompetensi_inti').value = "";
+                document.getElementById('ringkasan_kompetensi_inti').value = "";
+                document.getElementById('kompetensi_inti_result_card').className = 'rounded-2xl border border-white/80 bg-white/55 backdrop-blur-md p-4 transition-all duration-300 shadow-sm';
+                document.getElementById('ki_badge_icon').className = 'w-6 h-6 shrink-0 rounded-full bg-slate-500/15 text-slate-600 flex items-center justify-center text-[12px] font-bold';
+                document.getElementById('ki_badge_icon').textContent = '★';
+                document.getElementById('ki_dominan_tag').textContent = 'Terisi 0 dari 5 indikator';
+                document.getElementById('ki_kualifikasi_label').className = 'text-[16px] font-bold text-slate-700 pl-8';
+                document.getElementById('ki_kualifikasi_label').textContent = 'Lengkapi seluruh 5 indikator Kompetensi Inti di atas';
+                document.getElementById('ki_kualifikasi_desc').className = 'text-[12px] text-slate-500 pl-8 mt-0.5';
+                document.getElementById('ki_kualifikasi_desc').textContent = 'Sistem akan otomatis menentukan kualifikasi level kandidat (Staff, Officer, Manager, Group Head, atau Pejabat Eksekutif).';
+
+                document.getElementById('badge_sub2').textContent = "0.00";
+                document.getElementById('badge_sub3').textContent = "0.00";
+                document.getElementById('skor_sasaran_jabatan').value = "0.00";
+                document.getElementById('skor_penilaian_lainnya').value = "0.00";
+                document.getElementById('skor_akhir').value = "0.00";
+                document.getElementById('hasil_akhir').value = "";
+
+                fetchRefCode();
+            })
+            .catch(err => alert('Gagal mengirim data! Periksa koneksi internet Anda.'))
+            .finally(() => {
+                btnSubmit.disabled = false;
+                btnSubmit.textContent = "Simpan Hasil Evaluasi";
+            });
         });
     </script>
 </body>
