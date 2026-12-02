@@ -1,0 +1,1947 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Evaluasi Interview Awal</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tesseract.js v5 untuk OCR e-KTP lokal di browser -->
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { 
+                        sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"Segoe UI"', 'Roboto', 'sans-serif'] 
+                    },
+                    colors: {
+                        apple: {
+                            blue: '#007AFF',
+                            blueHover: '#0056b3'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @keyframes blob {
+            0% { transform: translate(0px, 0px) scale(1); }
+            33% { transform: translate(30px, -50px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+            100% { transform: translate(0px, 0px) scale(1); }
+        }
+        .animate-blob { animation: blob 10s infinite alternate; }
+        .animation-delay-2000 { animation-delay: 2s; }
+        .animation-delay-4000 { animation-delay: 4s; }
+
+        @keyframes ocrPulse {
+            0% { box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.35); background-color: rgba(239, 246, 255, 0.92); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 122, 255, 0); }
+        }
+        .ocr-filled-flash {
+            animation: ocrPulse 1.8s ease-out;
+        }
+
+        textarea::-webkit-scrollbar { width: 6px; }
+        textarea::-webkit-scrollbar-track { background: transparent; }
+        textarea::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.2); border-radius: 10px; }
+        
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+        input[type=number] { -moz-appearance: textfield; }
+
+        /* Pola papan catur halus untuk pratinjau PNG transparan */
+        .bg-checkerboard {
+            background-image: linear-gradient(45deg, rgba(0,0,0,0.04) 25%, transparent 25%),
+                              linear-gradient(-45deg, rgba(0,0,0,0.04) 25%, transparent 25%),
+                              linear-gradient(45deg, transparent 75%, rgba(0,0,0,0.04) 75%),
+                              linear-gradient(-45deg, transparent 75%, rgba(0,0,0,0.04) 75%);
+            background-size: 16px 16px;
+            background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+        }
+    </style>
+</head>
+<body class="text-slate-800 font-sans antialiased min-h-screen relative selection:bg-apple-blue selection:text-white">
+
+    <!-- Latar Belakang Liquid Mesh Gradient -->
+    <div class="fixed top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none bg-[#f2f2f7]">
+        <div class="absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-blue-300/40 mix-blend-multiply filter blur-[80px] animate-blob"></div>
+        <div class="absolute top-[20%] right-[-10%] w-[40vw] h-[40vw] rounded-full bg-purple-300/40 mix-blend-multiply filter blur-[80px] animate-blob animation-delay-2000"></div>
+        <div class="absolute bottom-[-20%] left-[20%] w-[60vw] h-[60vw] rounded-full bg-pink-300/40 mix-blend-multiply filter blur-[80px] animate-blob animation-delay-4000"></div>
+    </div>
+
+    <div class="max-w-3xl mx-auto p-4 md:p-8 relative z-10">
+        
+        <!-- Header Form Liquid Glass -->
+        <div class="text-center mb-10 mt-6 bg-white/30 backdrop-blur-2xl border border-white/50 shadow-[0_8px_32px_rgba(0,0,0,0.05)] rounded-[2.5rem] p-8">
+            <h1 class="text-3xl md:text-4xl font-bold text-slate-900 mb-2 tracking-tight">Form Evaluasi Interview</h1>
+            <p class="text-[15px] font-semibold text-apple-blue mb-1">Grup Rekrutmen, Manajemen Karir & Kinerja</p>
+            <p class="text-[14px] text-slate-500">Pencatatan walk-in interview kandidat</p>
+            <p class="text-[14px] text-slate-500">Divisi Human Capital</p>
+        </div>
+        
+        <form id="evaluasiForm" class="space-y-6">
+            
+            <!-- No Referensi -->
+            <div class="flex justify-end items-center mb-2">
+                <div class="bg-white/40 backdrop-blur-xl px-4 py-2 rounded-2xl border border-white/60 shadow-[0_4px_16px_rgba(0,0,0,0.03)] flex items-center gap-3">
+                    <label for="id_wawancara" class="text-[13px] font-medium text-slate-500">No. Ref:</label>
+                    <input type="text" id="id_wawancara" name="id_wawancara" readonly 
+                        class="bg-transparent text-slate-800 font-mono font-bold text-center w-32 outline-none cursor-not-allowed" value="Memuat...">
+                </div>
+            </div>
+
+            <!-- BAGIAN 1: PROGRAM REKRUTMEN -->
+            <div class="bg-white/40 backdrop-blur-2xl rounded-[2rem] shadow-[0_8px_32px_rgba(0,0,0,0.04)] border border-white/60 p-6 md:p-8">
+                <h2 class="text-[17px] font-bold text-slate-800 mb-5 tracking-tight flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-full bg-white/50 shadow-sm flex items-center justify-center text-apple-blue">1</span> 
+                    Program Rekrutmen
+                </h2>
+                
+                <div class="space-y-5">
+                    <div>
+                        <label for="nama_program" class="block text-[14px] font-medium text-slate-700 mb-2 ml-1">Nama Program Rekrutmen</label>
+                        <input type="text" id="nama_program" name="nama_program" required placeholder="Contoh: Management Trainee 2026"
+                            class="w-full px-4 py-3.5 rounded-2xl border border-white/60 bg-white/40 backdrop-blur-md focus:bg-white/70 focus:ring-4 focus:ring-apple-blue/20 outline-none transition-all text-[15px] placeholder-slate-400 shadow-[inset_0_2px_4px_rgba(0,0,0,0.02)]">
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div>
+                            <label for="posisi_lamaran" class="block text-[14px] font-medium text-slate-700 mb-2 ml-1">Posisi Lamaran</label>
+                            <input type="text" id="posisi_lamaran" name="posisi_lamaran" required placeholder="Contoh: Frontend Developer"
+                                class="w-full px-4 py-3.5 rounded-2xl border border-white/60 bg-white/40 backdrop-blur-md focus:bg-white/70 focus:ring-4 focus:ring-apple-blue/20 outline-none transition-all text-[15px] placeholder-slate-400 shadow-[inset_0_2px_4px_rgba(0,0,0,0.02)]">
+                        </div>
+                        <div>
+                            <label for="status_kerja" class="block text-[14px] font-medium text-slate-700 mb-2 ml-1">Status Hubungan Kerja</label>
+                            <select id="status_kerja" name="status_kerja" required
+                                class="w-full px-4 py-3.5 rounded-2xl border border-white/60 bg-white/40 backdrop-blur-md focus:bg-white/70 focus:ring-4 focus:ring-apple-blue/20 outline-none transition-all text-[15px] shadow-[inset_0_2px_4px_rgba(0,0,0,0.02)] appearance-none cursor-pointer">
+                                <option value="">-- Pilih Status --</option>
+                                <option value="Tetap">Karyawan Tetap (PKWTT)</option>
+                                <option value="Kontrak">Karyawan Kontrak (PKWT)</option>
+                                <option value="Abdi bjb">Abdi bjb</option>
+                                <option value="Maganghub">Maganghub</option>
+                                <option value="Outsourcing">Outsourcing</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BAGIAN 2: DATA KANDIDAT -->
+            <div class="bg-white/40 backdrop-blur-2xl rounded-[2rem] shadow-[0_8px_32px_rgba(0,0,0,0.04)] border border-white/60 p-6 md:p-8">
+                <h2 class="text-[17px] font-bold text-slate-800 mb-5 tracking-tight flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-full bg-white/50 shadow-sm flex items-center justify-center text-apple-blue">2</span> 
+                    Data Kandidat
+                </h2>
+                
+                <!-- BARIS UPLOAD OPTIMIZED: FOTO KANDIDAT & FOTO / UPLOAD KTP + OCR BERDAMPINGAN -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                    <!-- Kolom 1: Foto Kandidat -->
+                    <div class="flex flex-col items-center justify-between p-5 rounded-3xl bg-white/30 backdrop-blur-md border border-white/50 shadow-inner">
+                        <span class="text-[13px] font-semibold text-slate-700 mb-3">Foto Kandidat</span>
+                        <input type="file" id="foto_kandidat" name="foto_kandidat" accept="image/*" class="hidden">
+                        
+                        <div class="relative mb-3.5">
+                            <div id="photoPreview" class="w-28 h-36 bg-white/55 backdrop-blur-lg border border-white/80 shadow-sm rounded-2xl flex items-center justify-center overflow-hidden text-slate-400 text-center text-[12px]">
+                                <span class="block px-2">
+                                    <svg class="w-7 h-7 mx-auto mb-1 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                                    Pas Foto
+                                </span>
+                            </div>
+                            <button type="button" id="btnClearFoto" onclick="hapusFotoKandidat()" title="Hapus Foto"
+                                class="hidden absolute -top-2 -right-2 w-6 h-6 rounded-full bg-rose-500 hover:bg-rose-600 text-white text-[13px] font-bold shadow-md flex items-center justify-center transition-colors">
+                                ×
+                            </button>
+                        </div>
+                        <p id="foto_error" class="text-rose-500 text-[12px] font-medium hidden mb-2.5">Peringatan: Maks 8MB!</p>
+                        
+                        <div class="flex w-full max-w-[230px] gap-2.5">
+                            <button type="button" onclick="pilihKamera()" class="flex-1 flex items-center justify-center gap-1.5 text-[13px] font-semibold text-white bg-apple-blue hover:bg-apple-blueHover py-2.5 rounded-xl shadow-sm transition-colors">
+                                📸 Kamera
+                            </button>
+                            <button type="button" onclick="pilihGaleri()" class="flex-1 flex items-center justify-center gap-1.5 text-[13px] font-semibold text-apple-blue bg-white/75 hover:bg-white border border-white/80 py-2.5 rounded-xl shadow-sm transition-colors">
+                                🖼️ Galeri
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Kolom 2: Foto / Upload KTP (Auto OCR) -->
+                    <div class="flex flex-col items-center justify-between p-5 rounded-3xl bg-white/30 backdrop-blur-md border border-white/50 shadow-inner">
+                        <div class="flex items-center gap-1.5 mb-3">
+                            <span class="text-[13px] font-semibold text-slate-700">Foto / Upload KTP</span>
+                            <span class="text-[10px] font-bold text-apple-blue bg-apple-blue/10 px-2 py-0.5 rounded-full">Auto-OCR</span>
+                        </div>
+                        <input type="file" id="foto_ktp" name="foto_ktp" accept="image/*" class="hidden">
+                        
+                        <div class="relative mb-3.5">
+                            <div id="ktpPreview" class="w-56 h-36 bg-white/55 backdrop-blur-lg border border-white/80 shadow-sm rounded-2xl flex items-center justify-center overflow-hidden text-slate-400 text-center text-[11px] relative">
+                                <!-- Panduan visual tata letak e-KTP sebelum foto diunggah -->
+                                <div class="w-full h-full p-2.5 flex flex-col justify-between">
+                                    <div class="text-[9px] font-bold tracking-wider text-slate-400 uppercase border-b border-dashed border-slate-300 pb-1">
+                                        Posisikan e-KTP Sejajar Bingkai
+                                    </div>
+                                    <div class="flex items-center justify-between gap-2 my-auto px-1">
+                                        <div class="flex-1 space-y-1.5 text-left">
+                                            <div class="h-2 w-24 rounded bg-apple-blue/20 border border-apple-blue/30 flex items-center px-1 text-[8px] font-mono text-apple-blue font-bold">NIK 16 DIGIT</div>
+                                            <div class="h-1.5 w-20 rounded bg-slate-300/70"></div>
+                                            <div class="h-1.5 w-16 rounded bg-slate-300/70"></div>
+                                            <div class="h-1.5 w-20 rounded bg-slate-300/70"></div>
+                                        </div>
+                                        <div class="w-11 h-14 rounded-lg border border-dashed border-slate-400/70 bg-slate-200/40 flex flex-col items-center justify-center text-[8px] text-slate-400 leading-tight">
+                                            <span>Foto</span>
+                                            <span>KTP</span>
+                                        </div>
+                                    </div>
+                                    <div class="text-[9px] text-slate-400">
+                                        Hindari pantulan lampu & tulisan buram
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" id="btnClearKtp" onclick="hapusFotoKtp()" title="Hapus KTP"
+                                class="hidden absolute -top-2 -right-2 w-6 h-6 rounded-full bg-rose-500 hover:bg-rose-600 text-white text-[13px] font-bold shadow-md flex items-center justify-center transition-colors z-10">
+                                ×
+                            </button>
+                        </div>
+                        <p id="ktp_error" class="text-rose-500 text-[12px] font-medium hidden mb-2">Peringatan: Maks 8MB!</p>
+                        
+                        <div class="flex w-full max-w-[230px] gap-2.5">
+                            <button type="button" onclick="bukaKameraKtpTerpandu()" class="flex-1 flex items-center justify-center gap-1.5 text-[13px] font-semibold text-white bg-apple-blue hover:bg-apple-blueHover py-2.5 rounded-xl shadow-sm transition-colors">
+                                📸 Kamera
+                            </button>
+                            <button type="button" onclick="pilihGaleriKtp()" class="flex-1 flex items-center justify-center gap-1.5 text-[13px] font-semibold text-apple-blue bg-white/75 hover:bg-white border border-white/80 py-2.5 rounded-xl shadow-sm transition-colors">
+                                🖼️ Galeri
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PANEL PANDUAN PRESISI FOTO KTP & STATUS HASIL OCR -->
+                <div id="ocr_guide_panel" class="mb-6 rounded-2xl bg-white/50 backdrop-blur-md border border-white/80 p-3.5 text-[12px] text-slate-600 transition-all">
+                    <div id="ocr_tips_default" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div class="flex items-start gap-2.5">
+                            <span class="w-5 h-5 shrink-0 rounded-full bg-apple-blue/15 text-apple-blue font-bold flex items-center justify-center text-[11px] mt-0.5">i</span>
+                            <div>
+                                <p class="font-semibold text-slate-800">Panduan Foto KTP Presisi untuk Isi Otomatis (OCR):</p>
+                                <p class="text-slate-500 leading-relaxed">1) Posisikan e-KTP mendatar & penuh memenuhi bingkai · 2) Pastikan area <strong>NIK & Nama</strong> terang tanpa kilau flash · 3) Isian otomatis tetap dapat Anda edit manual.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Status Loading OCR -->
+                    <div id="ocr_status_loading" class="hidden flex items-center justify-between gap-3 py-0.5">
+                        <div class="flex items-center gap-2.5">
+                            <svg class="animate-spin h-4 w-4 text-apple-blue shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                            <div>
+                                <p id="ocr_progress_title" class="font-semibold text-slate-800">Memindai teks e-KTP secara lokal...</p>
+                                <p id="ocr_progress_sub" class="text-[11px] text-slate-500">Meningkatkan kontras & mengekstrak NIK, Nama, Tanggal Lahir, Jenis Kelamin, dan Domisili</p>
+                            </div>
+                        </div>
+                        <span id="ocr_progress_pct" class="text-[12px] font-mono font-bold text-apple-blue bg-apple-blue/10 px-2.5 py-0.5 rounded-full">0%</span>
+                    </div>
+
+                    <!-- Status Hasil OCR -->
+                    <div id="ocr_status_done" class="hidden flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-start gap-2">
+                            <span id="ocr_done_icon" class="w-5 h-5 shrink-0 rounded-full bg-emerald-500 text-white font-bold flex items-center justify-center text-[11px] mt-0.5">✓</span>
+                            <div>
+                                <p id="ocr_done_title" class="font-semibold text-slate-800">Pemindaian KTP Selesai</p>
+                                <p id="ocr_done_summary" class="text-[11px] text-slate-600">Silakan periksa kembali kolom bertanda OCR dan koreksi langsung jika ada huruf/angka yang kurang tepat.</p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="jalankanUlangOcrKtp()"
+                            class="text-[11px] font-semibold text-apple-blue bg-white hover:bg-apple-blue/10 border border-apple-blue/25 px-3 py-1.5 rounded-xl transition-colors shrink-0">
+                            🔄 Pindai Ulang KTP
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="space-y-5">
+                    <!-- KOLOM BARU: NIK (16 DIGIT) -->
+                    <div>
+                        <div class="flex items-center justify-between mb-2 ml-1 mr-1">
+                            <label for="nik" class="block text-[14px] font-medium text-slate-700">NIK (Nomor Induk Kependudukan)</label>
+                            <span id="badge_ocr_nik" class="hidden text-[10px] font-semibold text-apple-blue bg-apple-blue/10 px-2 py-0.5 rounded-full">Terisi OCR · Dapat Diedit</span>
+                        </div>
+                        <div class="relative">
+                            <input type="text" id="nik" name="nik" inputmode="numeric" maxlength="16" required placeholder="16 digit NIK sesuai e-KTP..."
+                                class="w-full pl-4 pr-16 py-3.5 rounded-2xl border border-white/60 bg-white/40 backdrop-blur-md focus:bg-white/70 focus:ring-4 focus:ring-apple-blue/20 outline-none transition-all font-mono text-[15px] tracking-wide placeholder-slate-400 placeholder:font-sans shadow-[inset_0_2px_4px_rgba(0,0,0,0.02)]">
+                            <span id="nik_counter" class="absolute right-4 top-1/2 -translate-y-1/2 text-[11px] font-mono font-semibold text-slate-400 pointer-events-none">0/16</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-2 ml-1 mr-1">
+                            <label for="nama" class="block text-[14px] font-medium text-slate-700">Nama Lengkap Sesuai KTP</label>
+                            <span id="badge_ocr_nama" class="hidden text-[10px] font-semibold text-apple-blue bg-apple-blue/10 px-2 py-0.5 rounded-full">Terisi OCR · Dapat Diedit</span>
+                        </div>
+                        <input type="text" id="nama" name="nama" required placeholder="Ketik nama lengkap..."
+                            class="w-full px-4 py-3.5 rounded-2xl border border-white/60 bg-white/40 backdrop-blur-md focus:bg-white/70 focus:ring-4 focus:ring-apple-blue/20 outline-none transition-all text-[15px] placeholder-slate-400 shadow-[inset_0_2px_4px_rgba(0,0,0,0.02)]">
+                    </div>                
+                    
+                    <div class="grid grid-cols-2 gap-5">
+                        <div>
+                            <div class="flex items-center justify-between mb-2 ml-1 mr-1">
+                                <label for="jenis_kelamin" class="block text-[14px] font-medium text-slate-700">Jenis Kelamin</label>
+                                <span id="badge_ocr_jk" class="hidden text-[10px] font-semibold text-apple-blue bg-apple-blue/10 px-2 py-0.5 rounded-full">OCR</span>
+                            </div>
+                            <select id="jenis_kelamin" name="jenis_kelamin" required
+                                class="w-full px-4 py-3.5 rounded-2xl border border-white/60 bg-white/40 backdrop-blur-md focus:bg-white/70 focus:ring-4 focus:ring-apple-blue/20 outline-none transition-all text-[15px] appearance-none cursor-pointer shadow-[inset_0_2px_4px_rgba(0,0,0,0.02)]">
+                                <option value="">-- Pilih --</option>
+                                <option value="Pria">Pria</option>
+                                <option value="Wanita">Wanita</option>
+                            </select>
+                        </div>
+                        <div>
+                            <div class="flex items-center justify-between mb-2 ml-1 mr-1">
+                                <label for="tanggal_lahir" class="block text-[14px] font-medium text-slate-700">Tgl Lahir</label>
+                                <span id="badge_ocr_tgl" class="hidden text-[10px] font-semibold text-apple-blue bg-apple-blue/10 px-2 py-0.5 rounded-full">OCR</span>
+                            </div>
+                            <input type="date" id="tanggal_lahir" name="tanggal_lahir" required
+                                class="w-full px-4 py-3.5 rounded-2xl border border-white/60 bg-white/40 backdrop-blur-md focus:bg-white/70 focus:ring-4 focus:ring-apple-blue/20 outline-none transition-all text-[15px] shadow-[inset_0_2px_4px_rgba(0,0,0,0.02)]">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="usia" class="block text-[14px] font-medium text-slate-700 mb-2 ml-1">Usia</label>
+                            <input type="text" id="usia" name="usia" readonly placeholder="Otomatis (Tahun & Bulan)" 
+                                class="w-full px-4 py-3.5 rounded-2xl border border-white/40 bg-black/5 text-slate-600 cursor-not-allowed outline-none font-medium text-[15px]">
+                        </div>
+                        <div>
+                            <div class="flex items-center justify-between mb-2 ml-1 mr-1">
+                                <label for="domisili" class="block text-[14px] font-medium text-slate-700">Domisili</label>
+                                <span id="badge_ocr_domisili" class="hidden text-[10px] font-semibold text-apple-blue bg-apple-blue/10 px-2 py-0.5 rounded-full">OCR</span>
+                            </div>
+                            <input type="text" id="domisili" name="domisili" required placeholder="Cth: Bandung"
+                                class="w-full px-4 py-3.5 rounded-2xl border border-white/60 bg-white/40 backdrop-blur-md focus:bg-white/70 focus:ring-4 focus:ring-apple-blue/20 outline-none transition-all text-[15px] placeholder-slate-400 shadow-[inset_0_2px_4px_rgba(0,0,0,0.02)]">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="no_hp" class="block text-[14px] font-medium text-slate-700 mb-2 ml-1">No. HP / WhatsApp Aktif</label>
+                        <input type="tel" id="no_hp" name="no_hp" inputmode="tel" required placeholder="Cth: 081234567890"
+                            class="w-full px-4 py-3.5 rounded-2xl border border-white/60 bg-white/40 backdrop-blur-md focus:bg-white/70 focus:ring-4 focus:ring-apple-blue/20 outline-none transition-all text-[15px] placeholder-slate-400 shadow-[inset_0_2px_4px_rgba(0,0,0,0.02)]">
+                    </div>
+
+                    <!-- Tinggi & Berat Badan + Panel Notifikasi Konklusi Tinggi & IMT Otomatis -->
+                    <div class="space-y-3">
+                        <div class="grid grid-cols-2 gap-5">
+                            <div>
+                                <label for="tinggi_badan" class="block text-[14px] font-medium text-slate-700 mb-2 ml-1">Tinggi Badan</label>
+                                <div class="relative">
+                                    <input type="number" id="tinggi_badan" name="tinggi_badan" min="50" max="250" step="0.1" required placeholder="Cth: 170"
+                                        class="w-full pl-4 pr-12 py-3.5 rounded-2xl border border-white/60 bg-white/40 backdrop-blur-md focus:bg-white/70 focus:ring-4 focus:ring-apple-blue/20 outline-none transition-all text-[15px] placeholder-slate-400 shadow-[inset_0_2px_4px_rgba(0,0,0,0.02)]">
+                                    <span class="absolute right-4 top-1/2 -translate-y-1/2 text-[13px] font-semibold text-slate-400 pointer-events-none">cm</span>
+                                </div>
+                            </div>
+                            <div>
+                                <label for="berat_badan" class="block text-[14px] font-medium text-slate-700 mb-2 ml-1">Berat Badan</label>
+                                <div class="relative">
+                                    <input type="number" id="berat_badan" name="berat_badan" min="20" max="250" step="0.1" required placeholder="Cth: 65"
+                                        class="w-full pl-4 pr-12 py-3.5 rounded-2xl border border-white/60 bg-white/40 backdrop-blur-md focus:bg-white/70 focus:ring-4 focus:ring-apple-blue/20 outline-none transition-all text-[15px] placeholder-slate-400 shadow-[inset_0_2px_4px_rgba(0,0,0,0.02)]">
+                                    <span class="absolute right-4 top-1/2 -translate-y-1/2 text-[13px] font-semibold text-slate-400 pointer-events-none">kg</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Hidden Inputs untuk dikirim ke Google Sheets -->
+                        <input type="hidden" id="status_tinggi" name="status_tinggi" value="">
+                        <input type="hidden" id="imt_nilai" name="imt_nilai" value="">
+                        <input type="hidden" id="imt_status" name="imt_status" value="">
+
+                        <!-- Kartu Notifikasi Konklusi Tinggi Badan & IMT (Feedback Interviewer) -->
+                        <div id="imt_notif_card" class="hidden rounded-2xl border p-4 backdrop-blur-md transition-all duration-300 shadow-sm">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                                <div class="flex items-center gap-2">
+                                    <span id="imt_badge_icon" class="w-6 h-6 shrink-0 rounded-full flex items-center justify-center text-[13px] font-bold"></span>
+                                    <span id="imt_status_label" class="text-[14px] font-bold tracking-tight"></span>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span id="tinggi_status_tag" class="hidden text-[11px] font-semibold px-2.5 py-0.5 rounded-full"></span>
+                                    <span id="imt_kategori_tag" class="hidden text-[11px] font-semibold px-2.5 py-0.5 rounded-full"></span>
+                                    <span id="imt_nilai_badge" class="hidden text-[12px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-white/80 border border-white"></span>
+                                </div>
+                            </div>
+                            <p id="imt_feedback_text" class="text-[13px] leading-relaxed pl-8"></p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div>
+                            <label for="pendidikan" class="block text-[14px] font-medium text-slate-700 mb-2 ml-1">Pendidikan</label>
+                            <select id="pendidikan" name="pendidikan" required
+                                class="w-full px-4 py-3.5 rounded-2xl border border-white/60 bg-white/40 backdrop-blur-md focus:bg-white/70 focus:ring-4 focus:ring-apple-blue/20 outline-none transition-all text-[15px] appearance-none cursor-pointer shadow-[inset_0_2px_4px_rgba(0,0,0,0.02)]">
+                                <option value="">-- Pilih --</option>
+                                <option value="SMA/SMK">SMA / SMK Sederajat</option>
+                                <option value="D3">Diploma 3 (D3)</option>
+                                <option value="S1">Sarjana (S1 / D4)</option>
+                                <option value="S2">Magister (S2)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="institusi" class="block text-[14px] font-medium text-slate-700 mb-2 ml-1">Institusi</label>
+                            <input type="text" id="institusi" name="institusi" required placeholder="Cth: Universitas X"
+                                class="w-full px-4 py-3.5 rounded-2xl border border-white/60 bg-white/40 backdrop-blur-md focus:bg-white/70 focus:ring-4 focus:ring-apple-blue/20 outline-none transition-all text-[15px] placeholder-slate-400 shadow-[inset_0_2px_4px_rgba(0,0,0,0.02)]">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="jurusan" class="block text-[14px] font-medium text-slate-700 mb-2 ml-1">Jurusan / Program Studi</label>
+                        <input type="text" id="jurusan" name="jurusan" required placeholder="Cth: Ilmu Komputer"
+                            class="w-full px-4 py-3.5 rounded-2xl border border-white/60 bg-white/40 backdrop-blur-md focus:bg-white/70 focus:ring-4 focus:ring-apple-blue/20 outline-none transition-all text-[15px] placeholder-slate-400 shadow-[inset_0_2px_4px_rgba(0,0,0,0.02)]">
+                    </div>
+                </div>
+            </div>
+
+            <!-- BAGIAN 3: PENILAIAN INTERVIEW (GUIDANCE MINIMALIS + GROUPED LIST + SKALA 0-5) -->
+            <div class="bg-white/40 backdrop-blur-2xl rounded-[2rem] shadow-[0_8px_32px_rgba(0,0,0,0.04)] border border-white/60 p-6 md:p-8 space-y-7">
+                <div>
+                    <h2 class="text-[17px] font-bold text-slate-800 tracking-tight flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-full bg-white/50 shadow-sm flex items-center justify-center text-apple-blue">3</span> 
+                        Penilaian Interview
+                    </h2>
+                </div>
+
+                <!-- GUIDANCE / DEFINISI UMUM SKORING -->
+                <div class="bg-white/55 backdrop-blur-md rounded-2xl border border-white/80 px-4 py-3.5 md:px-5 md:py-4 shadow-sm">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-1 border-b border-slate-200/70">
+                        <span class="text-[13px] font-bold text-slate-800 tracking-tight">Panduan Definisi Skala Penilaian</span>
+                        <span class="text-[11px] font-semibold text-apple-blue bg-apple-blue/10 px-2.5 py-0.5 rounded-full">Sub-Penilaian 1 & 2</span>
+                    </div>
+                    <div class="divide-y divide-slate-200/60 text-[12px]">
+                        <div class="py-2 flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-4">
+                            <div class="sm:w-44 shrink-0 flex items-center gap-2 h-5">
+                                <span class="w-5 h-5 shrink-0 rounded-md bg-slate-600 text-white font-bold flex items-center justify-center text-[11px]">0</span>
+                                <span class="font-bold text-slate-800">Tidak Teramati</span>
+                            </div>
+                            <p class="text-slate-600 leading-5">Perilaku atau indikator yang diharapkan tidak muncul atau tidak teramati selama proses wawancara.</p>
+                        </div>
+                        <div class="py-2 flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-4">
+                            <div class="sm:w-44 shrink-0 flex items-center gap-2 h-5">
+                                <span class="w-5 h-5 shrink-0 rounded-md bg-apple-blue text-white font-bold flex items-center justify-center text-[11px]">1</span>
+                                <span class="font-bold text-slate-800">Basic</span>
+                            </div>
+                            <p class="text-slate-600 leading-5">Mampu memahami konsep dasar serta prinsip kerja terkait kompetensi yang dipersyaratkan.</p>
+                        </div>
+                        <div class="py-2 flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-4">
+                            <div class="sm:w-44 shrink-0 flex items-center gap-2 h-5">
+                                <span class="w-5 h-5 shrink-0 rounded-md bg-apple-blue text-white font-bold flex items-center justify-center text-[11px]">2</span>
+                                <span class="font-bold text-slate-800">Primary</span>
+                            </div>
+                            <p class="text-slate-600 leading-5">Menguasai tingkat <em>Basic</em> serta mampu mengimplementasikan kompetensi tersebut dalam pelaksanaan tugas rutin.</p>
+                        </div>
+                        <div class="py-2 flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-4">
+                            <div class="sm:w-44 shrink-0 flex items-center gap-2 h-5">
+                                <span class="w-5 h-5 shrink-0 rounded-md bg-apple-blue text-white font-bold flex items-center justify-center text-[11px]">3</span>
+                                <span class="font-bold text-slate-800">Intermediate</span>
+                            </div>
+                            <p class="text-slate-600 leading-5">Menguasai tingkat <em>Basic</em> & <em>Primary</em>, serta mampu melakukan analisis, interpretasi data/situasi, dan pemantauan (<em>monitoring</em>).</p>
+                        </div>
+                        <div class="py-2 flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-4">
+                            <div class="sm:w-44 shrink-0 flex items-center gap-2 h-5">
+                                <span class="w-5 h-5 shrink-0 rounded-md bg-apple-blue text-white font-bold flex items-center justify-center text-[11px]">4</span>
+                                <span class="font-bold text-slate-800">Advance</span>
+                            </div>
+                            <p class="text-slate-600 leading-5">Menguasai tingkat sebelumnya serta mampu mengevaluasi efektivitas proses, menyusun rekomendasi, dan memberikan masukan (<em>input</em>) strategis.</p>
+                        </div>
+                        <div class="pt-2 pb-0.5 flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-4">
+                            <div class="sm:w-44 shrink-0 flex items-center gap-2 h-5">
+                                <span class="w-5 h-5 shrink-0 rounded-md bg-apple-blue text-white font-bold flex items-center justify-center text-[11px]">5</span>
+                                <span class="font-bold text-slate-800">Expert</span>
+                            </div>
+                            <p class="text-slate-600 leading-5">Menguasai seluruh tingkatan serta mampu merancang (<em>mendesain</em>), mengembangkan sistem/metode baru, dan menjadi panutan (<em>role model</em>).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUB PENILAIAN 1: KOMPETENSI INTI (BOBOT 35%) -->
+                <div class="space-y-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+                        <div>
+                            <h3 class="text-[15px] font-bold text-slate-900">1. Kompetensi Inti</h3>
+                            <p class="text-[11px] text-slate-500">0 Tidak Teramati · 1 Basic · 2 Primary · 3 Intermediate · 4 Advance · 5 Expert</p>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-[11px] font-semibold text-apple-blue bg-apple-blue/10 px-2.5 py-0.5 rounded-full">35%</span>
+                            <span id="badge_sub1" class="text-[12px] font-mono font-bold text-slate-700 bg-white/70 border border-white/80 px-2.5 py-0.5 rounded-full">0.00</span>
+                        </div>
+                    </div>
+                    <input type="hidden" id="skor_kompetensi_inti" name="skor_kompetensi_inti" value="0.00">
+
+                    <div class="bg-white/40 backdrop-blur-md rounded-2xl border border-white/70 divide-y divide-white/60 overflow-hidden shadow-sm">
+                        <div class="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 hover:bg-white/30 transition-colors">
+                            <span class="text-[14px] font-medium text-slate-800">Strive for Excellence</span>
+                            <div class="inline-flex bg-slate-900/[0.04] p-1 rounded-xl border border-white/60 self-start sm:self-auto">
+                                <label class="cursor-pointer"><input type="radio" name="skala_strive_excellence" value="0" required class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-slate-600 peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">0</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="skala_strive_excellence" value="1" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">1</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="skala_strive_excellence" value="2" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">2</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="skala_strive_excellence" value="3" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">3</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="skala_strive_excellence" value="4" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">4</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="skala_strive_excellence" value="5" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">5</span></label>
+                            </div>
+                        </div>
+
+                        <div class="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 hover:bg-white/30 transition-colors">
+                            <span class="text-[14px] font-medium text-slate-800">Synergistic Collaboration</span>
+                            <div class="inline-flex bg-slate-900/[0.04] p-1 rounded-xl border border-white/60 self-start sm:self-auto">
+                                <label class="cursor-pointer"><input type="radio" name="skala_synergistic_collab" value="0" required class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-slate-600 peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">0</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="skala_synergistic_collab" value="1" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">1</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="skala_synergistic_collab" value="2" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">2</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="skala_synergistic_collab" value="3" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">3</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="skala_synergistic_collab" value="4" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">4</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="skala_synergistic_collab" value="5" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">5</span></label>
+                            </div>
+                        </div>
+
+                        <div class="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 hover:bg-white/30 transition-colors">
+                            <span class="text-[14px] font-medium text-slate-800">Stakeholder Orientation</span>
+                            <div class="inline-flex bg-slate-900/[0.04] p-1 rounded-xl border border-white/60 self-start sm:self-auto">
+                                <label class="cursor-pointer"><input type="radio" name="skala_stakeholder_orient" value="0" required class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-slate-600 peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">0</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="skala_stakeholder_orient" value="1" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">1</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="skala_stakeholder_orient" value="2" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">2</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="skala_stakeholder_orient" value="3" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">3</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="skala_stakeholder_orient" value="4" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">4</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="skala_stakeholder_orient" value="5" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">5</span></label>
+                            </div>
+                        </div>
+
+                        <div class="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 hover:bg-white/30 transition-colors">
+                            <span class="text-[14px] font-medium text-slate-800">Driving Digital Innovation</span>
+                            <div class="inline-flex bg-slate-900/[0.04] p-1 rounded-xl border border-white/60 self-start sm:self-auto">
+                                <label class="cursor-pointer"><input type="radio" name="skala_digital_innovation" value="0" required class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-slate-600 peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">0</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="skala_digital_innovation" value="1" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">1</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="skala_digital_innovation" value="2" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">2</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="skala_digital_innovation" value="3" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">3</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="skala_digital_innovation" value="4" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">4</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="skala_digital_innovation" value="5" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">5</span></label>
+                            </div>
+                        </div>
+
+                        <div class="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 hover:bg-white/30 transition-colors">
+                            <span class="text-[14px] font-medium text-slate-800">Analytical Problem Solving & Planning</span>
+                            <div class="inline-flex bg-slate-900/[0.04] p-1 rounded-xl border border-white/60 self-start sm:self-auto">
+                                <label class="cursor-pointer"><input type="radio" name="skala_analytical_planning" value="0" required class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-slate-600 peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">0</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="skala_analytical_planning" value="1" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">1</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="skala_analytical_planning" value="2" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">2</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="skala_analytical_planning" value="3" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">3</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="skala_analytical_planning" value="4" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">4</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="skala_analytical_planning" value="5" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">5</span></label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUB PENILAIAN 2: PENILAIAN SASARAN JABATAN (BOBOT 35%) -->
+                <div class="space-y-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+                        <div>
+                            <h3 class="text-[15px] font-bold text-slate-900">2. Penilaian Sasaran Jabatan</h3>
+                            <p class="text-[11px] text-slate-500">0 Tidak Teramati · 1 Basic · 2 Primary · 3 Intermediate · 4 Advance · 5 Expert</p>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-[11px] font-semibold text-apple-blue bg-apple-blue/10 px-2.5 py-0.5 rounded-full">35%</span>
+                            <span id="badge_sub2" class="text-[12px] font-mono font-bold text-slate-700 bg-white/70 border border-white/80 px-2.5 py-0.5 rounded-full">0.00</span>
+                        </div>
+                    </div>
+                    <input type="hidden" id="skor_sasaran_jabatan" name="skor_sasaran_jabatan" value="0.00">
+
+                    <div class="bg-white/40 backdrop-blur-md rounded-2xl border border-white/70 divide-y divide-white/60 overflow-hidden shadow-sm">
+                        <div class="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 hover:bg-white/30 transition-colors">
+                            <span class="text-[14px] font-medium text-slate-800">Organizational & Product Knowledge</span>
+                            <div class="inline-flex bg-slate-900/[0.04] p-1 rounded-xl border border-white/60 self-start sm:self-auto">
+                                <label class="cursor-pointer"><input type="radio" name="skala_org_product" value="0" required class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-slate-600 peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">0</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="skala_org_product" value="1" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">1</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="skala_org_product" value="2" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">2</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="skala_org_product" value="3" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">3</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="skala_org_product" value="4" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">4</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="skala_org_product" value="5" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">5</span></label>
+                            </div>
+                        </div>
+
+                        <div class="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 hover:bg-white/30 transition-colors">
+                            <span class="text-[14px] font-medium text-slate-800">Risk & Regulation Awareness</span>
+                            <div class="inline-flex bg-slate-900/[0.04] p-1 rounded-xl border border-white/60 self-start sm:self-auto">
+                                <label class="cursor-pointer"><input type="radio" name="skala_risk_regulation" value="0" required class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-slate-600 peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">0</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="skala_risk_regulation" value="1" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">1</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="skala_risk_regulation" value="2" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">2</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="skala_risk_regulation" value="3" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">3</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="skala_risk_regulation" value="4" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">4</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="skala_risk_regulation" value="5" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">5</span></label>
+                            </div>
+                        </div>
+
+                        <div class="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 hover:bg-white/30 transition-colors">
+                            <span class="text-[14px] font-medium text-slate-800">Communication Skill</span>
+                            <div class="inline-flex bg-slate-900/[0.04] p-1 rounded-xl border border-white/60 self-start sm:self-auto">
+                                <label class="cursor-pointer"><input type="radio" name="skala_communication" value="0" required class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-slate-600 peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">0</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="skala_communication" value="1" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">1</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="skala_communication" value="2" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">2</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="skala_communication" value="3" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">3</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="skala_communication" value="4" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">4</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="skala_communication" value="5" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">5</span></label>
+                            </div>
+                        </div>
+
+                        <div class="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 hover:bg-white/30 transition-colors">
+                            <span class="text-[14px] font-medium text-slate-800">Technology Savvy</span>
+                            <div class="inline-flex bg-slate-900/[0.04] p-1 rounded-xl border border-white/60 self-start sm:self-auto">
+                                <label class="cursor-pointer"><input type="radio" name="skala_tech_savvy" value="0" required class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-slate-600 peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">0</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="skala_tech_savvy" value="1" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">1</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="skala_tech_savvy" value="2" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">2</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="skala_tech_savvy" value="3" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">3</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="skala_tech_savvy" value="4" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">4</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="skala_tech_savvy" value="5" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">5</span></label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUB PENILAIAN 3: PENILAIAN LAINNYA (BOBOT 30%) -->
+                <div class="space-y-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+                        <div>
+                            <h3 class="text-[15px] font-bold text-slate-900">3. Penilaian Lainnya</h3>
+                            <p class="text-[11px] text-slate-500">0 Tidak Teramati · 1 Kurang — 5 Sangat Baik</p>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-[11px] font-semibold text-apple-blue bg-apple-blue/10 px-2.5 py-0.5 rounded-full">30%</span>
+                            <span id="badge_sub3" class="text-[12px] font-mono font-bold text-slate-700 bg-white/70 border border-white/80 px-2.5 py-0.5 rounded-full">0.00</span>
+                        </div>
+                    </div>
+                    <input type="hidden" id="skor_penilaian_lainnya" name="skor_penilaian_lainnya" value="0.00">
+
+                    <div class="bg-white/40 backdrop-blur-md rounded-2xl border border-white/70 divide-y divide-white/60 overflow-hidden shadow-sm">
+                        <div class="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 hover:bg-white/30 transition-colors">
+                            <span class="text-[14px] font-medium text-slate-800">Personality</span>
+                            <div class="inline-flex bg-slate-900/[0.04] p-1 rounded-xl border border-white/60 self-start sm:self-auto">
+                                <label class="cursor-pointer"><input type="radio" name="skala_personality" value="0" required class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-slate-600 peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">0</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="skala_personality" value="1" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">1</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="skala_personality" value="2" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">2</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="skala_personality" value="3" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">3</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="skala_personality" value="4" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">4</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="skala_personality" value="5" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">5</span></label>
+                            </div>
+                        </div>
+
+                        <div class="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 hover:bg-white/30 transition-colors">
+                            <span class="text-[14px] font-medium text-slate-800">Penampilan</span>
+                            <div class="inline-flex bg-slate-900/[0.04] p-1 rounded-xl border border-white/60 self-start sm:self-auto">
+                                <label class="cursor-pointer"><input type="radio" name="skala_penampilan" value="0" required class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-slate-600 peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">0</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="skala_penampilan" value="1" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">1</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="skala_penampilan" value="2" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">2</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="skala_penampilan" value="3" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">3</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="skala_penampilan" value="4" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">4</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="skala_penampilan" value="5" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">5</span></label>
+                            </div>
+                        </div>
+
+                        <div class="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 hover:bg-white/30 transition-colors">
+                            <span class="text-[14px] font-medium text-slate-800">Catatan Perilaku & Finansial</span>
+                            <div class="inline-flex bg-slate-900/[0.04] p-1 rounded-xl border border-white/60 self-start sm:self-auto">
+                                <label class="cursor-pointer"><input type="radio" name="skala_perilaku_finansial" value="0" required class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-slate-600 peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">0</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="skala_perilaku_finansial" value="1" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">1</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="skala_perilaku_finansial" value="2" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">2</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="skala_perilaku_finansial" value="3" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">3</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="skala_perilaku_finansial" value="4" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">4</span></label>
+                                <label class="cursor-pointer"><input type="radio" name="skala_perilaku_finansial" value="5" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">5</span></label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BAGIAN 4: KESIMPULAN INTERVIEW (2 KOLOM) -->
+            <div class="bg-white/40 backdrop-blur-2xl rounded-[2rem] shadow-[0_8px_32px_rgba(0,0,0,0.04)] border border-white/60 p-6 md:p-8">
+                <h2 class="text-[17px] font-bold text-slate-800 mb-5 tracking-tight flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-full bg-white/50 shadow-sm flex items-center justify-center text-apple-blue">4</span> 
+                    Kesimpulan Interview
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div>
+                        <label for="catatan_kandidat" class="block text-[14px] font-medium text-slate-700 mb-2 ml-1">1. Catatan terkait kandidat</label>
+                        <textarea id="catatan_kandidat" name="catatan_kandidat" placeholder="Tuliskan catatan observasi, poin menonjol, atau hal khusus terkait kandidat..." 
+                            class="w-full px-4 py-4 rounded-3xl border border-white/60 bg-white/40 backdrop-blur-md focus:bg-white/70 focus:ring-4 focus:ring-apple-blue/20 outline-none transition-all resize-y min-h-[140px] text-[15px] placeholder-slate-400 shadow-[inset_0_2px_4px_rgba(0,0,0,0.02)]"></textarea>
+                    </div>
+                    <div>
+                        <label for="konklusi" class="block text-[14px] font-medium text-slate-700 mb-2 ml-1">2. Kesimpulan Akhir</label>
+                        <textarea id="konklusi" name="konklusi" required placeholder="Tuliskan rangkuman akhir dan keputusan kelayakan kandidat secara keseluruhan..." 
+                            class="w-full px-4 py-4 rounded-3xl border border-white/60 bg-white/40 backdrop-blur-md focus:bg-white/70 focus:ring-4 focus:ring-apple-blue/20 outline-none transition-all resize-y min-h-[140px] text-[15px] placeholder-slate-400 shadow-[inset_0_2px_4px_rgba(0,0,0,0.02)]"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BAGIAN 5: HASIL AKHIR -->
+            <div class="bg-white/40 backdrop-blur-2xl rounded-[2rem] shadow-[0_8px_32px_rgba(0,0,0,0.04)] border border-white/60 p-6 md:p-8">
+                <h2 class="text-[17px] font-bold text-slate-800 mb-5 tracking-tight flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-full bg-white/50 shadow-sm flex items-center justify-center text-apple-blue">5</span> 
+                    Hasil Akhir & Proyeksi
+                </h2>
+                
+                <div class="space-y-5">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                        <div>
+                            <label for="skor_akhir" class="block text-[14px] font-medium text-slate-700 mb-2 ml-1">Total Skor Terbobot</label>
+                            <input type="text" id="skor_akhir" name="skor_akhir" readonly value="0.00"
+                                class="w-full px-4 py-4 rounded-2xl border border-white/40 bg-white/30 backdrop-blur-lg text-slate-800 font-mono font-bold cursor-not-allowed outline-none text-center text-[16px] shadow-sm">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label for="hasil_akhir" class="block text-[14px] font-medium text-slate-700 mb-2 ml-1">Sistem Rekomendasi</label>
+                            <input type="text" id="hasil_akhir" name="hasil_akhir" readonly placeholder="Terisi berdasarkan penilaian..."
+                                class="w-full px-4 py-4 rounded-2xl border border-white/40 bg-white/30 backdrop-blur-lg text-apple-blue font-bold cursor-not-allowed outline-none text-center text-[16px] shadow-sm">
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div>
+                            <label for="proyeksi_jabatan" class="block text-[14px] font-medium text-slate-700 mb-2 ml-1">Proyeksi Jabatan</label>
+                            <input type="text" id="proyeksi_jabatan" name="proyeksi_jabatan" placeholder="Cth: Staff IT"
+                                class="w-full px-4 py-3.5 rounded-2xl border border-white/60 bg-white/40 backdrop-blur-md focus:bg-white/70 focus:ring-4 focus:ring-apple-blue/20 outline-none transition-all text-[15px] placeholder-slate-400 shadow-[inset_0_2px_4px_rgba(0,0,0,0.02)]">
+                        </div>
+                        <div>
+                            <label for="penempatan" class="block text-[14px] font-medium text-slate-700 mb-2 ml-1">Penempatan</label>
+                            <input type="text" id="penempatan" name="penempatan" placeholder="Cth: Kantor Pusat"
+                                class="w-full px-4 py-3.5 rounded-2xl border border-white/60 bg-white/40 backdrop-blur-md focus:bg-white/70 focus:ring-4 focus:ring-apple-blue/20 outline-none transition-all text-[15px] placeholder-slate-400 shadow-[inset_0_2px_4px_rgba(0,0,0,0.02)]">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BAGIAN 6: INTERVIEWER + TANDA TANGAN DIGITAL / PNG -->
+            <div class="bg-white/40 backdrop-blur-2xl rounded-[2rem] shadow-[0_8px_32px_rgba(0,0,0,0.04)] border border-white/60 p-6 md:p-8">
+                <h2 class="text-[17px] font-bold text-slate-800 mb-5 tracking-tight flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-full bg-white/50 shadow-sm flex items-center justify-center text-apple-blue">6</span> 
+                    Interviewer
+                </h2>
+                
+                <div class="space-y-5">
+                    <div>
+                        <label for="nama_interviewer" class="block text-[14px] font-medium text-slate-700 mb-2 ml-1">Nama Lengkap</label>
+                        <input type="text" id="nama_interviewer" name="nama_interviewer" required placeholder="Sesuai profil Anda"
+                            class="w-full px-4 py-3.5 rounded-2xl border border-white/60 bg-white/40 backdrop-blur-md focus:bg-white/70 focus:ring-4 focus:ring-apple-blue/20 outline-none transition-all text-[15px] placeholder-slate-400 shadow-[inset_0_2px_4px_rgba(0,0,0,0.02)]">
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div>
+                            <label for="jabatan_interviewer" class="block text-[14px] font-medium text-slate-700 mb-2 ml-1">Jabatan</label>
+                            <input type="text" id="jabatan_interviewer" name="jabatan_interviewer" required placeholder="Cth: HR Specialist"
+                                class="w-full px-4 py-3.5 rounded-2xl border border-white/60 bg-white/40 backdrop-blur-md focus:bg-white/70 focus:ring-4 focus:ring-apple-blue/20 outline-none transition-all text-[15px] placeholder-slate-400 shadow-[inset_0_2px_4px_rgba(0,0,0,0.02)]">
+                        </div>
+                        <div>
+                            <label for="unit_kerja" class="block text-[14px] font-medium text-slate-700 mb-2 ml-1">Unit Kerja</label>
+                            <input type="text" id="unit_kerja" name="unit_kerja" required placeholder="Cth: Human Capital"
+                                class="w-full px-4 py-3.5 rounded-2xl border border-white/60 bg-white/40 backdrop-blur-md focus:bg-white/70 focus:ring-4 focus:ring-apple-blue/20 outline-none transition-all text-[15px] placeholder-slate-400 shadow-[inset_0_2px_4px_rgba(0,0,0,0.02)]">
+                        </div>
+                    </div>
+
+                    <!-- AREA TANDA TANGAN INTERVIEWER (GAMBAR LANGSUNG / UPLOAD PNG) -->
+                    <div id="area_ttd_wrapper" class="pt-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                            <label class="block text-[14px] font-medium text-slate-700 ml-1">Tanda Tangan Interviewer <span class="text-rose-500">*</span></label>
+                            
+                            <div class="inline-flex bg-slate-900/[0.05] p-1 rounded-xl border border-white/60">
+                                <button type="button" id="tab_ttd_draw" onclick="switchTtdMode('draw')"
+                                    class="px-3 py-1.5 rounded-lg text-[12px] font-semibold bg-white text-apple-blue shadow-sm transition-all">
+                                    ✍️ Gambar Langsung
+                                </button>
+                                <button type="button" id="tab_ttd_upload" onclick="switchTtdMode('upload')"
+                                    class="px-3 py-1.5 rounded-lg text-[12px] font-semibold text-slate-600 hover:text-slate-900 transition-all">
+                                    📤 Upload PNG
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="panel_ttd_draw" class="bg-white/50 backdrop-blur-md rounded-2xl border border-white/80 p-3 shadow-inner">
+                            <div class="relative w-full h-40 rounded-xl bg-white/90 border border-dashed border-slate-300 overflow-hidden">
+                                <canvas id="signatureCanvas" style="touch-action: none;" class="w-full h-full cursor-crosshair block"></canvas>
+                                <div id="canvasPlaceholder" class="absolute inset-0 flex items-center justify-center pointer-events-none text-slate-400 text-[13px]">
+                                    Goreskan tanda tangan Anda di sini
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between mt-2.5 px-1">
+                                <span class="text-[11px] text-slate-500">Tersimpan otomatis di perangkat untuk kandidat berikutnya</span>
+                                <button type="button" onclick="clearSignatureCanvas()"
+                                    class="text-[12px] font-semibold text-rose-500 hover:text-rose-600 bg-rose-500/10 hover:bg-rose-500/15 px-3 py-1 rounded-lg transition-colors">
+                                    Hapus
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="panel_ttd_upload" class="hidden bg-white/50 backdrop-blur-md rounded-2xl border border-white/80 p-4 shadow-inner">
+                            <input type="file" id="file_ttd_png" accept="image/png" class="hidden">
+                            
+                            <div id="ttdUploadDropzone" onclick="document.getElementById('file_ttd_png').click()"
+                                class="w-full h-36 rounded-xl bg-checkerboard border border-dashed border-slate-300 hover:border-apple-blue flex flex-col items-center justify-center cursor-pointer transition-colors overflow-hidden p-3">
+                                <div id="ttdUploadPlaceholder" class="text-center text-slate-500">
+                                    <svg class="w-7 h-7 mx-auto mb-1 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+                                    <p class="text-[13px] font-medium text-slate-700">Klik untuk pilih file tanda tangan (.PNG)</p>
+                                    <p class="text-[11px] text-slate-400 mt-0.5">Disarankan PNG latar transparan, maks 2 MB</p>
+                                </div>
+                                <img id="ttdUploadPreview" src="" alt="Pratinjau Tanda Tangan" class="hidden max-h-28 object-contain">
+                            </div>
+
+                            <div class="flex items-center justify-between mt-2.5 px-1">
+                                <span id="ttdFileName" class="text-[11px] text-slate-500 truncate max-w-[220px]">Belum ada file dipilih</span>
+                                <div class="flex gap-2">
+                                    <button type="button" onclick="document.getElementById('file_ttd_png').click()"
+                                        class="text-[12px] font-semibold text-apple-blue bg-apple-blue/10 hover:bg-apple-blue/15 px-3 py-1 rounded-lg transition-colors">
+                                        Pilih File
+                                    </button>
+                                    <button type="button" onclick="clearUploadedTtd()"
+                                        class="text-[12px] font-semibold text-rose-500 bg-rose-500/10 hover:bg-rose-500/15 px-3 py-1 rounded-lg transition-colors">
+                                        Hapus
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <p id="ttd_error" class="hidden text-rose-500 text-[12px] font-medium mt-1.5 ml-1">Silakan buat atau unggah tanda tangan interviewer terlebih dahulu.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tombol Submit ala iOS Button -->
+            <button type="submit" class="btn-submit w-full flex justify-center items-center py-4 px-4 rounded-[2rem] shadow-lg text-[17px] font-bold text-white bg-apple-blue hover:bg-apple-blueHover backdrop-blur-xl border border-blue-400/50 focus:outline-none focus:ring-4 focus:ring-apple-blue/40 transition-all disabled:opacity-70 disabled:cursor-not-allowed mt-8 mb-4">
+                Simpan Hasil Evaluasi
+            </button>
+            
+            <div id="success-message" class="hidden"></div>
+        </form>
+    </div>
+
+    <!-- MODAL KAMERA TERPANDU KHUSUS FOTO e-KTP PRESISI -->
+    <div id="modalKameraKtp" class="hidden fixed inset-0 z-50 flex flex-col justify-between bg-slate-950 text-white p-4">
+        <div class="flex items-center justify-between max-w-2xl mx-auto w-full pt-1">
+            <div>
+                <h3 class="text-[16px] font-bold tracking-tight">Pindai e-KTP Presisi</h3>
+                <p class="text-[12px] text-slate-300">Posisikan kartu tepat di dalam bingkai pemandu</p>
+            </div>
+            <button type="button" onclick="tutupKameraKtp()" class="px-3.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-[13px] font-semibold">
+                Tutup ✕
+            </button>
+        </div>
+
+        <!-- Viewport Video + Overlay Bingkai Rasio KTP (1.586 : 1) -->
+        <div class="relative flex-1 my-3 max-w-2xl mx-auto w-full rounded-3xl overflow-hidden bg-black flex items-center justify-center">
+            <video id="videoKtpStream" autoplay playsinline muted class="w-full h-full object-cover"></video>
+            
+            <!-- Frame Guide Overlay -->
+            <div id="ktpFrameGuide" class="relative w-[88%] max-w-[440px] aspect-[1.586/1] rounded-2xl border-2 border-white shadow-[0_0_0_9999px_rgba(2,6,23,0.62)] pointer-events-none flex flex-col justify-between p-3.5">
+                <!-- Sudut Presisi -->
+                <div class="flex justify-between items-start">
+                    <span class="text-[10px] font-bold uppercase tracking-wider bg-apple-blue/90 text-white px-2 py-0.5 rounded">Provinsi / Kab / Kota</span>
+                    <span class="text-[10px] font-semibold text-white/80 bg-black/40 px-2 py-0.5 rounded">e-KTP Indonesia</span>
+                </div>
+
+                <!-- Area Tengah: Panduan NIK & Pas Foto -->
+                <div class="flex items-center justify-between gap-3 my-auto">
+                    <div class="flex-1 space-y-2">
+                        <div class="border border-dashed border-amber-300/90 bg-amber-400/15 rounded-lg px-2.5 py-1 text-[11px] font-mono font-bold text-amber-200">
+                            Area NIK (16 Digit)
+                        </div>
+                        <div class="border border-dashed border-white/50 bg-white/10 rounded-lg px-2.5 py-1 text-[10px] text-white/85">
+                            Area Nama, Tgl Lahir & Jenis Kelamin
+                        </div>
+                    </div>
+                    <div class="w-[24%] aspect-[3/4] border-2 border-dashed border-emerald-300/90 bg-emerald-400/10 rounded-xl flex items-center justify-center text-center text-[10px] font-semibold text-emerald-200 p-1">
+                        Pas Foto KTP
+                    </div>
+                </div>
+
+                <div class="text-center text-[11px] font-medium text-white/90 bg-black/45 rounded-lg py-1 px-2">
+                    Pastikan tulisan NIK & Nama tajam serta tidak silau pantulan cahaya
+                </div>
+            </div>
+        </div>
+
+        <!-- Kontrol Jepret -->
+        <div class="max-w-2xl mx-auto w-full pb-2 flex items-center justify-center gap-4">
+            <button type="button" onclick="jepretDariKameraKtp()"
+                class="w-full max-w-xs py-3.5 px-6 rounded-2xl bg-apple-blue hover:bg-apple-blueHover text-white font-bold text-[15px] shadow-lg flex items-center justify-center gap-2 transition-all">
+                📸 Ambil Foto & Pindai OCR
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal Sukses -->
+    <div id="modalSukses" class="hidden fixed inset-0 z-50 flex justify-center items-center bg-slate-900/20 backdrop-blur-xl p-4 transition-all duration-300">
+        <div class="bg-white/70 backdrop-blur-2xl p-8 rounded-[2.5rem] border border-white/80 text-center max-w-sm w-full shadow-[0_20px_50px_rgba(0,0,0,0.1)] transform scale-100 transition-transform">
+            <div class="w-20 h-20 mx-auto bg-green-500/10 rounded-full flex items-center justify-center mb-5 border border-green-500/20">
+                <svg class="w-10 h-10 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+            </div>
+            <h2 class="text-[22px] font-bold text-slate-800 mb-2 tracking-tight">Berhasil Disimpan</h2>
+            <p class="text-[15px] text-slate-500 mb-8 leading-relaxed">Data kandidat telah diunggah ke sistem dengan aman.</p>
+            <button onclick="document.getElementById('modalSukses').style.display='none'" class="w-full bg-apple-blue hover:bg-apple-blueHover text-white font-bold py-3.5 px-4 rounded-3xl transition-colors focus:ring-4 focus:ring-apple-blue/40 text-[16px]">
+                Selesai
+            </button>
+        </div>
+    </div>
+
+    <!-- SCRIPT LOGIKA -->
+    <script>
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbx8oouETj4s2twa5PX_FIDMFY1Xop8F-Z2TH8Qo0Dpst8ygAduZ3W24uGCy3nbXmkf4LA/exec'; 
+        
+        const form = document.getElementById('evaluasiForm');
+        const btnSubmit = form.querySelector('.btn-submit');
+
+        // ==============================================================
+        // 0. VALIDASI INPUT NIK, NO HP & KALKULATOR POSTUR / IMT
+        // ==============================================================
+        const inputNik = document.getElementById('nik');
+        const nikCounter = document.getElementById('nik_counter');
+        function updateNikCounter() {
+            inputNik.value = inputNik.value.replace(/\D/g, '').slice(0, 16);
+            nikCounter.textContent = `${inputNik.value.length}/16`;
+            nikCounter.className = inputNik.value.length === 16
+                ? 'absolute right-4 top-1/2 -translate-y-1/2 text-[11px] font-mono font-bold text-emerald-600 pointer-events-none'
+                : 'absolute right-4 top-1/2 -translate-y-1/2 text-[11px] font-mono font-semibold text-slate-400 pointer-events-none';
+        }
+        inputNik.addEventListener('input', updateNikCounter);
+
+        const inputNoHp = document.getElementById('no_hp');
+        inputNoHp.addEventListener('input', function() {
+            this.value = this.value.replace(/(?!^\+)[^\d]/g, '');
+        });
+
+        const inputJenisKelamin = document.getElementById('jenis_kelamin');
+        const inputTinggi = document.getElementById('tinggi_badan');
+        const inputBerat = document.getElementById('berat_badan');
+
+        function hitungPosturDanIMT() {
+            const jk = inputJenisKelamin.value;
+            const tinggiCm = parseFloat(inputTinggi.value);
+            const beratKg = parseFloat(inputBerat.value);
+
+            const notifCard = document.getElementById('imt_notif_card');
+            const badgeIcon = document.getElementById('imt_badge_icon');
+            const statusLabel = document.getElementById('imt_status_label');
+            const tinggiStatusTag = document.getElementById('tinggi_status_tag');
+            const imtKategoriTag = document.getElementById('imt_kategori_tag');
+            const nilaiBadge = document.getElementById('imt_nilai_badge');
+            const feedbackText = document.getElementById('imt_feedback_text');
+
+            const hiddenStatusTinggi = document.getElementById('status_tinggi');
+            const hiddenNilai = document.getElementById('imt_nilai');
+            const hiddenStatus = document.getElementById('imt_status');
+
+            const hasValidTinggi = !isNaN(tinggiCm) && tinggiCm >= 100;
+            const hasValidBerat = !isNaN(beratKg) && beratKg >= 25;
+
+            if (!hasValidTinggi) {
+                notifCard.classList.add('hidden');
+                hiddenStatusTinggi.value = '';
+                hiddenNilai.value = '';
+                hiddenStatus.value = '';
+                return;
+            }
+
+            let minTinggi = null;
+            if (jk === 'Pria') minTinggi = 165;
+            else if (jk === 'Wanita') minTinggi = 155;
+
+            let isTinggiKurang = false;
+            let selisihTinggiText = '';
+            if (minTinggi !== null) {
+                if (tinggiCm < minTinggi) {
+                    isTinggiKurang = true;
+                    const diff = minTinggi - tinggiCm;
+                    selisihTinggiText = Number.isInteger(diff) ? diff.toString() : diff.toFixed(1);
+                    hiddenStatusTinggi.value = `Di Bawah Minimum (-${selisihTinggiText} cm dari ${minTinggi} cm)`;
+                } else {
+                    hiddenStatusTinggi.value = `Memenuhi (Min. ${minTinggi} cm)`;
+                }
+            } else {
+                hiddenStatusTinggi.value = 'Jenis Kelamin Belum Dipilih';
+            }
+
+            if (!hasValidBerat) {
+                hiddenNilai.value = '';
+                hiddenStatus.value = '';
+
+                if (isTinggiKurang) {
+                    notifCard.className = 'rounded-2xl border p-4 backdrop-blur-md transition-all duration-300 shadow-sm bg-rose-500/10 border-rose-500/35 text-rose-950';
+                    badgeIcon.className = 'w-6 h-6 shrink-0 rounded-full flex items-center justify-center text-[13px] font-bold bg-rose-500 text-white';
+                    badgeIcon.textContent = '!';
+                    statusLabel.textContent = 'Perhatian: Tinggi Badan Di Bawah Minimum';
+
+                    tinggiStatusTag.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-900';
+                    tinggiStatusTag.textContent = `Tinggi Kurang (-${selisihTinggiText} cm dari ${minTinggi} cm)`;
+
+                    imtKategoriTag.className = 'hidden';
+                    nilaiBadge.className = 'hidden';
+
+                    feedbackText.innerHTML = `Sampaikan ke kandidat: Tinggi badan saat ini (<strong>${tinggiCm} cm</strong>) belum memenuhi kriteria minimum <strong>${jk} (${minTinggi} cm)</strong> dengan selisih <strong>-${selisihTinggiText} cm</strong>. Isi berat badan untuk melengkapi evaluasi IMT.`;
+                } else {
+                    notifCard.classList.add('hidden');
+                }
+                return;
+            }
+
+            const tinggiMeter = tinggiCm / 100;
+            const imt = beratKg / (tinggiMeter * tinggiMeter);
+            const imtFixed = imt.toFixed(1);
+
+            const bbIdealMin = (18.5 * tinggiMeter * tinggiMeter).toFixed(1);
+            const bbIdealMax = (25.0 * tinggiMeter * tinggiMeter).toFixed(1);
+
+            hiddenNilai.value = imtFixed;
+            nilaiBadge.className = 'text-[12px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-white/80 border border-white text-slate-800';
+            nilaiBadge.textContent = `IMT: ${imtFixed}`;
+
+            let imtKondisi = 'ideal';
+            let imtSubKategori = 'Normal / Ideal';
+            let saranBeratText = '';
+
+            if (imt < 18.5) {
+                imtKondisi = 'kurus';
+                imtSubKategori = imt < 17.0 ? 'Sangat Kurus' : 'Kurus';
+                const selisihNaik = Math.max(0.1, (18.5 * tinggiMeter * tinggiMeter) - beratKg).toFixed(1);
+                saranBeratText = `menaikkan berat badan minimal <strong>+${selisihNaik} kg</strong> agar masuk rentang ideal (<strong>${bbIdealMin} – ${bbIdealMax} kg</strong> untuk tinggi ${tinggiCm} cm)`;
+                hiddenStatus.value = `Perlu Peningkatan Berat Badan (${imtSubKategori})`;
+            } else if (imt <= 25.0) {
+                imtKondisi = 'ideal';
+                imtSubKategori = 'Normal / Ideal';
+                saranBeratText = `sudah masuk kategori <strong>Ideal</strong> (rentang ideal <strong>${bbIdealMin} – ${bbIdealMax} kg</strong> untuk tinggi ${tinggiCm} cm)`;
+                hiddenStatus.value = 'Sudah Ideal (Normal)';
+            } else {
+                imtKondisi = 'berlebih';
+                imtSubKategori = imt > 27.0 ? 'Obesitas' : 'Kelebihan BB';
+                const selisihTurun = Math.max(0.1, beratKg - (25.0 * tinggiMeter * tinggiMeter)).toFixed(1);
+                saranBeratText = `menurunkan berat badan sekitar <strong>-${selisihTurun} kg</strong> agar masuk rentang ideal (<strong>${bbIdealMin} – ${bbIdealMax} kg</strong> untuk tinggi ${tinggiCm} cm)`;
+                hiddenStatus.value = `Perlu Penurunan Berat Badan (${imtSubKategori})`;
+            }
+
+            notifCard.className = 'rounded-2xl border p-4 backdrop-blur-md transition-all duration-300 shadow-sm';
+
+            if (minTinggi === null) {
+                tinggiStatusTag.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-500/15 text-slate-700';
+                tinggiStatusTag.textContent = 'Pilih Jenis Kelamin';
+            } else if (isTinggiKurang) {
+                tinggiStatusTag.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-900';
+                tinggiStatusTag.textContent = `Tinggi Kurang (-${selisihTinggiText} cm)`;
+            } else {
+                tinggiStatusTag.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-900';
+                tinggiStatusTag.textContent = `Tinggi Memenuhi (≥${minTinggi} cm)`;
+            }
+
+            const catCatatanJk = minTinggi === null 
+                ? `<br><span class="text-[12px] opacity-80">*Pilih <strong>Jenis Kelamin</strong> untuk validasi tinggi badan minimum (Pria ≥ 165 cm / Wanita ≥ 155 cm).</span>` 
+                : '';
+
+            if (isTinggiKurang) {
+                notifCard.classList.add('bg-rose-500/10', 'border-rose-500/35', 'text-rose-950');
+                badgeIcon.className = 'w-6 h-6 shrink-0 rounded-full flex items-center justify-center text-[13px] font-bold bg-rose-500 text-white';
+                badgeIcon.textContent = '!';
+
+                imtKategoriTag.className = imtKondisi === 'ideal'
+                    ? 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-900'
+                    : 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-900';
+                imtKategoriTag.textContent = imtSubKategori;
+
+                if (imtKondisi === 'ideal') {
+                    statusLabel.textContent = 'Perhatian: Tinggi Badan Di Bawah Minimum';
+                    feedbackText.innerHTML = `Sampaikan ke kandidat: Secara proporsi berat badan ${saranBeratText}, <strong>namun tinggi badan saat ini (${tinggiCm} cm) belum memenuhi kriteria minimum ${jk} yaitu ${minTinggi} cm (selisih -${selisihTinggiText} cm)</strong>.`;
+                } else {
+                    statusLabel.textContent = 'Perhatian: Tinggi Di Bawah Minimum & Perlu Perbaikan Berat Badan';
+                    feedbackText.innerHTML = `Sampaikan ke kandidat: Tinggi badan saat ini (<strong>${tinggiCm} cm</strong>) belum memenuhi kriteria minimum <strong>${jk} (${minTinggi} cm)</strong> dengan selisih <strong>-${selisihTinggiText} cm</strong>. Selain itu, dari sisi proporsi IMT disarankan ${saranBeratText}.`;
+                }
+            } else {
+                const prefixTinggi = minTinggi !== null 
+                    ? `Tinggi badan (<strong>${tinggiCm} cm</strong>) sudah memenuhi syarat minimum ${jk} (≥ ${minTinggi} cm)` 
+                    : `Untuk tinggi badan <strong>${tinggiCm} cm</strong>`;
+
+                if (imtKondisi === 'ideal') {
+                    notifCard.classList.add('bg-emerald-500/10', 'border-emerald-500/35', 'text-emerald-950');
+                    badgeIcon.className = 'w-6 h-6 shrink-0 rounded-full flex items-center justify-center text-[13px] font-bold bg-emerald-500 text-white';
+                    badgeIcon.textContent = '✓';
+                    statusLabel.textContent = 'Postur & Proporsi Tubuh Sudah Ideal';
+                    imtKategoriTag.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-900';
+                    imtKategoriTag.textContent = imtSubKategori;
+                    feedbackText.innerHTML = `Sampaikan ke kandidat: ${prefixTinggi} dan proporsi berat badan ${saranBeratText}. Pertahankan kondisi kebugaran saat ini.${catCatatanJk}`;
+                } else if (imtKondisi === 'kurus') {
+                    notifCard.classList.add('bg-amber-500/10', 'border-amber-500/35', 'text-amber-950');
+                    badgeIcon.className = 'w-6 h-6 shrink-0 rounded-full flex items-center justify-center text-[13px] font-bold bg-amber-500 text-white';
+                    badgeIcon.textContent = '↑';
+                    statusLabel.textContent = 'Perlu Perbaikan: Peningkatan Berat Badan';
+                    imtKategoriTag.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-900';
+                    imtKategoriTag.textContent = imtSubKategori;
+                    feedbackText.innerHTML = `Sampaikan ke kandidat: ${prefixTinggi}, namun berat badan saat ini berada di bawah batas normal. Disarankan ${saranBeratText}.${catCatatanJk}`;
+                } else {
+                    notifCard.classList.add('bg-rose-500/10', 'border-rose-500/35', 'text-rose-950');
+                    badgeIcon.className = 'w-6 h-6 shrink-0 rounded-full flex items-center justify-center text-[13px] font-bold bg-rose-500 text-white';
+                    badgeIcon.textContent = '↓';
+                    statusLabel.textContent = 'Perlu Perbaikan: Penurunan Berat Badan';
+                    imtKategoriTag.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-900';
+                    imtKategoriTag.textContent = imtSubKategori;
+                    feedbackText.innerHTML = `Sampaikan ke kandidat: ${prefixTinggi}, namun berat badan saat ini berada di atas batas normal. Disarankan ${saranBeratText}.${catCatatanJk}`;
+                }
+            }
+        }
+
+        inputJenisKelamin.addEventListener('change', hitungPosturDanIMT);
+        inputTinggi.addEventListener('input', hitungPosturDanIMT);
+        inputTinggi.addEventListener('change', hitungPosturDanIMT);
+        inputBerat.addEventListener('input', hitungPosturDanIMT);
+        inputBerat.addEventListener('change', hitungPosturDanIMT);
+
+        // ==============================================================
+        // 1. PERHITUNGAN SKOR BERBOBOT (SKALA 0–5 | 35% + 35% + 30%)
+        // ==============================================================
+        function hitungSkor() {
+            const sub1Names = ['skala_strive_excellence', 'skala_synergistic_collab', 'skala_stakeholder_orient', 'skala_digital_innovation', 'skala_analytical_planning'];
+            const sub2Names = ['skala_org_product', 'skala_risk_regulation', 'skala_communication', 'skala_tech_savvy'];
+            const sub3Names = ['skala_personality', 'skala_penampilan', 'skala_perilaku_finansial'];
+
+            let sum1 = 0, count1 = 0;
+            sub1Names.forEach(name => { const c = document.querySelector(`input[name="${name}"]:checked`); if (c) { sum1 += parseInt(c.value); count1++; } });
+
+            let sum2 = 0, count2 = 0;
+            sub2Names.forEach(name => { const c = document.querySelector(`input[name="${name}"]:checked`); if (c) { sum2 += parseInt(c.value); count2++; } });
+
+            let sum3 = 0, count3 = 0;
+            sub3Names.forEach(name => { const c = document.querySelector(`input[name="${name}"]:checked`); if (c) { sum3 += parseInt(c.value); count3++; } });
+
+            const skorSub1 = (sum1 / (sub1Names.length * 5)) * 35;
+            const skorSub2 = (sum2 / (sub2Names.length * 5)) * 35;
+            const skorSub3 = (sum3 / (sub3Names.length * 5)) * 30;
+            const totalTerbobot = skorSub1 + skorSub2 + skorSub3;
+
+            document.getElementById('badge_sub1').textContent = skorSub1.toFixed(2);
+            document.getElementById('badge_sub2').textContent = skorSub2.toFixed(2);
+            document.getElementById('badge_sub3').textContent = skorSub3.toFixed(2);
+
+            document.getElementById('skor_kompetensi_inti').value = skorSub1.toFixed(2);
+            document.getElementById('skor_sasaran_jabatan').value = skorSub2.toFixed(2);
+            document.getElementById('skor_penilaian_lainnya').value = skorSub3.toFixed(2);
+
+            const totalItem = sub1Names.length + sub2Names.length + sub3Names.length;
+            const totalTerisi = count1 + count2 + count3;
+
+            const inputSkorAkhir = document.getElementById('skor_akhir');
+            const inputHasil = document.getElementById('hasil_akhir');
+
+            inputSkorAkhir.value = totalTerbobot.toFixed(2);
+            inputHasil.classList.remove('text-apple-blue', 'text-emerald-600', 'text-amber-600', 'text-rose-600');
+
+            if (totalTerisi === totalItem) {
+                if (totalTerbobot >= 80) {
+                    inputHasil.value = "Disarankan";
+                    inputHasil.classList.add('text-emerald-600');
+                } else if (totalTerbobot >= 60) {
+                    inputHasil.value = "Dipertimbangkan";
+                    inputHasil.classList.add('text-amber-600');
+                } else {
+                    inputHasil.value = "Tidak Direkomendasikan";
+                    inputHasil.classList.add('text-rose-600');
+                }
+            } else {
+                inputHasil.value = `Belum Lengkap (${totalTerisi}/${totalItem})...`;
+                inputHasil.classList.add('text-apple-blue');
+            }
+        }
+
+        document.querySelectorAll('input[type="radio"]').forEach(radio => {
+            radio.addEventListener('change', hitungSkor);
+        });
+
+        // ==============================================================
+        // 2. FOTO KANDIDAT, KAMERA TERPANDU KTP & AUTO-OCR e-KTP
+        // ==============================================================
+        const defaultFotoPlaceholder = `<span class="block px-2"><svg class="w-7 h-7 mx-auto mb-1 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>Pas Foto</span>`;
+
+        const defaultKtpPlaceholder = `
+            <div class="w-full h-full p-2.5 flex flex-col justify-between">
+                <div class="text-[9px] font-bold tracking-wider text-slate-400 uppercase border-b border-dashed border-slate-300 pb-1">
+                    Posisikan e-KTP Sejajar Bingkai
+                </div>
+                <div class="flex items-center justify-between gap-2 my-auto px-1">
+                    <div class="flex-1 space-y-1.5 text-left">
+                        <div class="h-2 w-24 rounded bg-apple-blue/20 border border-apple-blue/30 flex items-center px-1 text-[8px] font-mono text-apple-blue font-bold">NIK 16 DIGIT</div>
+                        <div class="h-1.5 w-20 rounded bg-slate-300/70"></div>
+                        <div class="h-1.5 w-16 rounded bg-slate-300/70"></div>
+                        <div class="h-1.5 w-20 rounded bg-slate-300/70"></div>
+                    </div>
+                    <div class="w-11 h-14 rounded-lg border border-dashed border-slate-400/70 bg-slate-200/40 flex flex-col items-center justify-center text-[8px] text-slate-400 leading-tight">
+                        <span>Foto</span>
+                        <span>KTP</span>
+                    </div>
+                </div>
+                <div class="text-[9px] text-slate-400">
+                    Hindari pantulan lampu & tulisan buram
+                </div>
+            </div>`;
+
+        // Kompresi gambar ke JPEG teroptimasi agar payload upload tetap kecil & cepat
+        function kompresGambarDataURL(sourceDataURL, maxWidth = 1280, quality = 0.84) {
+            return new Promise((resolve) => {
+                const img = new Image();
+                img.onload = () => {
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > maxWidth) {
+                        h = Math.round((h * maxWidth) / w);
+                        w = maxWidth;
+                    }
+                    const canvas = document.createElement('canvas');
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, w, h);
+                    resolve(canvas.toDataURL('image/jpeg', quality));
+                };
+                img.src = sourceDataURL;
+            });
+        }
+
+        // --- Foto Kandidat ---
+        let compressedFotoDataURL = null;
+        const fotoInput = document.getElementById('foto_kandidat');
+        const photoPreview = document.getElementById('photoPreview');
+        const fotoErrorMsg = document.getElementById('foto_error');
+        const btnClearFoto = document.getElementById('btnClearFoto');
+
+        function pilihKamera() {
+            fotoInput.setAttribute('capture', 'environment');
+            fotoInput.click();
+        }
+        function pilihGaleri() {
+            fotoInput.removeAttribute('capture');
+            fotoInput.click();
+        }
+        function hapusFotoKandidat() {
+            fotoInput.value = '';
+            compressedFotoDataURL = null;
+            photoPreview.innerHTML = defaultFotoPlaceholder;
+            btnClearFoto.classList.add('hidden');
+            fotoErrorMsg.classList.add('hidden');
+        }
+        fotoInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (!file) { hapusFotoKandidat(); return; }
+            if (file.size > 8 * 1024 * 1024) {
+                fotoErrorMsg.classList.remove('hidden');
+                hapusFotoKandidat();
+                return;
+            }
+            fotoErrorMsg.classList.add('hidden');
+            const reader = new FileReader();
+            reader.onload = async function(event) {
+                compressedFotoDataURL = await kompresGambarDataURL(event.target.result, 900, 0.84);
+                photoPreview.innerHTML = `<img src="${compressedFotoDataURL}" alt="Foto Kandidat" class="w-full h-full object-cover">`;
+                btnClearFoto.classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        });
+
+        // --- Foto / Upload KTP + Kamera Terpandu + Auto-OCR ---
+        let compressedKtpDataURL = null;
+        let ktpStream = null;
+
+        const ktpInput = document.getElementById('foto_ktp');
+        const ktpPreview = document.getElementById('ktpPreview');
+        const ktpErrorMsg = document.getElementById('ktp_error');
+        const btnClearKtp = document.getElementById('btnClearKtp');
+
+        function pilihGaleriKtp() {
+            ktpInput.removeAttribute('capture');
+            ktpInput.click();
+        }
+
+        function pilihKameraKtpFallback() {
+            ktpInput.setAttribute('capture', 'environment');
+            ktpInput.click();
+        }
+
+        // Buka kamera live dengan overlay bingkai rasio e-KTP; fallback ke kamera OS jika tidak diizinkan
+        async function bukaKameraKtpTerpandu() {
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                pilihKameraKtpFallback();
+                return;
+            }
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({
+                    video: {
+                        facingMode: { ideal: 'environment' },
+                        width: { ideal: 1920 },
+                        height: { ideal: 1080 }
+                    },
+                    audio: false
+                });
+                ktpStream = stream;
+                const videoEl = document.getElementById('videoKtpStream');
+                videoEl.srcObject = stream;
+                document.getElementById('modalKameraKtp').classList.remove('hidden');
+            } catch (err) {
+                console.warn('Kamera live tidak tersedia, beralih ke kamera perangkat:', err);
+                pilihKameraKtpFallback();
+            }
+        }
+
+        function tutupKameraKtp() {
+            if (ktpStream) {
+                ktpStream.getTracks().forEach(track => track.stop());
+                ktpStream = null;
+            }
+            document.getElementById('modalKameraKtp').classList.add('hidden');
+        }
+
+        async function jepretDariKameraKtp() {
+            const videoEl = document.getElementById('videoKtpStream');
+            const guideEl = document.getElementById('ktpFrameGuide');
+            if (!videoEl.videoWidth || !videoEl.videoHeight) return;
+
+            const vRect = videoEl.getBoundingClientRect();
+            const gRect = guideEl.getBoundingClientRect();
+
+            // Hitung pemotongan presisi sesuai area bingkai panduan e-KTP pada video (object-cover)
+            const videoRatio = videoEl.videoWidth / videoEl.videoHeight;
+            const elemRatio = vRect.width / vRect.height;
+
+            let renderW, renderH, offsetX, offsetY;
+            if (videoRatio > elemRatio) {
+                renderH = vRect.height;
+                renderW = renderH * videoRatio;
+                offsetX = (vRect.width - renderW) / 2;
+                offsetY = 0;
+            } else {
+                renderW = vRect.width;
+                renderH = renderW / videoRatio;
+                offsetX = 0;
+                offsetY = (vRect.height - renderH) / 2;
+            }
+
+            const scaleX = videoEl.videoWidth / renderW;
+            const scaleY = videoEl.videoHeight / renderH;
+
+            const cropX = Math.max(0, (gRect.left - vRect.left - offsetX) * scaleX);
+            const cropY = Math.max(0, (gRect.top - vRect.top - offsetY) * scaleY);
+            const cropW = Math.min(videoEl.videoWidth - cropX, gRect.width * scaleX);
+            const cropH = Math.min(videoEl.videoHeight - cropY, gRect.height * scaleY);
+
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(cropW);
+            canvas.height = Math.round(cropH);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(videoEl, cropX, cropY, cropW, cropH, 0, 0, canvas.width, canvas.height);
+
+            tutupKameraKtp();
+
+            const rawDataURL = canvas.toDataURL('image/jpeg', 0.92);
+            await prosesFotoKtpDanOcr(rawDataURL);
+        }
+
+        function hapusFotoKtp() {
+            ktpInput.value = '';
+            compressedKtpDataURL = null;
+            ktpPreview.innerHTML = defaultKtpPlaceholder;
+            btnClearKtp.classList.add('hidden');
+            ktpErrorMsg.classList.add('hidden');
+            resetStatusOcrUI();
+        }
+
+        ktpInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (!file) { hapusFotoKtp(); return; }
+            if (file.size > 8 * 1024 * 1024) {
+                ktpErrorMsg.classList.remove('hidden');
+                hapusFotoKtp();
+                return;
+            }
+            ktpErrorMsg.classList.add('hidden');
+            const reader = new FileReader();
+            reader.onload = async function(event) {
+                await prosesFotoKtpDanOcr(event.target.result);
+            };
+            reader.readAsDataURL(file);
+        });
+
+        async function prosesFotoKtpDanOcr(rawDataURL) {
+            compressedKtpDataURL = await kompresGambarDataURL(rawDataURL, 1400, 0.88);
+            ktpPreview.innerHTML = `<img src="${compressedKtpDataURL}" alt="Foto KTP Kandidat" class="w-full h-full object-contain bg-white/80">`;
+            btnClearKtp.classList.remove('hidden');
+            await jalankanUlangOcrKtp();
+        }
+
+        // --- Pra-pemrosesan Gambar (Grayscale + Contrast Boost) untuk Akurasi OCR KTP ---
+        function buatGambarKontrasOcr(dataURL) {
+            return new Promise((resolve) => {
+                const img = new Image();
+                img.onload = () => {
+                    const targetW = Math.min(1800, Math.max(1100, img.width));
+                    const targetH = Math.round((img.height * targetW) / img.width);
+                    const canvas = document.createElement('canvas');
+                    canvas.width = targetW;
+                    canvas.height = targetH;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, targetW, targetH);
+
+                    const imgData = ctx.getImageData(0, 0, targetW, targetH);
+                    const d = imgData.data;
+                    const contrast = 1.45;
+                    const intercept = 128 * (1 - contrast);
+
+                    for (let i = 0; i < d.length; i += 4) {
+                        const gray = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+                        const val = Math.min(255, Math.max(0, gray * contrast + intercept));
+                        d[i] = d[i + 1] = d[i + 2] = val;
+                    }
+                    ctx.putImageData(imgData, 0, 0);
+                    resolve(canvas.toDataURL('image/png'));
+                };
+                img.src = dataURL;
+            });
+        }
+
+        // --- Parser Cerdas Ekstraksi Komponen e-KTP Indonesia ---
+        function parseTeksEktp(rawText) {
+            const hasil = { nik: '', nama: '', tanggalLahir: '', jenisKelamin: '', domisili: '' };
+            const lines = rawText
+                .split(/\r?\n/)
+                .map(l => l.trim())
+                .filter(l => l.length > 1);
+
+            // 1. Ekstrak NIK 16 Digit (toleran koreksi karakter mirip angka pada blok NIK)
+            const digitBlockMatch = rawText.replace(/[Oo]/g, '0').replace(/[Il|]/g, '1').match(/\b\d{16}\b/);
+            if (digitBlockMatch) {
+                hasil.nik = digitBlockMatch[0];
+            } else {
+                const nikLine = lines.find(l => /N[I1L]K/i.test(l));
+                if (nikLine) {
+                    const cleaned = nikLine.replace(/^.*?:/, '').replace(/[Oo]/g, '0').replace(/[Il|]/g, '1').replace(/\D/g, '');
+                    if (cleaned.length >= 16) hasil.nik = cleaned.slice(0, 16);
+                }
+            }
+
+            // 2. Ekstrak Nama Lengkap
+            const namaIdx = lines.findIndex(l => /^N\s*a\s*m\s*a\b/i.test(l) || /\bNama\s*:/i.test(l));
+            if (namaIdx !== -1) {
+                let namaRaw = lines[namaIdx].replace(/^.*?Nama\s*[:;\-.]?\s*/i, '').trim();
+                if (namaRaw.length < 3 && lines[namaIdx + 1]) {
+                    namaRaw = lines[namaIdx + 1].trim();
+                }
+                namaRaw = namaRaw.replace(/[^A-Za-z\s'.,-]/g, '').replace(/\s+/g, ' ').trim();
+                if (namaRaw.length >= 2) {
+                    hasil.nama = namaRaw.toUpperCase();
+                }
+            }
+
+            // 3. Ekstrak Tanggal Lahir (DD-MM-YYYY -> YYYY-MM-DD)
+            const dobMatch = rawText.match(/(\d{2})\s*[-/.]\s*(\d{2})\s*[-/.]\s*(19\d{2}|20\d{2})/);
+            if (dobMatch) {
+                const dd = dobMatch[1];
+                const mm = dobMatch[2];
+                const yyyy = dobMatch[3];
+                if (parseInt(mm, 10) >= 1 && parseInt(mm, 10) <= 12 && parseInt(dd, 10) >= 1 && parseInt(dd, 10) <= 31) {
+                    hasil.tanggalLahir = `${yyyy}-${mm}-${dd}`;
+                }
+            }
+
+            // 4. Ekstrak Jenis Kelamin
+            if (/LAKI[\s-]*LAKI/i.test(rawText)) {
+                hasil.jenisKelamin = 'Pria';
+            } else if (/PEREMPUAN/i.test(rawText)) {
+                hasil.jenisKelamin = 'Wanita';
+            }
+
+            // 5. Ekstrak Domisili dari tajuk KOTA / KABUPATEN e-KTP
+            const domLine = lines.find(l => /^(KOTA|KABUPATEN|KAB)\s+[A-Z\s]+$/i.test(l.replace(/[^A-Za-z\s]/g, '').trim()));
+            if (domLine) {
+                const cleanDom = domLine.replace(/[^A-Za-z\s]/g, '').replace(/\s+/g, ' ').trim();
+                hasil.domisili = cleanDom
+                    .toLowerCase()
+                    .replace(/\b\w/g, c => c.toUpperCase());
+            }
+
+            return hasil;
+        }
+
+        function tandaiTerisiOcr(inputId, badgeId) {
+            const el = document.getElementById(inputId);
+            const badge = document.getElementById(badgeId);
+            if (!el) return;
+            el.classList.remove('ocr-filled-flash');
+            void el.offsetWidth; // trigger reflow animasi
+            el.classList.add('ocr-filled-flash');
+            if (badge) badge.classList.remove('hidden');
+        }
+
+        function resetStatusOcrUI() {
+            document.getElementById('ocr_tips_default').classList.remove('hidden');
+            document.getElementById('ocr_status_loading').classList.add('hidden');
+            document.getElementById('ocr_status_done').classList.add('hidden');
+            ['badge_ocr_nik', 'badge_ocr_nama', 'badge_ocr_tgl', 'badge_ocr_jk', 'badge_ocr_domisili'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+        }
+
+        async function jalankanUlangOcrKtp() {
+            if (!compressedKtpDataURL) return;
+
+            const tipsDefault = document.getElementById('ocr_tips_default');
+            const statusLoading = document.getElementById('ocr_status_loading');
+            const statusDone = document.getElementById('ocr_status_done');
+            const pctEl = document.getElementById('ocr_progress_pct');
+
+            tipsDefault.classList.add('hidden');
+            statusDone.classList.add('hidden');
+            statusLoading.classList.remove('hidden');
+            pctEl.textContent = '10%';
+
+            try {
+                const processedImg = await buatGambarKontrasOcr(compressedKtpDataURL);
+
+                if (typeof Tesseract === 'undefined') {
+                    throw new Error('Library OCR belum siap.');
+                }
+
+                const result = await Tesseract.recognize(processedImg, 'ind+eng', {
+                    logger: m => {
+                        if (m.status === 'recognizing text' && typeof m.progress === 'number') {
+                            pctEl.textContent = `${Math.round(m.progress * 100)}%`;
+                        }
+                    }
+                });
+
+                const parsed = parseTeksEktp(result.data.text || '');
+                const terisiList = [];
+
+                if (parsed.nik) {
+                    inputNik.value = parsed.nik;
+                    updateNikCounter();
+                    tandaiTerisiOcr('nik', 'badge_ocr_nik');
+                    terisiList.push('NIK');
+                }
+                if (parsed.nama) {
+                    document.getElementById('nama').value = parsed.nama;
+                    tandaiTerisiOcr('nama', 'badge_ocr_nama');
+                    terisiList.push('Nama');
+                }
+                if (parsed.jenisKelamin) {
+                    inputJenisKelamin.value = parsed.jenisKelamin;
+                    inputJenisKelamin.dispatchEvent(new Event('change'));
+                    tandaiTerisiOcr('jenis_kelamin', 'badge_ocr_jk');
+                    terisiList.push('Jenis Kelamin');
+                }
+                if (parsed.tanggalLahir) {
+                    const tglEl = document.getElementById('tanggal_lahir');
+                    tglEl.value = parsed.tanggalLahir;
+                    tglEl.dispatchEvent(new Event('change')); // Otomatis hitung Usia
+                    tandaiTerisiOcr('tanggal_lahir', 'badge_ocr_tgl');
+                    terisiList.push('Tgl Lahir');
+                }
+                if (parsed.domisili) {
+                    document.getElementById('domisili').value = parsed.domisili;
+                    tandaiTerisiOcr('domisili', 'badge_ocr_domisili');
+                    terisiList.push('Domisili');
+                }
+
+                statusLoading.classList.add('hidden');
+                statusDone.classList.remove('hidden');
+
+                const doneIcon = document.getElementById('ocr_done_icon');
+                const doneTitle = document.getElementById('ocr_done_title');
+                const doneSummary = document.getElementById('ocr_done_summary');
+
+                if (terisiList.length > 0) {
+                    doneIcon.className = 'w-5 h-5 shrink-0 rounded-full bg-emerald-500 text-white font-bold flex items-center justify-center text-[11px] mt-0.5';
+                    doneIcon.textContent = '✓';
+                    doneTitle.textContent = `OCR Berhasil Mengisi ${terisiList.length} Komponen (${terisiList.join(', ')})`;
+                    doneSummary.textContent = 'Silakan verifikasi dan ketik koreksi langsung pada kolom isian jika ada huruf/angka yang kurang sesuai.';
+                } else {
+                    doneIcon.className = 'w-5 h-5 shrink-0 rounded-full bg-amber-500 text-white font-bold flex items-center justify-center text-[11px] mt-0.5';
+                    doneIcon.textContent = '!';
+                    doneTitle.textContent = 'Teks KTP Kurang Terbaca Jelas';
+                    doneSummary.textContent = 'Pastikan foto e-KTP terang, fokus, dan tidak terpotong, lalu tekan Pindai Ulang atau isi data secara manual.';
+                }
+            } catch (err) {
+                console.error('OCR Error:', err);
+                statusLoading.classList.add('hidden');
+                statusDone.classList.remove('hidden');
+                document.getElementById('ocr_done_icon').className = 'w-5 h-5 shrink-0 rounded-full bg-amber-500 text-white font-bold flex items-center justify-center text-[11px] mt-0.5';
+                document.getElementById('ocr_done_icon').textContent = '!';
+                document.getElementById('ocr_done_title').textContent = 'Pemindaian Otomatis Tidak Tersedia';
+                document.getElementById('ocr_done_summary').textContent = 'Foto KTP tetap tersimpan untuk diunggah. Silakan lengkapi data diri secara manual.';
+            }
+        }
+
+        // ==============================================================
+        // 3. TANDA TANGAN DIGITAL (CANVAS & UPLOAD PNG)
+        // ==============================================================
+        let ttdMode = 'draw';
+        let hasCanvasSignature = false;
+        let uploadedTtdDataURL = null;
+        let isDrawing = false;
+
+        const sigCanvas = document.getElementById('signatureCanvas');
+        const sigCtx = sigCanvas.getContext('2d');
+        const canvasPlaceholder = document.getElementById('canvasPlaceholder');
+        const ttdErrorMsg = document.getElementById('ttd_error');
+
+        function setupSignatureCanvas(preserveImage = true) {
+            const existingData = preserveImage && hasCanvasSignature ? sigCanvas.toDataURL('image/png') : null;
+            const rect = sigCanvas.getBoundingClientRect();
+            if (rect.width === 0 || rect.height === 0) return;
+
+            const dpr = window.devicePixelRatio || 1;
+            sigCanvas.width = rect.width * dpr;
+            sigCanvas.height = rect.height * dpr;
+            sigCtx.scale(dpr, dpr);
+
+            sigCtx.strokeStyle = '#0f172a';
+            sigCtx.lineWidth = 2.4;
+            sigCtx.lineCap = 'round';
+            sigCtx.lineJoin = 'round';
+
+            if (existingData) {
+                const img = new Image();
+                img.onload = () => sigCtx.drawImage(img, 0, 0, rect.width, rect.height);
+                img.src = existingData;
+            }
+        }
+
+        function drawImageToCanvas(dataURL) {
+            const rect = sigCanvas.getBoundingClientRect();
+            const img = new Image();
+            img.onload = () => {
+                sigCtx.clearRect(0, 0, rect.width, rect.height);
+                sigCtx.drawImage(img, 0, 0, rect.width, rect.height);
+                hasCanvasSignature = true;
+                canvasPlaceholder.classList.add('hidden');
+            };
+            img.src = dataURL;
+        }
+
+        function getPointerPos(e) {
+            const rect = sigCanvas.getBoundingClientRect();
+            return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+        }
+
+        sigCanvas.addEventListener('pointerdown', (e) => {
+            isDrawing = true;
+            sigCanvas.setPointerCapture(e.pointerId);
+            const pos = getPointerPos(e);
+            sigCtx.beginPath();
+            sigCtx.moveTo(pos.x, pos.y);
+            hasCanvasSignature = true;
+            canvasPlaceholder.classList.add('hidden');
+            ttdErrorMsg.classList.add('hidden');
+        });
+
+        sigCanvas.addEventListener('pointermove', (e) => {
+            if (!isDrawing) return;
+            const pos = getPointerPos(e);
+            sigCtx.lineTo(pos.x, pos.y);
+            sigCtx.stroke();
+        });
+
+        sigCanvas.addEventListener('pointerup', (e) => {
+            if (isDrawing) {
+                isDrawing = false;
+                sigCanvas.releasePointerCapture(e.pointerId);
+            }
+        });
+
+        function clearSignatureCanvas() {
+            const rect = sigCanvas.getBoundingClientRect();
+            sigCtx.clearRect(0, 0, rect.width, rect.height);
+            hasCanvasSignature = false;
+            canvasPlaceholder.classList.remove('hidden');
+            localStorage.removeItem('interviewer_ttd');
+            localStorage.removeItem('interviewer_ttd_mode');
+        }
+
+        function switchTtdMode(mode) {
+            ttdMode = mode;
+            ttdErrorMsg.classList.add('hidden');
+
+            const tabDraw = document.getElementById('tab_ttd_draw');
+            const tabUpload = document.getElementById('tab_ttd_upload');
+            const panelDraw = document.getElementById('panel_ttd_draw');
+            const panelUpload = document.getElementById('panel_ttd_upload');
+
+            if (mode === 'draw') {
+                tabDraw.className = 'px-3 py-1.5 rounded-lg text-[12px] font-semibold bg-white text-apple-blue shadow-sm transition-all';
+                tabUpload.className = 'px-3 py-1.5 rounded-lg text-[12px] font-semibold text-slate-600 hover:text-slate-900 transition-all';
+                panelDraw.classList.remove('hidden');
+                panelUpload.classList.add('hidden');
+                requestAnimationFrame(() => setupSignatureCanvas(true));
+            } else {
+                tabUpload.className = 'px-3 py-1.5 rounded-lg text-[12px] font-semibold bg-white text-apple-blue shadow-sm transition-all';
+                tabDraw.className = 'px-3 py-1.5 rounded-lg text-[12px] font-semibold text-slate-600 hover:text-slate-900 transition-all';
+                panelUpload.classList.remove('hidden');
+                panelDraw.classList.add('hidden');
+            }
+        }
+
+        const fileTtdInput = document.getElementById('file_ttd_png');
+        const ttdUploadPreview = document.getElementById('ttdUploadPreview');
+        const ttdUploadPlaceholder = document.getElementById('ttdUploadPlaceholder');
+        const ttdFileName = document.getElementById('ttdFileName');
+
+        fileTtdInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            if (file.type !== 'image/png') { alert('Harap unggah file tanda tangan dengan format PNG (.png).'); fileTtdInput.value = ''; return; }
+            if (file.size > 2 * 1024 * 1024) { alert('Ukuran file tanda tangan maksimal 2 MB.'); fileTtdInput.value = ''; return; }
+
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                uploadedTtdDataURL = event.target.result;
+                ttdUploadPreview.src = uploadedTtdDataURL;
+                ttdUploadPreview.classList.remove('hidden');
+                ttdUploadPlaceholder.classList.add('hidden');
+                ttdFileName.textContent = file.name;
+                ttdErrorMsg.classList.add('hidden');
+            };
+            reader.readAsDataURL(file);
+        });
+
+        function clearUploadedTtd() {
+            fileTtdInput.value = '';
+            uploadedTtdDataURL = null;
+            ttdUploadPreview.src = '';
+            ttdUploadPreview.classList.add('hidden');
+            ttdUploadPlaceholder.classList.remove('hidden');
+            ttdFileName.textContent = 'Belum ada file dipilih';
+            localStorage.removeItem('interviewer_ttd');
+            localStorage.removeItem('interviewer_ttd_mode');
+        }
+
+        function getFinalSignatureDataURL() {
+            return ttdMode === 'draw' ? (hasCanvasSignature ? sigCanvas.toDataURL('image/png') : null) : uploadedTtdDataURL;
+        }
+
+        window.addEventListener('resize', () => {
+            if (ttdMode === 'draw') setupSignatureCanvas(true);
+        });
+
+        // ==============================================================
+        // 4. SINKRONISASI NO REFERENSI & LOCALSTORAGE
+        // ==============================================================
+        async function generateInterviewID() {
+            const inputID = document.getElementById('id_wawancara');
+            inputID.value = "Memuat..."; 
+            try {
+                const response = await fetch(`${scriptURL}?action=getLatestID`);
+                const result = await response.json();
+                inputID.value = result.status === 'success' ? result.nextID : "Gagal memuat ID";
+            } catch (error) {
+                console.error('Gagal mengambil ID online:', error);
+                inputID.value = "Offline-Mode";
+            }
+        }
+
+        function simpanDataInterviewer(ttdDataURL) {
+            localStorage.setItem('interviewer_nama', document.getElementById('nama_interviewer').value);
+            localStorage.setItem('interviewer_jabatan', document.getElementById('jabatan_interviewer').value);
+            localStorage.setItem('interviewer_unit', document.getElementById('unit_kerja').value);
+            if (ttdDataURL) {
+                localStorage.setItem('interviewer_ttd', ttdDataURL);
+                localStorage.setItem('interviewer_ttd_mode', ttdMode);
+            }
+        }
+
+        function muatDataInterviewer() {
+            const savedName = localStorage.getItem('interviewer_nama');
+            const savedJabatan = localStorage.getItem('interviewer_jabatan');
+            const savedUnit = localStorage.getItem('interviewer_unit');
+            const savedTtd = localStorage.getItem('interviewer_ttd');
+            const savedTtdMode = localStorage.getItem('interviewer_ttd_mode') || 'draw';
+
+            if (savedName) document.getElementById('nama_interviewer').value = savedName;
+            if (savedJabatan) document.getElementById('jabatan_interviewer').value = savedJabatan;
+            if (savedUnit) document.getElementById('unit_kerja').value = savedUnit;
+
+            if (savedTtd) {
+                switchTtdMode(savedTtdMode);
+                if (savedTtdMode === 'draw') {
+                    requestAnimationFrame(() => { setupSignatureCanvas(false); drawImageToCanvas(savedTtd); });
+                } else {
+                    uploadedTtdDataURL = savedTtd;
+                    ttdUploadPreview.src = savedTtd;
+                    ttdUploadPreview.classList.remove('hidden');
+                    ttdUploadPlaceholder.classList.add('hidden');
+                    ttdFileName.textContent = 'Tersimpan di perangkat (PNG)';
+                }
+            } else {
+                setupSignatureCanvas(false);
+            }
+        }
+
+        function simpanDataProgram() {
+            const today = new Date().toISOString().split('T')[0]; 
+            localStorage.setItem('dataProgramHarian', JSON.stringify({
+                tanggal: today,
+                program: document.getElementById('nama_program').value,
+                posisi: document.getElementById('posisi_lamaran').value,
+                status: document.getElementById('status_kerja').value
+            }));
+        }
+
+        function muatDataProgram() {
+            const savedDataStr = localStorage.getItem('dataProgramHarian');
+            if (savedDataStr) {
+                const savedData = JSON.parse(savedDataStr);
+                const today = new Date().toISOString().split('T')[0];
+                if (savedData.tanggal === today) {
+                    document.getElementById('nama_program').value = savedData.program || '';
+                    document.getElementById('posisi_lamaran').value = savedData.posisi || '';
+                    document.getElementById('status_kerja').value = savedData.status || '';
+                } else {
+                    localStorage.removeItem('dataProgramHarian');
+                }
+            }
+        }
+
+        function simpanDataPendidikan() {
+            const today = new Date().toISOString().split('T')[0];
+            localStorage.setItem('dataPendidikanHarian', JSON.stringify({
+                tanggal: today,
+                domisili: document.getElementById('domisili').value,
+                pendidikan: document.getElementById('pendidikan').value,
+                institusi: document.getElementById('institusi').value,
+                jurusan: document.getElementById('jurusan').value
+            }));
+        }
+
+        function muatDataPendidikan() {
+            const savedDataStr = localStorage.getItem('dataPendidikanHarian');
+            if (savedDataStr) {
+                const savedData = JSON.parse(savedDataStr);
+                const today = new Date().toISOString().split('T')[0];
+                if (savedData.tanggal === today) {
+                    document.getElementById('domisili').value = savedData.domisili || '';
+                    document.getElementById('pendidikan').value = savedData.pendidikan || '';
+                    document.getElementById('institusi').value = savedData.institusi || '';
+                    document.getElementById('jurusan').value = savedData.jurusan || '';
+                } else {
+                    localStorage.removeItem('dataPendidikanHarian');
+                }
+            }
+        }
+
+        // ==============================================================
+        // 5. PERHITUNGAN USIA OTOMATIS (TAHUN & BULAN)
+        // ==============================================================
+        const inputTanggalLahir = document.getElementById('tanggal_lahir');
+        const inputUsia = document.getElementById('usia');
+
+        inputTanggalLahir.addEventListener('change', function() {
+            if (this.value) {
+                const dob = new Date(this.value + 'T00:00:00');
+                const today = new Date();
+
+                let years = today.getFullYear() - dob.getFullYear();
+                let months = today.getMonth() - dob.getMonth();
+
+                if (today.getDate() < dob.getDate()) months--;
+                if (months < 0) { years--; months += 12; }
+
+                inputUsia.value = years < 0 ? '0 Tahun 0 Bulan' : `${years} Tahun ${months} Bulan`;
+            } else {
+                inputUsia.value = '';
+            }
+        });
+
+        // Inisialisasi awal saat halaman dibuka
+        generateInterviewID();
+        muatDataInterviewer(); 
+        muatDataProgram(); 
+        muatDataPendidikan();
+        hitungSkor();
+        updateNikCounter();
+
+        // ==============================================================
+        // 6. SUBMIT DATA KE GOOGLE APPS SCRIPT
+        // ==============================================================
+        form.addEventListener('submit', async e => {
+            e.preventDefault(); 
+
+            const finalTtdDataURL = getFinalSignatureDataURL();
+            if (!finalTtdDataURL) {
+                ttdErrorMsg.classList.remove('hidden');
+                document.getElementById('area_ttd_wrapper').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+
+            simpanDataInterviewer(finalTtdDataURL);
+            simpanDataProgram(); 
+            simpanDataPendidikan(); 
+
+            btnSubmit.disabled = true;
+            btnSubmit.innerHTML = `<svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white inline" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Memproses...`;
+
+            try {
+                const inputID = document.getElementById('id_wawancara');
+                inputID.value = "Sinkronisasi No...";
+                
+                const idResponse = await fetch(`${scriptURL}?action=getLatestID`);
+                const idResult = await idResponse.json();
+                if (idResult.status === 'success') inputID.value = idResult.nextID;
+
+                const formData = new FormData(form);
+                const dataObj = Object.fromEntries(formData.entries());
+
+                // Lampirkan Foto Kandidat (sudah terkompresi)
+                if (compressedFotoDataURL) {
+                    dataObj.foto_base64 = compressedFotoDataURL.split(',')[1];
+                    dataObj.foto_mimeType = 'image/jpeg';
+                    dataObj.foto_name = `${dataObj.id_wawancara}_${dataObj.nama.replace(/\s+/g, '_')}.jpg`;
+                }
+
+                // Lampirkan Foto / Upload KTP (sudah terkompresi)
+                if (compressedKtpDataURL) {
+                    dataObj.ktp_base64 = compressedKtpDataURL.split(',')[1];
+                    dataObj.ktp_mimeType = 'image/jpeg';
+                    dataObj.ktp_name = `KTP_${dataObj.id_wawancara}_${dataObj.nama.replace(/\s+/g, '_')}.jpg`;
+                }
+
+                // Lampirkan Tanda Tangan Interviewer (PNG Base64)
+                dataObj.ttd_base64 = finalTtdDataURL.split(',')[1];
+                dataObj.ttd_mimeType = 'image/png';
+                dataObj.ttd_name = `TTD_${dataObj.id_wawancara}_${dataObj.nama_interviewer.replace(/\s+/g, '_')}.png`;
+
+                const response = await fetch(scriptURL, {
+                    method: 'POST',
+                    body: JSON.stringify(dataObj) 
+                });
+
+                const result = await response.json();
+
+                if (result.status === 'success') {
+                    const modalDesc = document.querySelector('#modalSukses p');
+                    modalDesc.innerHTML = `Data kandidat telah diunggah ke sistem.<br><br>No. Referensi Final: <b>${dataObj.id_wawancara}</b><br>Total Skor: <b>${dataObj.skor_akhir} (${dataObj.hasil_akhir})</b>`;
+
+                    document.getElementById('modalSukses').style.display = 'flex'; 
+                    
+                    form.reset(); 
+                    updateNikCounter();
+                    hitungPosturDanIMT();
+                    hitungSkor();
+                    hapusFotoKandidat();
+                    hapusFotoKtp();
+                    
+                    generateInterviewID();
+                    muatDataInterviewer(); 
+                    muatDataProgram(); 
+                    muatDataPendidikan(); 
+                    
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else {
+                    throw new Error(result.message);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Terjadi kesalahan saat menyimpan data. Pastikan koneksi internet stabil dan coba lagi.');
+            } finally {
+                btnSubmit.disabled = false;
+                btnSubmit.textContent = 'Simpan Hasil Evaluasi';
+            }
+        });
+    </script>
+</body>
+</html>
