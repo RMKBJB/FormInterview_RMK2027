@@ -592,7 +592,7 @@
                         <input type="hidden" id="imt_nilai" name="imt_nilai" value="">
                         <input type="hidden" id="imt_status" name="imt_status" value="">
 
-                        <!-- Kartu Notifikasi Konklusi Tinggi Badan & IMT (Feedback Interviewer) -->
+                        <!-- Kartu Notifikasi Konklusi Tinggi Badan & IMT -->
                         <div id="imt_notif_card" class="hidden rounded-2xl border p-4 backdrop-blur-md transition-all duration-300 shadow-sm">
                             <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                                 <div class="flex items-center gap-2">
@@ -1151,7 +1151,6 @@
     <!-- MODAL EDITOR & CROPPING PRESISI KTP SEBELUM PEMINDAIAN OCR            -->
     <!-- ===================================================================== -->
     <div id="modalCropKtp" class="hidden fixed inset-0 z-50 flex flex-col justify-between bg-slate-950 text-white p-3 sm:p-5">
-        <!-- Header Editor -->
         <div class="flex items-center justify-between max-w-2xl mx-auto w-full pt-1 gap-2">
             <div class="min-w-0">
                 <h3 class="text-[15px] sm:text-[16px] font-bold tracking-tight truncate">✂️ Atur Potongan (Crop) & Kemiringan KTP</h3>
@@ -1162,14 +1161,11 @@
             </button>
         </div>
 
-        <!-- Area Canvas Interaktif Cropping -->
         <div class="relative flex-1 my-3 max-w-2xl mx-auto w-full rounded-3xl overflow-hidden bg-slate-900 border border-white/15 flex items-center justify-center select-none">
             <canvas id="canvasCropEditor" style="touch-action: none;" class="max-w-full max-h-full cursor-move block"></canvas>
         </div>
 
-        <!-- Toolbar Rotasi, Kemiringan Halus, & Rasio -->
         <div class="max-w-2xl mx-auto w-full pb-2 space-y-2.5">
-            <!-- Baris Kontrol Rotasi & Rasio -->
             <div class="flex flex-wrap items-center justify-between gap-2 bg-white/10 backdrop-blur-md px-3.5 py-2 rounded-2xl">
                 <div class="flex items-center gap-1.5">
                     <button type="button" onclick="putarGambarCrop(-90)"
@@ -1193,7 +1189,6 @@
                 </label>
             </div>
 
-            <!-- Baris Kemiringan Halus (Fine Tilt) -->
             <div class="flex items-center gap-3 bg-white/10 backdrop-blur-md px-3.5 py-2 rounded-2xl">
                 <span class="text-[11px] font-semibold text-slate-300 shrink-0">Luruskan</span>
                 <input type="range" id="sliderTiltCrop" min="-15" max="15" step="0.5" value="0" oninput="aturKemiringanCrop(this.value)"
@@ -1201,7 +1196,6 @@
                 <span id="labelTiltCrop" class="text-[11px] font-mono font-bold text-cyan-300 w-11 text-right shrink-0">0.0°</span>
             </div>
 
-            <!-- Tombol Terapkan & Jalankan OCR -->
             <div class="flex items-center justify-center gap-3">
                 <button type="button" onclick="terapkanCropDanJalankanOcr()"
                     class="w-full max-w-md py-3.5 px-6 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-[15px] shadow-lg flex items-center justify-center gap-2 transition-all">
@@ -1226,65 +1220,120 @@
     </div>
 <!-- JavaScript & Logika Lengkap -->
     <script>
-        // URL Google Apps Script
-        const scriptURL = 'https://script.google.com/macros/s/AKfycbysf6fO7z2s5b865B6Q46OeqwK6b385d3l8p65Q55Q2s_w/exec';
+        // URL Deployment Google Apps Script Aktif
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbx8oouETj4s2twa5PX_FIDMFY1Xop8F-Z2TH8Qo0Dpst8ygAduZ3W24uGCy3nbXmkf4LA/exec';
 
         const form = document.getElementById('evaluasiForm');
-        const btnSubmit = document.querySelector('.btn-submit');
-        
+        const btnSubmit = form.querySelector('.btn-submit');
+
         const fileInput = document.getElementById('foto_kandidat');
         const photoPreview = document.getElementById('photoPreview');
         const fotoError = document.getElementById('foto_error');
-        let photoBase64 = "";
+        let photoBase64 = '';
+        let photoMimeType = 'image/jpeg';
 
         const ktpInput = document.getElementById('foto_ktp');
         const ktpPreview = document.getElementById('ktpPreview');
         const ktpError = document.getElementById('ktp_error');
-        let ktpRawBase64 = ""; // Foto asli sebelum crop
-        let ktpBase64 = "";    // Foto final setelah crop untuk disimpan & di-OCR
+        let ktpRawBase64 = ''; // Foto asli sebelum crop
+        let ktpBase64 = '';    // Foto final setelah crop untuk disimpan & di-OCR
 
         // ==============================================================
-        // 1. INISIALISASI HALAMAN, AUTOFILL PROFIL & TTD
+        // 1. GENERATOR & SINKRONISASI NOMOR REFERENSI ONLINE LINTAS DEVICE
         // ==============================================================
-        window.addEventListener('DOMContentLoaded', () => {
-            fetchRefCode();
-            initSignatureCanvas();
+        async function generateInterviewID() {
+            const inputID = document.getElementById('id_wawancara');
+            inputID.value = 'Memuat...';
 
-            if (localStorage.getItem('hr_nama_prog')) document.getElementById('nama_program').value = localStorage.getItem('hr_nama_prog');
-            if (localStorage.getItem('hr_nama_int')) document.getElementById('nama_interviewer').value = localStorage.getItem('hr_nama_int');
-            if (localStorage.getItem('hr_jab_int')) document.getElementById('jabatan_interviewer').value = localStorage.getItem('hr_jab_int');
-            if (localStorage.getItem('hr_unit_int')) document.getElementById('unit_kerja').value = localStorage.getItem('hr_unit_int');
-
-            loadSavedTtd();
-            hitungSkor();
-        });
-
-        async function fetchRefCode() {
-            const refInput = document.getElementById('id_wawancara');
             try {
-                const res = await fetch(`${scriptURL}?action=getRef`);
-                const data = await res.json();
-                if (data && data.refCode) {
-                    refInput.value = data.refCode;
+                const response = await fetch(`${scriptURL}?action=getLatestID`);
+                const result = await response.json();
+
+                if (result.status === 'success') {
+                    inputID.value = result.nextID;
                 } else {
-                    refInput.value = generateFallbackRef();
+                    inputID.value = 'Gagal memuat ID';
                 }
-            } catch (e) {
-                refInput.value = generateFallbackRef();
+            } catch (error) {
+                console.error('Gagal mengambil ID online:', error);
+                inputID.value = 'Offline-Mode';
             }
         }
 
-        function generateFallbackRef() {
-            const now = new Date();
-            const yy = String(now.getFullYear()).slice(-2);
-            const mm = String(now.getMonth() + 1).padStart(2, '0');
-            const dd = String(now.getDate()).padStart(2, '0');
-            const rand = Math.floor(1000 + Math.random() * 9000);
-            return `INT-${yy}${mm}${dd}-${rand}`;
+        // ==============================================================
+        // 2. AUTO-SAVE & MUAT DATA HARIAN (INTERVIEWER, PROGRAM, PENDIDIKAN)
+        // ==============================================================
+        function simpanDataInterviewer() {
+            localStorage.setItem('interviewer_nama', document.getElementById('nama_interviewer').value);
+            localStorage.setItem('interviewer_jabatan', document.getElementById('jabatan_interviewer').value);
+            localStorage.setItem('interviewer_unit', document.getElementById('unit_kerja').value);
+        }
+
+        function muatDataInterviewer() {
+            const savedName = localStorage.getItem('interviewer_nama');
+            const savedJabatan = localStorage.getItem('interviewer_jabatan');
+            const savedUnit = localStorage.getItem('interviewer_unit');
+            if (savedName) document.getElementById('nama_interviewer').value = savedName;
+            if (savedJabatan) document.getElementById('jabatan_interviewer').value = savedJabatan;
+            if (savedUnit) document.getElementById('unit_kerja').value = savedUnit;
+        }
+
+        function simpanDataProgram() {
+            const today = new Date().toISOString().split('T')[0];
+            const dataProgram = {
+                tanggal: today,
+                program: document.getElementById('nama_program').value,
+                posisi: document.getElementById('posisi_lamaran').value,
+                status: document.getElementById('status_kerja').value
+            };
+            localStorage.setItem('dataProgramHarian', JSON.stringify(dataProgram));
+        }
+
+        function muatDataProgram() {
+            const savedDataStr = localStorage.getItem('dataProgramHarian');
+            if (!savedDataStr) return;
+            const savedData = JSON.parse(savedDataStr);
+            const today = new Date().toISOString().split('T')[0];
+
+            if (savedData.tanggal === today) {
+                document.getElementById('nama_program').value = savedData.program || '';
+                document.getElementById('posisi_lamaran').value = savedData.posisi || '';
+                document.getElementById('status_kerja').value = savedData.status || '';
+            } else {
+                localStorage.removeItem('dataProgramHarian');
+            }
+        }
+
+        function simpanDataPendidikan() {
+            const today = new Date().toISOString().split('T')[0];
+            const dataPendidikan = {
+                tanggal: today,
+                domisili: document.getElementById('domisili').value,
+                pendidikan: document.getElementById('pendidikan').value,
+                institusi: document.getElementById('institusi').value,
+                jurusan: document.getElementById('jurusan').value
+            };
+            localStorage.setItem('dataPendidikanHarian', JSON.stringify(dataPendidikan));
+        }
+
+        function muatDataPendidikan() {
+            const savedDataStr = localStorage.getItem('dataPendidikanHarian');
+            if (!savedDataStr) return;
+            const savedData = JSON.parse(savedDataStr);
+            const today = new Date().toISOString().split('T')[0];
+
+            if (savedData.tanggal === today) {
+                document.getElementById('domisili').value = savedData.domisili || '';
+                document.getElementById('pendidikan').value = savedData.pendidikan || '';
+                document.getElementById('institusi').value = savedData.institusi || '';
+                document.getElementById('jurusan').value = savedData.jurusan || '';
+            } else {
+                localStorage.removeItem('dataPendidikanHarian');
+            }
         }
 
         // ==============================================================
-        // 2. VALIDASI NIK, HITUNG USIA, POSTUR TINGGI & IMT
+        // 3. VALIDASI NIK, HITUNG USIA, POSTUR TINGGI & IMT
         // ==============================================================
         const inputNik = document.getElementById('nik');
         const nikCounter = document.getElementById('nik_counter');
@@ -1463,7 +1512,7 @@
         }
 
         // ==============================================================
-        // 3. PERHITUNGAN SKOR PENILAIAN & PEMETAAN KOMPETENSI INTI
+        // 4. PERHITUNGAN SKOR PENILAIAN & PEMETAAN KOMPETENSI INTI
         // ==============================================================
         const NAMA_LEVEL_KOMPETENSI = {
             0: 'Tidak Teramati',
@@ -1500,7 +1549,7 @@
         });
 
         function hitungSkor() {
-            // 1. Pemetaan Level Kompetensi Inti (Modus / Rata-rata Pembulatan)
+            // 1. Pemetaan Level Kompetensi Inti (Modus / Pembulatan Rata-rata)
             let terisiKi = 0;
             let totalKi = 0;
             const freq = { 0: 0, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
@@ -1529,7 +1578,6 @@
             const ringkasanKiInput = document.getElementById('ringkasan_kompetensi_inti');
 
             if (terisiKi === 5) {
-                // Cari modus dominan; jika seri, gunakan pembulatan rata-rata
                 let maxFreq = 0;
                 let modusCandidates = [];
                 for (let lvl = 0; lvl <= 5; lvl++) {
@@ -1622,7 +1670,7 @@
         }
 
         // ==============================================================
-        // 4. TANDA TANGAN DIGITAL (CANVAS DRAW & UPLOAD PNG)
+        // 5. TANDA TANGAN DIGITAL (CANVAS DRAW & UPLOAD PNG)
         // ==============================================================
         let ttdMode = 'draw';
         let uploadedTtdBase64 = '';
@@ -1811,7 +1859,7 @@
         }
 
         // ==============================================================
-        // 5. FOTO KANDIDAT & FOTO KTP (NATIVE CAMERA HP + CROP EDITOR)
+        // 6. FOTO KANDIDAT & FOTO KTP (KAMERA HP + CROP & OCR)
         // ==============================================================
         function pilihKamera() {
             fileInput.setAttribute('capture', 'user');
@@ -1832,6 +1880,7 @@
                 return;
             }
             fotoError.classList.add('hidden');
+            photoMimeType = 'image/jpeg';
             compressImage(file, 720, 0.85, (dataUrl) => {
                 photoBase64 = dataUrl;
                 photoPreview.innerHTML = `<img src="${dataUrl}" class="w-full h-full object-cover">`;
@@ -1850,7 +1899,6 @@
                 </span>`;
         }
 
-        // --- Tombol Kamera & Galeri KTP (Langsung Kamera Bawaan HP dengan Autofokus Penuh) ---
         function pilihKameraKtp() {
             ktpInput.setAttribute('capture', 'environment');
             ktpInput.click();
@@ -1870,7 +1918,6 @@
                 return;
             }
             ktpError.classList.add('hidden');
-            // Baca gambar resolusi tinggi lalu langsung buka Editor Crop & Kemiringan
             compressImage(file, 1800, 0.94, (rawUrl) => {
                 ktpRawBase64 = rawUrl;
                 bukaEditorCropKtp(rawUrl);
@@ -1943,9 +1990,9 @@
         }
 
         // ==============================================================
-        // 5A. EDITOR & CROPPING PRESISI KTP (Rasio e-KTP 1.586 : 1)
+        // 6A. EDITOR & CROPPING PRESISI KTP (Rasio e-KTP 1.586 : 1)
         // ==============================================================
-        const KTP_ASPECT_RATIO = 85.6 / 53.98; // ~1.5858 standar ISO/IEC 7810 ID-1
+        const KTP_ASPECT_RATIO = 85.6 / 53.98;
         let cropImgObj = null;
         let cropRot90 = 0;
         let cropTiltDeg = 0;
@@ -2074,7 +2121,6 @@
 
             ctx.clearRect(0, 0, cw, ch);
 
-            // 1. Gambar foto asli dengan rotasi 90° + kemiringan halus (tilt)
             ctx.save();
             const centerX = cropImgBounds.x + cropImgBounds.w / 2;
             const centerY = cropImgBounds.y + cropImgBounds.h / 2;
@@ -2089,7 +2135,6 @@
             ctx.drawImage(cropImgObj, -drawW / 2, -drawH / 2, drawW, drawH);
             ctx.restore();
 
-            // 2. Overlay gelap di luar area crop
             ctx.save();
             ctx.fillStyle = 'rgba(2, 6, 23, 0.62)';
             ctx.beginPath();
@@ -2098,7 +2143,6 @@
             ctx.fill('evenodd');
             ctx.restore();
 
-            // 3. Garis tepi kotak crop + grid sepertiga
             ctx.save();
             ctx.strokeStyle = '#38bdf8';
             ctx.lineWidth = 2;
@@ -2120,7 +2164,6 @@
                 ctx.stroke();
             }
 
-            // 4. Handle 4 sudut
             const handles = [
                 { x: cropRect.x, y: cropRect.y },
                 { x: cropRect.x + cropRect.w, y: cropRect.y },
@@ -2139,7 +2182,6 @@
             ctx.restore();
         }
 
-        // Interaksi Pointer (Mouse & Touch) untuk Geser / Resize Kotak Crop
         const canvasCropEl = document.getElementById('canvasCropEditor');
         function getCropPointerPos(e) {
             const rect = canvasCropEl.getBoundingClientRect();
@@ -2253,7 +2295,6 @@
             const dims = getOrientedImageDimensions();
             const scaleToReal = dims.w / cropImgBounds.w;
 
-            // Render gambar berotasi penuh pada kanvas resolusi asli
             const fullCanvas = document.createElement('canvas');
             fullCanvas.width = Math.round(dims.w);
             fullCanvas.height = Math.round(dims.h);
@@ -2262,7 +2303,6 @@
             fCtx.rotate(((cropRot90 + cropTiltDeg) * Math.PI) / 180);
             fCtx.drawImage(cropImgObj, -cropImgObj.width / 2, -cropImgObj.height / 2);
 
-            // Potong sesuai koordinat cropRect
             const sx = Math.max(0, Math.round((cropRect.x - cropImgBounds.x) * scaleToReal));
             const sy = Math.max(0, Math.round((cropRect.y - cropImgBounds.y) * scaleToReal));
             const sw = Math.min(fullCanvas.width - sx, Math.round(cropRect.w * scaleToReal));
@@ -2277,18 +2317,16 @@
 
             ktpBase64 = outCanvas.toDataURL('image/jpeg', 0.92);
 
-            // Tampilkan pratinjau KTP hasil crop di kartu form
             document.getElementById('ktpPreview').innerHTML = `<img src="${ktpBase64}" class="w-full h-full object-cover">`;
             document.getElementById('btnClearKtp').classList.remove('hidden');
             document.getElementById('btnEditCropKtp').classList.remove('hidden');
             document.getElementById('modalCropKtp').classList.add('hidden');
 
-            // Jalankan OCR otomatis pada hasil crop
             prosesOcrKtp(ktpBase64);
         }
 
         // ==============================================================
-        // 5B. PEMINDAIAN OCR e-KTP LOKAL (TESSERACT.JS) + PARSER DATA
+        // 6B. PEMINDAIAN OCR e-KTP LOKAL (TESSERACT.JS) + PARSER DATA
         // ==============================================================
         function jalankanUlangOcrKtp() {
             if (!ktpBase64) return;
@@ -2306,7 +2344,6 @@
                     const ctx = canvas.getContext('2d');
                     ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
 
-                    // Grayscale + peningkatan kontras teks KTP
                     const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
                     const d = imgData.data;
                     const contrast = 1.35;
@@ -2378,7 +2415,7 @@
                 }
             }
 
-            // 3. Ekstrak Tanggal Lahir (DD-MM-YYYY atau dari 6 digit NIK)
+            // 3. Ekstrak Tanggal Lahir
             const tglMatch = rawText.match(/\b(0[1-9]|[12]\d|3[01])[\-\/\.\s](0[1-9]|1[0-2])[\-\/\.\s](19\d{2}|20\d{2})\b/);
             if (tglMatch) {
                 hasil.tanggalLahir = `${tglMatch[3]}-${tglMatch[2]}-${tglMatch[1]}`;
@@ -2394,7 +2431,7 @@
                 }
             }
 
-            // 4. Ekstrak Jenis Kelamin (Teks KTP atau kode tanggal > 40 pada NIK)
+            // 4. Ekstrak Jenis Kelamin
             if (/PEREMPUAN|WANITA/i.test(rawText)) {
                 hasil.jenisKelamin = 'Wanita';
             } else if (/LAKI[\s\-]*LAKI|PRIA/i.test(rawText)) {
@@ -2406,7 +2443,7 @@
                 }
             }
 
-            // 5. Ekstrak Domisili (Header KOTA/KABUPATEN atau baris Kec/Kota)
+            // 5. Ekstrak Domisili
             const kotaHeader = lines.find(l => /^(KOTA|KABUPATEN)\s+[A-Z\s]{3,}/i.test(l));
             if (kotaHeader) {
                 hasil.domisili = kotaHeader
@@ -2529,7 +2566,20 @@
         }
 
         // ==============================================================
-        // 6. PENGIRIMAN FORM KE GOOGLE APPS SCRIPT & RESET KANDIDAT
+        // 7. INISIALISASI HALAMAN SAAT PERTAMA KALI DIBUKA
+        // ==============================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            generateInterviewID();
+            initSignatureCanvas();
+            muatDataInterviewer();
+            muatDataProgram();
+            muatDataPendidikan();
+            loadSavedTtd();
+            hitungSkor();
+        });
+
+        // ==============================================================
+        // 8. PENGIRIMAN FORM + AUTO-REFRESH NOMOR REFERENSI SEBELUM POST
         // ==============================================================
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
@@ -2540,95 +2590,99 @@
                 return;
             }
 
-            const ttdBase64 = getActiveSignatureBase64();
-            if (!ttdBase64) {
+            const ttdDataUrl = getActiveSignatureBase64();
+            if (!ttdDataUrl) {
                 document.getElementById('ttd_error').classList.remove('hidden');
                 document.getElementById('area_ttd_wrapper').scrollIntoView({ behavior: 'smooth', block: 'center' });
                 return;
             }
             document.getElementById('ttd_error').classList.add('hidden');
 
-            const origText = btnSubmit.textContent;
-            btnSubmit.disabled = true;
-            btnSubmit.textContent = 'Menyimpan Data Evaluasi...';
-
-            const formData = new FormData(form);
-            const payload = {};
-            formData.forEach((value, key) => {
-                payload[key] = value;
-            });
-
-            payload.foto_kandidat = photoBase64 || '';
-            payload.foto_ktp = ktpBase64 || '';
-            payload.ttd_interviewer = ttdBase64;
-            payload.waktu_submit = new Date().toISOString();
-
-            // Simpan profil interviewer & nama program ke localStorage agar efisien untuk kandidat berikutnya
-            localStorage.setItem('hr_nama_prog', payload.nama_program || '');
-            localStorage.setItem('hr_nama_int', payload.nama_interviewer || '');
-            localStorage.setItem('hr_jab_int', payload.jabatan_interviewer || '');
-            localStorage.setItem('hr_unit_int', payload.unit_kerja || '');
+            simpanDataInterviewer();
+            simpanDataProgram();
+            simpanDataPendidikan();
             saveTtdToStorage();
 
+            btnSubmit.disabled = true;
+            btnSubmit.innerHTML = `<svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white inline" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Memproses...`;
+
             try {
+                // Auto-Refresh ID tepat sebelum data dikirim agar tidak bentrok antar device
+                const inputID = document.getElementById('id_wawancara');
+                inputID.value = 'Sinkronisasi No...';
+
+                const idResponse = await fetch(`${scriptURL}?action=getLatestID`);
+                const idResult = await idResponse.json();
+
+                if (idResult.status === 'success') {
+                    inputID.value = idResult.nextID;
+                }
+
+                // Susun objek data setelah nomor referensi terbaru didapatkan
+                const formData = new FormData(form);
+                const dataObj = Object.fromEntries(formData.entries());
+                const safeNama = (dataObj.nama || 'Kandidat').trim().replace(/\s+/g, '_');
+
+                // Lampiran Pas Foto Kandidat (kompatibel penuh dengan Apps Script lama)
+                if (photoBase64) {
+                    dataObj.foto_base64 = photoBase64.split(',')[1];
+                    dataObj.foto_mimeType = photoMimeType;
+                    dataObj.foto_name = `${dataObj.id_wawancara}_${safeNama}`;
+                }
+
+                // Lampiran Foto KTP hasil crop
+                if (ktpBase64) {
+                    dataObj.ktp_base64 = ktpBase64.split(',')[1];
+                    dataObj.ktp_mimeType = 'image/jpeg';
+                    dataObj.ktp_name = `${dataObj.id_wawancara}_KTP_${safeNama}`;
+                }
+
+                // Lampiran Tanda Tangan Interviewer (PNG)
+                if (ttdDataUrl) {
+                    dataObj.ttd_base64 = ttdDataUrl.split(',')[1];
+                    dataObj.ttd_mimeType = 'image/png';
+                    dataObj.ttd_name = `${dataObj.id_wawancara}_TTD_${(dataObj.nama_interviewer || 'Interviewer').trim().replace(/\s+/g, '_')}`;
+                }
+
+                // Kirim data ke Google Apps Script
                 const response = await fetch(scriptURL, {
                     method: 'POST',
-                    body: JSON.stringify(payload)
+                    body: JSON.stringify(dataObj)
                 });
 
-                let isSuccess = response.ok;
-                try {
-                    const resJson = await response.json();
-                    if (resJson && resJson.status === 'error') {
-                        throw new Error(resJson.message || 'Gagal menyimpan data ke server.');
-                    }
-                    if (resJson && resJson.status === 'success') {
-                        isSuccess = true;
-                    }
-                } catch (parseErr) {
-                    if (parseErr.message && parseErr.message.includes('Gagal menyimpan')) {
-                        throw parseErr;
-                    }
-                }
+                const result = await response.json();
 
-                if (isSuccess) {
+                if (result.status === 'success') {
+                    const modalDesc = document.querySelector('#modalSukses p');
+                    modalDesc.innerHTML = `Data kandidat telah diunggah ke sistem.<br><br>No. Referensi Final: <b>${dataObj.id_wawancara}</b>`;
+
                     document.getElementById('modalSukses').style.display = 'flex';
-                    resetFormUntukKandidatBerikutnya();
-                    fetchRefCode();
+
+                    form.reset();
+                    updateNikCounter();
+                    hapusFotoKandidat();
+                    hapusFotoKtp();
+                    hitungPosturDanIMT();
+                    hitungSkor();
+                    document.getElementById('usia').value = '';
+
+                    generateInterviewID(); // Siapkan nomor untuk kandidat berikutnya
+                    muatDataInterviewer();
+                    muatDataProgram();
+                    muatDataPendidikan();
+
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
                 } else {
-                    alert('Terjadi kendala saat menyimpan data. Silakan coba kembali.');
+                    throw new Error(result.message || 'Gagal menyimpan data.');
                 }
             } catch (error) {
-                console.error('Submit Error:', error);
-                alert('Gagal terhubung ke server: ' + error.message);
+                console.error('Error:', error);
+                alert('Terjadi kesalahan saat menyimpan data. Pastikan koneksi internet stabil dan coba lagi.');
             } finally {
                 btnSubmit.disabled = false;
-                btnSubmit.textContent = origText;
+                btnSubmit.textContent = 'Simpan Hasil Evaluasi';
             }
         });
-
-        function resetFormUntukKandidatBerikutnya() {
-            const keepProgram = document.getElementById('nama_program').value;
-            const keepNamaInt = document.getElementById('nama_interviewer').value;
-            const keepJabInt = document.getElementById('jabatan_interviewer').value;
-            const keepUnitInt = document.getElementById('unit_kerja').value;
-
-            form.reset();
-
-            document.getElementById('nama_program').value = keepProgram;
-            document.getElementById('nama_interviewer').value = keepNamaInt;
-            document.getElementById('jabatan_interviewer').value = keepJabInt;
-            document.getElementById('unit_kerja').value = keepUnitInt;
-
-            updateNikCounter();
-            hapusFotoKandidat();
-            hapusFotoKtp();
-            hitungPosturDanIMT();
-            hitungSkor();
-
-            document.getElementById('usia').value = '';
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
     </script>
 </body>
 </html>
