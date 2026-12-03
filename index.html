@@ -224,7 +224,7 @@
                 lainnya: 'bg-emerald-500/10 text-emerald-700 border-emerald-200/70'
             };
 
-            container.innerHTML = filtered.map((item, idx) => `
+            container.innerHTML = filtered.map((item) => `
                 <div class="rounded-2xl bg-white border border-slate-200/80 p-4 shadow-[0_2px_10px_rgba(0,0,0,0.02)]">
                     <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-slate-100">
                         <h4 class="text-[14px] font-bold text-slate-900">${item.indikator}</h4>
@@ -280,7 +280,6 @@
         input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
         input[type=number] { -moz-appearance: textfield; }
 
-        /* Pola papan catur halus untuk pratinjau PNG transparan */
         .bg-checkerboard {
             background-image: linear-gradient(45deg, rgba(0,0,0,0.04) 25%, transparent 25%),
                               linear-gradient(-45deg, rgba(0,0,0,0.04) 25%, transparent 25%),
@@ -317,7 +316,7 @@
                 <div class="bg-white/40 backdrop-blur-xl px-4 py-2 rounded-2xl border border-white/60 shadow-[0_4px_16px_rgba(0,0,0,0.03)] flex items-center gap-3">
                     <label for="id_wawancara" class="text-[13px] font-medium text-slate-500">No. Ref:</label>
                     <input type="text" id="id_wawancara" name="id_wawancara" readonly 
-                        class="bg-transparent text-slate-800 font-mono font-bold text-center w-32 outline-none cursor-not-allowed" value="Memuat...">
+                        class="bg-transparent text-slate-800 font-mono font-bold text-center w-36 outline-none cursor-not-allowed" value="Memuat...">
                 </div>
             </div>
 
@@ -364,7 +363,7 @@
                     Data Kandidat
                 </h2>
                 
-                <!-- BARIS UPLOAD OPTIMIZED: FOTO KANDIDAT & FOTO / UPLOAD KTP + OCR BERDAMPINGAN -->
+                <!-- BARIS UPLOAD OPTIMIZED: FOTO KANDIDAT & FOTO / UPLOAD KTP + CROP & OCR -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
                     <!-- Kolom 1: Foto Kandidat -->
                     <div class="flex flex-col items-center justify-between p-5 rounded-3xl bg-white/30 backdrop-blur-md border border-white/50 shadow-inner">
@@ -395,11 +394,11 @@
                         </div>
                     </div>
 
-                    <!-- Kolom 2: Foto / Upload KTP (Auto OCR) -->
+                    <!-- Kolom 2: Foto / Upload KTP (Kamera Wide + Crop + Auto OCR) -->
                     <div class="flex flex-col items-center justify-between p-5 rounded-3xl bg-white/30 backdrop-blur-md border border-white/50 shadow-inner">
                         <div class="flex items-center gap-1.5 mb-3">
                             <span class="text-[13px] font-semibold text-slate-700">Foto / Upload KTP</span>
-                            <span class="text-[10px] font-bold text-apple-blue bg-apple-blue/10 px-2 py-0.5 rounded-full">Auto-OCR</span>
+                            <span class="text-[10px] font-bold text-apple-blue bg-apple-blue/10 px-2 py-0.5 rounded-full">Crop & OCR</span>
                         </div>
                         <input type="file" id="foto_ktp" name="foto_ktp" accept="image/*" class="hidden">
                         
@@ -422,10 +421,16 @@
                                         </div>
                                     </div>
                                     <div class="text-[9px] text-slate-400">
-                                        Hindari pantulan lampu & tulisan buram
+                                        Dilengkapi fitur Crop & Luruskan
                                     </div>
                                 </div>
                             </div>
+                            <!-- Tombol Edit Crop Ulang -->
+                            <button type="button" id="btnEditCropKtp" onclick="bukaEditorCropKtpDariRaw()" title="Atur Potongan (Crop)"
+                                class="hidden absolute bottom-1.5 right-1.5 px-2.5 py-1 rounded-lg bg-slate-900/80 hover:bg-apple-blue text-white text-[10px] font-bold shadow-md flex items-center gap-1 transition-colors z-10">
+                                ✂️ Atur Crop
+                            </button>
+                            <!-- Tombol Hapus KTP -->
                             <button type="button" id="btnClearKtp" onclick="hapusFotoKtp()" title="Hapus KTP"
                                 class="hidden absolute -top-2 -right-2 w-6 h-6 rounded-full bg-rose-500 hover:bg-rose-600 text-white text-[13px] font-bold shadow-md flex items-center justify-center transition-colors z-10">
                                 ×
@@ -451,7 +456,7 @@
                             <span class="w-5 h-5 shrink-0 rounded-full bg-apple-blue/15 text-apple-blue font-bold flex items-center justify-center text-[11px] mt-0.5">i</span>
                             <div>
                                 <p class="font-semibold text-slate-800">Panduan Foto KTP Presisi untuk Isi Otomatis (OCR):</p>
-                                <p class="text-slate-500 leading-relaxed">1) Posisikan e-KTP mendatar & penuh memenuhi bingkai · 2) Pastikan area <strong>NIK & Nama</strong> terang tanpa kilau flash · 3) Isian otomatis tetap dapat Anda edit manual.</p>
+                                <p class="text-slate-500 leading-relaxed">1) Posisikan e-KTP mengikuti bayangan di kamera · 2) Atur potongan (<em>crop</em>) & kemiringan setelah memotret · 3) Isian otomatis tetap dapat Anda edit manual.</p>
                             </div>
                         </div>
                     </div>
@@ -480,10 +485,16 @@
                                 <p id="ocr_done_summary" class="text-[11px] text-slate-600">Silakan periksa kembali kolom bertanda OCR dan koreksi langsung jika ada huruf/angka yang kurang tepat.</p>
                             </div>
                         </div>
-                        <button type="button" onclick="jalankanUlangOcrKtp()"
-                            class="text-[11px] font-semibold text-apple-blue bg-white hover:bg-apple-blue/10 border border-apple-blue/25 px-3 py-1.5 rounded-xl transition-colors shrink-0">
-                            🔄 Pindai Ulang KTP
-                        </button>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" onclick="bukaEditorCropKtpDariRaw()"
+                                class="text-[11px] font-semibold text-slate-700 bg-white hover:bg-slate-100 border border-slate-200 px-2.5 py-1.5 rounded-xl transition-colors">
+                                ✂️ Atur Crop
+                            </button>
+                            <button type="button" onclick="jalankanUlangOcrKtp()"
+                                class="text-[11px] font-semibold text-apple-blue bg-white hover:bg-apple-blue/10 border border-apple-blue/25 px-2.5 py-1.5 rounded-xl transition-colors">
+                                🔄 Pindai Ulang
+                            </button>
+                        </div>
                     </div>
                 </div>
                 
@@ -691,7 +702,7 @@
                     </div>
                 </div>
 
-                <!-- SUB PENILAIAN 1: KOMPETENSI INTI (OUTPUT KUALIFIKASI LEVEL TERPISAH) -->
+                <!-- SUB PENILAIAN 1: KOMPETENSI INTI -->
                 <div class="space-y-3">
                     <div class="flex flex-wrap items-center justify-between gap-2 px-1">
                         <div>
@@ -704,7 +715,6 @@
                         </div>
                     </div>
 
-                    <!-- Hidden inputs untuk dikirim ke Google Sheets -->
                     <input type="hidden" id="kualifikasi_kompetensi_inti" name="kualifikasi_kompetensi_inti" value="">
                     <input type="hidden" id="detail_kompetensi_inti" name="detail_kompetensi_inti" value="">
 
@@ -937,7 +947,6 @@
                 </h2>
                 
                 <div class="space-y-5">
-                    <!-- Ringkasan Kualifikasi Kompetensi Inti (Terpisah dari Skor Terbobot) -->
                     <div>
                         <label for="ringkasan_kompetensi_inti" class="block text-[14px] font-medium text-slate-700 mb-2 ml-1">Kualifikasi Kompetensi Inti (Pemetaan Level)</label>
                         <input type="text" id="ringkasan_kompetensi_inti" readonly placeholder="Terisi otomatis dari Sub-Penilaian 1..."
@@ -999,7 +1008,7 @@
                         </div>
                     </div>
 
-                    <!-- AREA TANDA TANGAN INTERVIEWER (GAMBAR LANGSUNG / UPLOAD PNG) -->
+                    <!-- AREA TANDA TANGAN INTERVIEWER -->
                     <div id="area_ttd_wrapper" class="pt-2">
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
                             <label class="block text-[14px] font-medium text-slate-700 ml-1">Tanda Tangan Interviewer <span class="text-rose-500">*</span></label>
@@ -1064,7 +1073,7 @@
                 </div>
             </div>
 
-            <!-- Tombol Submit ala iOS Button -->
+            <!-- Tombol Submit -->
             <button type="submit" class="btn-submit w-full flex justify-center items-center py-4 px-4 rounded-[2rem] shadow-lg text-[17px] font-bold text-white bg-apple-blue hover:bg-apple-blueHover backdrop-blur-xl border border-blue-400/50 focus:outline-none focus:ring-4 focus:ring-apple-blue/40 transition-all disabled:opacity-70 disabled:cursor-not-allowed mt-8 mb-4">
                 Simpan Hasil Evaluasi
             </button>
@@ -1078,7 +1087,6 @@
         class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/35 backdrop-blur-md p-3 sm:p-5 transition-all">
         <div class="bg-white/90 backdrop-blur-2xl border border-white rounded-[2rem] shadow-[0_24px_60px_rgba(0,0,0,0.18)] w-full max-w-2xl max-h-[88vh] flex flex-col overflow-hidden">
             
-            <!-- Header Modal -->
             <div class="px-5 sm:px-6 pt-5 pb-3.5 border-b border-slate-200/70 flex items-center justify-between gap-3 shrink-0">
                 <div>
                     <div class="flex items-center gap-2">
@@ -1093,7 +1101,6 @@
                 </button>
             </div>
 
-            <!-- Search Bar & Filter Tab Kategori -->
             <div class="px-5 sm:px-6 py-3 bg-slate-50/70 border-b border-slate-200/60 space-y-2.5 shrink-0">
                 <div class="relative">
                     <input type="text" id="searchPanduanPertanyaan" oninput="renderDaftarPertanyaan()"
@@ -1108,7 +1115,6 @@
                     </button>
                 </div>
 
-                <!-- Tab Navigasi Kategori -->
                 <div class="flex flex-wrap gap-1.5" id="tabKategoriPertanyaan">
                     <button type="button" data-tab="all" onclick="pilihTabPertanyaan('all')"
                         class="tab-pq px-3 py-1.5 rounded-xl text-[12px] font-semibold bg-apple-blue text-white shadow-sm transition-all">
@@ -1129,12 +1135,8 @@
                 </div>
             </div>
 
-            <!-- Konten Daftar Pertanyaan Scrollable -->
-            <div id="containerDaftarPertanyaan" class="p-5 sm:p-6 overflow-y-auto space-y-4 flex-1">
-                <!-- Diisi otomatis via JavaScript -->
-            </div>
+            <div id="containerDaftarPertanyaan" class="p-5 sm:p-6 overflow-y-auto space-y-4 flex-1"></div>
 
-            <!-- Footer Modal -->
             <div class="px-5 sm:px-6 py-3 border-t border-slate-200/70 bg-white/80 flex items-center justify-between gap-2 shrink-0">
                 <span class="text-[11px] text-slate-500">Tip: Tekan <kbd class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-300 font-mono text-[10px]">ESC</kbd> atau klik luar area untuk kembali mengisi skor</span>
                 <button type="button" onclick="tutupModalPanduanPertanyaan()"
@@ -1145,58 +1147,167 @@
         </div>
     </div>
 
-    <!-- MODAL KAMERA TERPANDU KHUSUS FOTO e-KTP PRESISI -->
-    <div id="modalKameraKtp" class="hidden fixed inset-0 z-50 flex flex-col justify-between bg-slate-950 text-white p-4">
+    <!-- ===================================================================== -->
+    <!-- MODAL 1: KAMERA LIVE TERPANDU DENGAN BAYANGAN LAYOUT FISIK e-KTP      -->
+    <!-- ===================================================================== -->
+    <div id="modalKameraKtp" class="hidden fixed inset-0 z-50 flex flex-col justify-between bg-slate-950 text-white p-3 sm:p-5">
         <div class="flex items-center justify-between max-w-2xl mx-auto w-full pt-1 gap-2">
             <div class="min-w-0">
-                <h3 class="text-[15px] sm:text-[16px] font-bold tracking-tight truncate">Pindai e-KTP Presisi</h3>
-                <p class="text-[11px] sm:text-[12px] text-slate-300 truncate">Sejajarkan kartu tepat di tengah bingkai</p>
+                <h3 class="text-[15px] sm:text-[16px] font-bold tracking-tight truncate">Pindai e-KTP dengan Bayangan Posisi</h3>
+                <p class="text-[11px] sm:text-[12px] text-slate-300 truncate">Cocokkan sudut kartu & bayangan NIK / Pas Foto di layar</p>
             </div>
             <button type="button" onclick="tutupKameraKtp()" class="shrink-0 px-3.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-[13px] font-semibold">
                 Tutup ✕
             </button>
         </div>
 
-        <!-- Viewport Video + Overlay Bingkai Rasio KTP (1.586 : 1) -->
-        <div class="relative flex-1 my-3 max-w-2xl mx-auto w-full rounded-3xl overflow-hidden bg-black flex items-center justify-center">
-            <video id="videoKtpStream" autoplay playsinline muted class="w-full h-full object-cover"></video>
+        <!-- Viewport Video Wide (Tanpa Close-Up Berlebih) + Silhouette Ghost e-KTP -->
+        <div id="ktpCameraViewport" class="relative flex-1 my-3 max-w-2xl mx-auto w-full rounded-3xl overflow-hidden bg-black flex items-center justify-center">
+            <video id="videoKtpStream" autoplay playsinline muted class="w-full h-full object-contain transition-transform duration-150 origin-center"></video>
             
-            <!-- Frame Guide Overlay -->
-            <div id="ktpFrameGuide" class="relative w-[86%] max-w-[340px] sm:max-w-[440px] aspect-[1.586/1] rounded-2xl border-2 border-white shadow-[0_0_0_9999px_rgba(2,6,23,0.65)] pointer-events-none flex flex-col justify-between p-2.5 sm:p-3.5">
-                <div class="flex items-center justify-between gap-1">
-                    <span class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-apple-blue/90 text-white px-2 py-0.5 rounded truncate">
-                        Kab / Kota e-KTP
-                    </span>
-                    <span class="text-[9px] sm:text-[10px] font-semibold text-white/85 bg-black/45 px-2 py-0.5 rounded shrink-0">
-                        16:10 / KTP
-                    </span>
-                </div>
+            <!-- Overlay Bayangan Layout Fisik e-KTP -->
+            <div class="absolute inset-0 flex items-center justify-center pointer-events-none p-4">
+                <div id="ktpFrameGuide" class="relative w-[92%] max-w-[460px] aspect-[1.586/1] rounded-2xl border border-white/50 bg-sky-400/[0.04] shadow-[0_0_0_9999px_rgba(2,6,23,0.62)] flex flex-col justify-between p-3 sm:p-4">
+                    
+                    <!-- 4 Corner Brackets (Siku Sudut Kartu) -->
+                    <span class="absolute -top-0.5 -left-0.5 w-6 h-6 border-t-4 border-l-4 border-cyan-300 rounded-tl-xl"></span>
+                    <span class="absolute -top-0.5 -right-0.5 w-6 h-6 border-t-4 border-r-4 border-cyan-300 rounded-tr-xl"></span>
+                    <span class="absolute -bottom-0.5 -left-0.5 w-6 h-6 border-b-4 border-l-4 border-cyan-300 rounded-bl-xl"></span>
+                    <span class="absolute -bottom-0.5 -right-0.5 w-6 h-6 border-b-4 border-r-4 border-cyan-300 rounded-br-xl"></span>
 
-                <div class="flex items-center justify-between gap-2 my-auto">
-                    <div class="flex-1 min-w-0 space-y-1.5">
-                        <div class="border border-dashed border-amber-300/90 bg-amber-400/15 rounded-lg px-2 py-1 text-[10px] sm:text-[11px] font-mono font-bold text-amber-200 truncate">
-                            NIK (16 Digit)
+                    <!-- Header Bayangan Provinsi / Kab-Kota -->
+                    <div class="text-center border-b border-dashed border-white/35 pb-1.5">
+                        <div class="text-[8px] sm:text-[10px] font-bold tracking-[0.14em] text-white/75 uppercase">PROVINSI / KABUPATEN / KOTA</div>
+                    </div>
+
+                    <!-- Isi Tengah Bayangan Layout KTP -->
+                    <div class="flex items-stretch justify-between gap-2.5 my-auto py-1">
+                        <!-- Kolom Kiri: Bayangan NIK & Biodata -->
+                        <div class="flex-1 min-w-0 flex flex-col justify-center space-y-1.5 sm:space-y-2">
+                            <!-- Slot NIK -->
+                            <div class="flex items-center gap-1.5 bg-amber-400/20 border border-dashed border-amber-300/85 rounded-lg px-2 py-1">
+                                <span class="text-[8px] sm:text-[9px] font-bold text-amber-200 w-9 shrink-0">NIK</span>
+                                <span class="text-[9px] sm:text-[11px] font-mono font-bold tracking-widest text-amber-100/95 truncate">: 32XX XXXX XXXX XXXX</span>
+                            </div>
+                            <!-- Slot Nama -->
+                            <div class="flex items-center gap-1.5 bg-white/10 border border-dashed border-white/40 rounded-md px-2 py-0.5">
+                                <span class="text-[7px] sm:text-[8px] text-white/75 w-9 shrink-0">Nama</span>
+                                <span class="text-[8px] sm:text-[9px] text-white/75 truncate">: NAMA LENGKAP SESUAI KTP</span>
+                            </div>
+                            <!-- Slot TTL & JK -->
+                            <div class="flex items-center gap-1.5 bg-white/10 border border-dashed border-white/35 rounded-md px-2 py-0.5">
+                                <span class="text-[7px] sm:text-[8px] text-white/70 w-9 shrink-0">TTL/JK</span>
+                                <span class="text-[8px] sm:text-[9px] text-white/70 truncate">: TEMPAT, DD-MM-YYYY · L/P</span>
+                            </div>
+                            <!-- Slot Alamat -->
+                            <div class="flex items-center gap-1.5 bg-white/10 border border-dashed border-white/30 rounded-md px-2 py-0.5">
+                                <span class="text-[7px] sm:text-[8px] text-white/65 w-9 shrink-0">Alamat</span>
+                                <span class="text-[8px] sm:text-[9px] text-white/65 truncate">: JL / RT-RW / KEL / KEC</span>
+                            </div>
                         </div>
-                        <div class="border border-dashed border-white/50 bg-white/10 rounded-lg px-2 py-1 text-[9px] sm:text-[10px] text-white/85 truncate">
-                            Nama, Tgl Lahir & JK
+
+                        <!-- Kolom Kanan: Bayangan Siluet Pas Foto & Tanda Tangan -->
+                        <div class="w-16 sm:w-24 shrink-0 flex flex-col items-center justify-between gap-1.5">
+                            <div class="w-full aspect-[3/4] rounded-xl border-2 border-dashed border-emerald-300/85 bg-emerald-400/10 flex flex-col items-center justify-center p-1 relative overflow-hidden">
+                                <!-- Siluet Kepala & Bahu -->
+                                <svg class="w-8 h-8 sm:w-10 sm:h-10 text-emerald-200/75" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+                                </svg>
+                                <span class="text-[7px] sm:text-[8px] font-bold text-emerald-200 mt-0.5">PAS FOTO</span>
+                            </div>
+                            <div class="w-full h-4 sm:h-5 rounded border border-dashed border-white/35 flex items-center justify-center text-[7px] text-white/60">
+                                TTD KTP
+                            </div>
                         </div>
                     </div>
-                    <div class="w-14 sm:w-20 aspect-[3/4] shrink-0 border-2 border-dashed border-emerald-300/90 bg-emerald-400/10 rounded-xl flex items-center justify-center text-center text-[9px] sm:text-[10px] font-semibold text-emerald-200 p-1 leading-tight">
-                        Pas Foto
-                    </div>
-                </div>
 
-                <div class="text-center text-[9px] sm:text-[11px] font-medium text-white/90 bg-black/50 rounded-lg py-1 px-2 truncate">
-                    Hindari pantulan cahaya & pastikan teks tajam
+                    <!-- Footer Bayangan -->
+                    <div class="text-center text-[8px] sm:text-[10px] font-medium text-cyan-100/90 bg-black/45 rounded-lg py-0.5 px-2 truncate">
+                        Sejajarkan keempat sudut e-KTP dengan siku biru di layar
+                    </div>
                 </div>
             </div>
         </div>
 
-        <div class="max-w-2xl mx-auto w-full pb-2 flex items-center justify-center">
-            <button type="button" id="btnJepretKtp" onclick="jepretDariKameraKtp()"
-                class="w-full max-w-xs py-3.5 px-6 rounded-2xl bg-apple-blue hover:bg-apple-blueHover text-white font-bold text-[15px] shadow-lg flex items-center justify-center gap-2 transition-all">
-                📸 Ambil Foto & Pindai OCR
+        <!-- Kontrol Zoom & Tombol Capture -->
+        <div class="max-w-2xl mx-auto w-full pb-2 space-y-2.5">
+            <div class="flex items-center justify-center gap-3 bg-white/10 backdrop-blur-md px-4 py-2 rounded-2xl max-w-sm mx-auto">
+                <span class="text-[11px] font-semibold text-slate-300 shrink-0">Zoom</span>
+                <input type="range" id="sliderZoomKtp" min="1" max="2.5" step="0.1" value="1" oninput="aturZoomKameraKtp(this.value)"
+                    class="w-full accent-cyan-400 cursor-pointer">
+                <span id="labelZoomKtp" class="text-[11px] font-mono font-bold text-cyan-300 w-9 text-right shrink-0">1.0x</span>
+            </div>
+
+            <div class="flex items-center justify-center">
+                <button type="button" id="btnJepretKtp" onclick="jepretDariKameraKtp()"
+                    class="w-full max-w-xs py-3.5 px-6 rounded-2xl bg-apple-blue hover:bg-apple-blueHover text-white font-bold text-[15px] shadow-lg flex items-center justify-center gap-2 transition-all">
+                    📸 Ambil Foto KTP
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 2: EDITOR & CROPPING PRESISI KTP SEBELUM PEMINDAIAN OCR         -->
+    <!-- ===================================================================== -->
+    <div id="modalCropKtp" class="hidden fixed inset-0 z-50 flex flex-col justify-between bg-slate-950 text-white p-3 sm:p-5">
+        <!-- Header Editor -->
+        <div class="flex items-center justify-between max-w-2xl mx-auto w-full pt-1 gap-2">
+            <div class="min-w-0">
+                <h3 class="text-[15px] sm:text-[16px] font-bold tracking-tight truncate">✂️ Atur Potongan (Crop) & Kemiringan KTP</h3>
+                <p class="text-[11px] sm:text-[12px] text-slate-300 truncate">Geser atau tarik sudut kotak biru hingga pas mengikuti tepi kartu e-KTP</p>
+            </div>
+            <button type="button" onclick="batalCropKtp()" class="shrink-0 px-3.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-[13px] font-semibold">
+                Batal ✕
             </button>
+        </div>
+
+        <!-- Area Canvas Interaktif Cropping -->
+        <div class="relative flex-1 my-3 max-w-2xl mx-auto w-full rounded-3xl overflow-hidden bg-slate-900 border border-white/15 flex items-center justify-center select-none">
+            <canvas id="canvasCropEditor" style="touch-action: none;" class="max-w-full max-h-full cursor-move block"></canvas>
+        </div>
+
+        <!-- Toolbar Rotasi, Kemiringan Halus, & Rasio -->
+        <div class="max-w-2xl mx-auto w-full pb-2 space-y-2.5">
+            <!-- Baris Kontrol Rotasi & Rasio -->
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-white/10 backdrop-blur-md px-3.5 py-2 rounded-2xl">
+                <div class="flex items-center gap-1.5">
+                    <button type="button" onclick="putarGambarCrop(-90)"
+                        class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-[12px] font-semibold transition-colors">
+                        ↺ -90°
+                    </button>
+                    <button type="button" onclick="putarGambarCrop(90)"
+                        class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-[12px] font-semibold transition-colors">
+                        ↻ +90°
+                    </button>
+                    <button type="button" onclick="resetKotakCropKtp()"
+                        class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-[12px] font-semibold transition-colors">
+                        Reset
+                    </button>
+                </div>
+
+                <label class="inline-flex items-center gap-2 text-[12px] font-medium text-slate-200 cursor-pointer select-none">
+                    <input type="checkbox" id="chkLockKtpRatio" checked onchange="toggleLockRasioCrop()"
+                        class="w-4 h-4 rounded accent-cyan-400 cursor-pointer">
+                    <span>Kunci Rasio e-KTP</span>
+                </label>
+            </div>
+
+            <!-- Baris Kemiringan Halus (Fine Tilt) -->
+            <div class="flex items-center gap-3 bg-white/10 backdrop-blur-md px-3.5 py-2 rounded-2xl">
+                <span class="text-[11px] font-semibold text-slate-300 shrink-0">Luruskan</span>
+                <input type="range" id="sliderTiltCrop" min="-15" max="15" step="0.5" value="0" oninput="aturKemiringanCrop(this.value)"
+                    class="w-full accent-cyan-400 cursor-pointer">
+                <span id="labelTiltCrop" class="text-[11px] font-mono font-bold text-cyan-300 w-11 text-right shrink-0">0.0°</span>
+            </div>
+
+            <!-- Tombol Terapkan & Jalankan OCR -->
+            <div class="flex items-center justify-center gap-3">
+                <button type="button" onclick="terapkanCropDanJalankanOcr()"
+                    class="w-full max-w-md py-3.5 px-6 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-[15px] shadow-lg flex items-center justify-center gap-2 transition-all">
+                    ✓ Potong & Pindai OCR KTP
+                </button>
+            </div>
         </div>
     </div>
 
@@ -1507,7 +1618,6 @@
             const sub2Names = ['skala_org_product', 'skala_risk_regulation', 'skala_communication', 'skala_tech_savvy'];
             const sub3Names = ['skala_personality', 'skala_penampilan', 'skala_perilaku_finansial'];
 
-            // 1. Sub-Penilaian 1: Kompetensi Inti (Pemetaan Level Terpisah)
             const sub1Scores = [];
             sub1Names.forEach(name => {
                 const c = document.querySelector(`input[name="${name}"]:checked`);
@@ -1569,7 +1679,6 @@
                 kiDesc.textContent = 'Sistem akan otomatis menentukan kualifikasi level kandidat (Staff, Officer, Manager, Group Head, atau Pejabat Eksekutif).';
             }
 
-            // 2. Sub-Penilaian 2: Penilaian Sasaran Jabatan (Bobot 70%, Maks 20)
             let raw2 = 0, count2 = 0;
             sub2Names.forEach(name => {
                 const c = document.querySelector(`input[name="${name}"]:checked`);
@@ -1579,7 +1688,6 @@
             document.getElementById('badge_sub2').textContent = score2.toFixed(2);
             document.getElementById('skor_sasaran_jabatan').value = score2.toFixed(2);
 
-            // 3. Sub-Penilaian 3: Penilaian Lainnya (Bobot 30%, Maks 15)
             let raw3 = 0, count3 = 0;
             sub3Names.forEach(name => {
                 const c = document.querySelector(`input[name="${name}"]:checked`);
@@ -1589,7 +1697,6 @@
             document.getElementById('badge_sub3').textContent = score3.toFixed(2);
             document.getElementById('skor_penilaian_lainnya').value = score3.toFixed(2);
 
-            // Total Skor Terbobot (Sub 2 70% + Sub 3 30%)
             const totalScore = score2 + score3;
             document.getElementById('skor_akhir').value = totalScore.toFixed(2);
 
@@ -1843,13 +1950,23 @@
             return uploadedTtdBase64 || '';
         }
 
-        function fetchRefCode() {
+        async function fetchRefCode() {
             const inputRef = document.getElementById('id_wawancara');
             inputRef.value = "Memuat...";
-            fetch(scriptURL + "?action=getNextId")
-                .then(res => res.text())
-                .then(id => { inputRef.value = id; })
-                .catch(() => { inputRef.value = "ERR-SYNC"; });
+
+            try {
+                const response = await fetch(`${scriptURL}?action=getLatestID`);
+                const result = await response.json();
+
+                if (result.status === 'success' && result.nextID) {
+                    inputRef.value = result.nextID;
+                } else {
+                    inputRef.value = "Gagal memuat ID";
+                }
+            } catch (error) {
+                console.error('Gagal mengambil ID online:', error);
+                inputRef.value = "ERR-SYNC";
+            }
         }
 
         window.addEventListener('DOMContentLoaded', () => {
@@ -1863,13 +1980,17 @@
 
         window.addEventListener('resize', () => {
             if (ttdMode === 'draw') initSignatureCanvasSize(true);
+            if (!document.getElementById('modalCropKtp').classList.contains('hidden')) {
+                renderCropEditorCanvas();
+            }
         });
 
         // ==============================================================
-        // 4. FOTO KANDIDAT & FOTO KTP + OCR PARSER PRESISI
+        // 4. FOTO KANDIDAT & FOTO KTP (KAMERA WIDE + EDITOR CROP + OCR)
         // ==============================================================
         let photoBase64 = "";
         let ktpBase64 = "";
+        let ktpRawBase64 = "";
         const photoInput = document.getElementById('foto_kandidat');
         const ktpInput = document.getElementById('foto_ktp');
 
@@ -1900,8 +2021,10 @@
 
         function hapusFotoKtp() {
             ktpBase64 = "";
+            ktpRawBase64 = "";
             ktpInput.value = "";
             document.getElementById('btnClearKtp').classList.add('hidden');
+            document.getElementById('btnEditCropKtp').classList.add('hidden');
             document.getElementById('ktpPreview').innerHTML = `
                 <div class="w-full h-full p-2.5 flex flex-col justify-between">
                     <div class="text-[9px] font-bold tracking-wider text-slate-400 uppercase border-b border-dashed border-slate-300 pb-1">
@@ -1920,7 +2043,7 @@
                         </div>
                     </div>
                     <div class="text-[9px] text-slate-400">
-                        Hindari pantulan lampu & tulisan buram
+                        Dilengkapi fitur Crop & Luruskan
                     </div>
                 </div>`;
             document.getElementById('ocr_tips_default').classList.remove('hidden');
@@ -1978,22 +2101,25 @@
                 return;
             }
             document.getElementById('ktp_error').classList.add('hidden');
-            compressImageFile(file, 1400, 0.90, (dataUrl) => {
-                ktpBase64 = dataUrl;
-                document.getElementById('ktpPreview').innerHTML = `<img src="${ktpBase64}" class="w-full h-full object-cover">`;
-                document.getElementById('btnClearKtp').classList.remove('hidden');
-                prosesOcrKtp(ktpBase64);
+            compressImageFile(file, 1600, 0.92, (dataUrl) => {
+                ktpRawBase64 = dataUrl;
+                bukaEditorCropKtp(ktpRawBase64, false);
             });
         });
 
         // ==============================================================
-        // 4A. KAMERA LIVE TERPANDU BINGKAI e-KTP + AUTO CROP SESUAI BINGKAI
+        // 4A. KAMERA LIVE WIDE (ANTI CLOSE-UP) + BAYANGAN LAYOUT e-KTP
         // ==============================================================
         let ktpStream = null;
+        let ktpVideoTrack = null;
+        let ktpHardwareZoomSupported = false;
+        let ktpDigitalZoomLevel = 1.0;
 
         async function bukaKameraKtpTerpandu() {
             const modal = document.getElementById('modalKameraKtp');
             const video = document.getElementById('videoKtpStream');
+            const sliderZoom = document.getElementById('sliderZoomKtp');
+            const labelZoom = document.getElementById('labelZoomKtp');
 
             if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
                 ktpInput.setAttribute('capture', 'environment');
@@ -2005,16 +2131,56 @@
                 ktpStream = await navigator.mediaDevices.getUserMedia({
                     video: {
                         facingMode: { ideal: 'environment' },
-                        width: { ideal: 1920 },
-                        height: { ideal: 1080 }
+                        width: { ideal: 1280 },
+                        height: { ideal: 960 }
                     },
                     audio: false
                 });
                 video.srcObject = ktpStream;
+
+                ktpDigitalZoomLevel = 1.0;
+                video.style.transform = 'scale(1)';
+                sliderZoom.min = 1;
+                sliderZoom.max = 2.5;
+                sliderZoom.step = 0.1;
+                sliderZoom.value = 1;
+                labelZoom.textContent = '1.0x';
+
+                ktpVideoTrack = ktpStream.getVideoTracks()[0] || null;
+                ktpHardwareZoomSupported = false;
+
+                if (ktpVideoTrack && typeof ktpVideoTrack.getCapabilities === 'function') {
+                    const caps = ktpVideoTrack.getCapabilities();
+                    if (caps && caps.zoom) {
+                        ktpHardwareZoomSupported = true;
+                        sliderZoom.min = Math.max(1, caps.zoom.min || 1);
+                        sliderZoom.max = Math.min(3, caps.zoom.max || 2.5);
+                        sliderZoom.step = caps.zoom.step || 0.1;
+                        sliderZoom.value = sliderZoom.min;
+                        labelZoom.textContent = `${parseFloat(sliderZoom.value).toFixed(1)}x`;
+                    }
+                }
+
                 modal.classList.remove('hidden');
             } catch (err) {
                 ktpInput.setAttribute('capture', 'environment');
                 ktpInput.click();
+            }
+        }
+
+        function aturZoomKameraKtp(val) {
+            const num = parseFloat(val);
+            const video = document.getElementById('videoKtpStream');
+            document.getElementById('labelZoomKtp').textContent = `${num.toFixed(1)}x`;
+
+            if (ktpHardwareZoomSupported && ktpVideoTrack) {
+                ktpVideoTrack.applyConstraints({ advanced: [{ zoom: num }] }).catch(() => {
+                    ktpDigitalZoomLevel = num;
+                    video.style.transform = `scale(${num})`;
+                });
+            } else {
+                ktpDigitalZoomLevel = num;
+                video.style.transform = `scale(${num})`;
             }
         }
 
@@ -2025,225 +2191,536 @@
                 ktpStream.getTracks().forEach(track => track.stop());
                 ktpStream = null;
             }
+            ktpVideoTrack = null;
             video.srcObject = null;
+            video.style.transform = 'scale(1)';
             modal.classList.add('hidden');
         }
 
         function jepretDariKameraKtp() {
             const video = document.getElementById('videoKtpStream');
-            const guide = document.getElementById('ktpFrameGuide');
             if (!video.videoWidth || !video.videoHeight) return;
-
-            const vRect = video.getBoundingClientRect();
-            const gRect = guide.getBoundingClientRect();
 
             const vw = video.videoWidth;
             const vh = video.videoHeight;
-            const scale = Math.max(vRect.width / vw, vRect.height / vh);
-            const displayedW = vw * scale;
-            const displayedH = vh * scale;
-            const offsetX = (displayedW - vRect.width) / 2;
-            const offsetY = (displayedH - vRect.height) / 2;
 
-            const pad = 10;
-            const cropX = Math.max(0, ((gRect.left - vRect.left - pad) + offsetX) / scale);
-            const cropY = Math.max(0, ((gRect.top - vRect.top - pad) + offsetY) / scale);
-            const cropW = Math.min(vw - cropX, (gRect.width + pad * 2) / scale);
-            const cropH = Math.min(vh - cropY, (gRect.height + pad * 2) / scale);
+            const zoom = (!ktpHardwareZoomSupported && ktpDigitalZoomLevel > 1) ? ktpDigitalZoomLevel : 1;
+            const srcW = vw / zoom;
+            const srcH = vh / zoom;
+            const srcX = (vw - srcW) / 2;
+            const srcY = (vh - srcH) / 2;
 
             const canvas = document.createElement('canvas');
-            const targetW = Math.min(1400, Math.round(cropW));
-            const targetH = Math.round(targetW * (cropH / cropW));
-            canvas.width = targetW;
-            canvas.height = targetH;
+            canvas.width = Math.round(srcW);
+            canvas.height = Math.round(srcH);
+            canvas.getContext('2d').drawImage(video, srcX, srcY, srcW, srcH, 0, 0, canvas.width, canvas.height);
 
-            canvas.getContext('2d').drawImage(video, cropX, cropY, cropW, cropH, 0, 0, targetW, targetH);
-            const croppedDataUrl = canvas.toDataURL('image/jpeg', 0.92);
-
+            ktpRawBase64 = canvas.toDataURL('image/jpeg', 0.93);
             tutupKameraKtp();
-            document.getElementById('ktp_error').classList.add('hidden');
-            ktpBase64 = croppedDataUrl;
+
+            bukaEditorCropKtp(ktpRawBase64, true);
+        }
+
+        // ==============================================================
+        // 4B. MODAL EDITOR & CROPPING PRESISI KTP (DRAG SUDUT, ROTASI, TILT)
+        // ==============================================================
+        const KTP_ASPECT_RATIO = 1.586;
+        let cropImgObj = null;
+        let cropRot90 = 0;
+        let cropTiltDeg = 0;
+        let cropRect = { x: 0, y: 0, w: 0, h: 0 };
+        let cropImgBounds = { x: 0, y: 0, w: 0, h: 0 };
+        let cropDragState = null;
+
+        function bukaEditorCropKtpDariRaw() {
+            const source = ktpRawBase64 || ktpBase64;
+            if (!source) return;
+            bukaEditorCropKtp(source, false);
+        }
+
+        function bukaEditorCropKtp(imageDataUrl, fromCameraGuide = false) {
+            const modal = document.getElementById('modalCropKtp');
+            cropRot90 = 0;
+            cropTiltDeg = 0;
+            document.getElementById('sliderTiltCrop').value = 0;
+            document.getElementById('labelTiltCrop').textContent = '0.0°';
+            document.getElementById('chkLockKtpRatio').checked = true;
+
+            const img = new Image();
+            img.onload = function() {
+                cropImgObj = img;
+                modal.classList.remove('hidden');
+                requestAnimationFrame(() => {
+                    setupInitialCropBox(fromCameraGuide);
+                    renderCropEditorCanvas();
+                });
+            };
+            img.src = imageDataUrl;
+        }
+
+        function batalCropKtp() {
+            document.getElementById('modalCropKtp').classList.add('hidden');
+            if (!ktpBase64) {
+                ktpInput.value = '';
+            }
+        }
+
+        function getOrientedImageDimensions() {
+            if (!cropImgObj) return { w: 1, h: 1 };
+            const isSwapped = (Math.abs(cropRot90) % 180) === 90;
+            return {
+                w: isSwapped ? cropImgObj.height : cropImgObj.width,
+                h: isSwapped ? cropImgObj.width : cropImgObj.height
+            };
+        }
+
+        function setupInitialCropBox(fromCameraGuide = false) {
+            const canvas = document.getElementById('canvasCropEditor');
+            const container = canvas.parentElement;
+            const cRect = container.getBoundingClientRect();
+            if (cRect.width === 0 || cRect.height === 0 || !cropImgObj) return;
+
+            canvas.width = Math.round(cRect.width);
+            canvas.height = Math.round(cRect.height);
+
+            const dims = getOrientedImageDimensions();
+            const pad = 20;
+            const availW = Math.max(100, canvas.width - pad * 2);
+            const availH = Math.max(100, canvas.height - pad * 2);
+            const scale = Math.min(availW / dims.w, availH / dims.h);
+
+            const dispW = dims.w * scale;
+            const dispH = dims.h * scale;
+            const dispX = (canvas.width - dispW) / 2;
+            const dispY = (canvas.height - dispH) / 2;
+
+            cropImgBounds = { x: dispX, y: dispY, w: dispW, h: dispH };
+
+            let boxW = dispW * (fromCameraGuide ? 0.88 : 0.85);
+            let boxH = boxW / KTP_ASPECT_RATIO;
+            if (boxH > dispH * 0.88) {
+                boxH = dispH * 0.88;
+                boxW = boxH * KTP_ASPECT_RATIO;
+            }
+
+            cropRect = {
+                x: dispX + (dispW - boxW) / 2,
+                y: dispY + (dispH - boxH) / 2,
+                w: boxW,
+                h: boxH
+            };
+        }
+
+        function resetKotakCropKtp() {
+            cropRot90 = 0;
+            cropTiltDeg = 0;
+            document.getElementById('sliderTiltCrop').value = 0;
+            document.getElementById('labelTiltCrop').textContent = '0.0°';
+            setupInitialCropBox(false);
+            renderCropEditorCanvas();
+        }
+
+        function putarGambarCrop(deltaDeg) {
+            cropRot90 = (cropRot90 + deltaDeg + 360) % 360;
+            setupInitialCropBox(false);
+            renderCropEditorCanvas();
+        }
+
+        function aturKemiringanCrop(val) {
+            cropTiltDeg = parseFloat(val) || 0;
+            document.getElementById('labelTiltCrop').textContent = `${cropTiltDeg.toFixed(1)}°`;
+            renderCropEditorCanvas();
+        }
+
+        function toggleLockRasioCrop() {
+            if (document.getElementById('chkLockKtpRatio').checked) {
+                const centerX = cropRect.x + cropRect.w / 2;
+                const centerY = cropRect.y + cropRect.h / 2;
+                let newH = cropRect.w / KTP_ASPECT_RATIO;
+                let newW = cropRect.w;
+                if (newH > cropImgBounds.h) {
+                    newH = cropImgBounds.h;
+                    newW = newH * KTP_ASPECT_RATIO;
+                }
+                cropRect.w = newW;
+                cropRect.h = newH;
+                cropRect.x = Math.max(cropImgBounds.x, Math.min(cropImgBounds.x + cropImgBounds.w - newW, centerX - newW / 2));
+                cropRect.y = Math.max(cropImgBounds.y, Math.min(cropImgBounds.y + cropImgBounds.h - newH, centerY - newH / 2));
+                renderCropEditorCanvas();
+            }
+        }
+
+        function renderCropEditorCanvas() {
+            const canvas = document.getElementById('canvasCropEditor');
+            if (!canvas || !cropImgObj) return;
+            const ctx = canvas.getContext('2d');
+            const cw = canvas.width;
+            const ch = canvas.height;
+
+            ctx.clearRect(0, 0, cw, ch);
+
+            // 1. Gambar foto asli dengan rotasi 90° + kemiringan halus (tilt)
+            ctx.save();
+            const centerX = cropImgBounds.x + cropImgBounds.w / 2;
+            const centerY = cropImgBounds.y + cropImgBounds.h / 2;
+            ctx.translate(centerX, centerY);
+            const totalRad = ((cropRot90 + cropTiltDeg) * Math.PI) / 180;
+            ctx.rotate(totalRad);
+
+            const dims = getOrientedImageDimensions();
+            const scale = cropImgBounds.w / dims.w;
+            const drawW = cropImgObj.width * scale;
+            const drawH = cropImgObj.height * scale;
+            ctx.drawImage(cropImgObj, -drawW / 2, -drawH / 2, drawW, drawH);
+            ctx.restore();
+
+            // 2. Overlay gelap di luar area crop
+            ctx.save();
+            ctx.fillStyle = 'rgba(2, 6, 23, 0.62)';
+            ctx.beginPath();
+            ctx.rect(0, 0, cw, ch);
+            ctx.rect(cropRect.x, cropRect.y, cropRect.w, cropRect.h);
+            ctx.fill('evenodd');
+            ctx.restore();
+
+            // 3. Garis tepi kotak crop + grid sepertiga (rule of thirds)
+            ctx.save();
+            ctx.strokeStyle = '#38bdf8';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(cropRect.x, cropRect.y, cropRect.w, cropRect.h);
+
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
+            ctx.lineWidth = 1;
+            for (let i = 1; i <= 2; i++) {
+                const gx = cropRect.x + (cropRect.w * i) / 3;
+                const gy = cropRect.y + (cropRect.h * i) / 3;
+                ctx.beginPath();
+                ctx.moveTo(gx, cropRect.y);
+                ctx.lineTo(gx, cropRect.y + cropRect.h);
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.moveTo(cropRect.x, gy);
+                ctx.lineTo(cropRect.x + cropRect.w, gy);
+                ctx.stroke();
+            }
+
+            // 4. Handle sudut (4 titik tarik)
+            const handles = [
+                { x: cropRect.x, y: cropRect.y },
+                { x: cropRect.x + cropRect.w, y: cropRect.y },
+                { x: cropRect.x, y: cropRect.y + cropRect.h },
+                { x: cropRect.x + cropRect.w, y: cropRect.y + cropRect.h }
+            ];
+            handles.forEach(h => {
+                ctx.fillStyle = '#38bdf8';
+                ctx.beginPath();
+                ctx.arc(h.x, h.y, 8, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = '#ffffff';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+            });
+            ctx.restore();
+        }
+
+        // Interaksi Pointer (Mouse & Touch) untuk Geser / Resize Kotak Crop
+        const canvasCropEl = document.getElementById('canvasCropEditor');
+        function getCropPointerPos(e) {
+            const rect = canvasCropEl.getBoundingClientRect();
+            const scaleX = canvasCropEl.width / rect.width;
+            const scaleY = canvasCropEl.height / rect.height;
+            return {
+                x: (e.clientX - rect.left) * scaleX,
+                y: (e.clientY - rect.top) * scaleY
+            };
+        }
+
+        canvasCropEl.addEventListener('pointerdown', (e) => {
+            if (!cropImgObj) return;
+            e.preventDefault();
+            canvasCropEl.setPointerCapture(e.pointerId);
+            const pos = getCropPointerPos(e);
+            const hitRadius = 22;
+
+            const corners = [
+                { id: 'tl', x: cropRect.x, y: cropRect.y },
+                { id: 'tr', x: cropRect.x + cropRect.w, y: cropRect.y },
+                { id: 'bl', x: cropRect.x, y: cropRect.y + cropRect.h },
+                { id: 'br', x: cropRect.x + cropRect.w, y: cropRect.y + cropRect.h }
+            ];
+
+            for (const c of corners) {
+                if (Math.hypot(pos.x - c.x, pos.y - c.y) <= hitRadius) {
+                    cropDragState = { mode: c.id, startX: pos.x, startY: pos.y, orig: { ...cropRect } };
+                    return;
+                }
+            }
+
+            if (
+                pos.x >= cropRect.x && pos.x <= cropRect.x + cropRect.w &&
+                pos.y >= cropRect.y && pos.y <= cropRect.y + cropRect.h
+            ) {
+                cropDragState = { mode: 'move', startX: pos.x, startY: pos.y, orig: { ...cropRect } };
+            }
+        });
+
+        canvasCropEl.addEventListener('pointermove', (e) => {
+            if (!cropDragState) return;
+            e.preventDefault();
+            const pos = getCropPointerPos(e);
+            const dx = pos.x - cropDragState.startX;
+            const dy = pos.y - cropDragState.startY;
+            const o = cropDragState.orig;
+            const lockRatio = document.getElementById('chkLockKtpRatio').checked;
+            const minW = 80;
+            const minH = 50;
+
+            if (cropDragState.mode === 'move') {
+                cropRect.x = Math.max(cropImgBounds.x, Math.min(cropImgBounds.x + cropImgBounds.w - o.w, o.x + dx));
+                cropRect.y = Math.max(cropImgBounds.y, Math.min(cropImgBounds.y + cropImgBounds.h - o.h, o.y + dy));
+            } else {
+                let newX = o.x, newY = o.y, newW = o.w, newH = o.h;
+
+                if (cropDragState.mode === 'br') {
+                    newW = Math.max(minW, Math.min(cropImgBounds.x + cropImgBounds.w - o.x, o.w + dx));
+                    newH = lockRatio ? (newW / KTP_ASPECT_RATIO) : Math.max(minH, Math.min(cropImgBounds.y + cropImgBounds.h - o.y, o.h + dy));
+                    if (lockRatio && o.y + newH > cropImgBounds.y + cropImgBounds.h) {
+                        newH = cropImgBounds.y + cropImgBounds.h - o.y;
+                        newW = newH * KTP_ASPECT_RATIO;
+                    }
+                } else if (cropDragState.mode === 'bl') {
+                    const maxW = o.x + o.w - cropImgBounds.x;
+                    newW = Math.max(minW, Math.min(maxW, o.w - dx));
+                    newH = lockRatio ? (newW / KTP_ASPECT_RATIO) : Math.max(minH, Math.min(cropImgBounds.y + cropImgBounds.h - o.y, o.h + dy));
+                    if (lockRatio && o.y + newH > cropImgBounds.y + cropImgBounds.h) {
+                        newH = cropImgBounds.y + cropImgBounds.h - o.y;
+                        newW = newH * KTP_ASPECT_RATIO;
+                    }
+                    newX = o.x + o.w - newW;
+                } else if (cropDragState.mode === 'tr') {
+                    newW = Math.max(minW, Math.min(cropImgBounds.x + cropImgBounds.w - o.x, o.w + dx));
+                    const maxH = o.y + o.h - cropImgBounds.y;
+                    newH = lockRatio ? (newW / KTP_ASPECT_RATIO) : Math.max(minH, Math.min(maxH, o.h - dy));
+                    if (lockRatio && newH > maxH) {
+                        newH = maxH;
+                        newW = newH * KTP_ASPECT_RATIO;
+                    }
+                    newY = o.y + o.h - newH;
+                } else if (cropDragState.mode === 'tl') {
+                    const maxW = o.x + o.w - cropImgBounds.x;
+                    const maxH = o.y + o.h - cropImgBounds.y;
+                    newW = Math.max(minW, Math.min(maxW, o.w - dx));
+                    newH = lockRatio ? (newW / KTP_ASPECT_RATIO) : Math.max(minH, Math.min(maxH, o.h - dy));
+                    if (lockRatio && newH > maxH) {
+                        newH = maxH;
+                        newW = newH * KTP_ASPECT_RATIO;
+                    }
+                    newX = o.x + o.w - newW;
+                    newY = o.y + o.h - newH;
+                }
+
+                cropRect = { x: newX, y: newY, w: newW, h: newH };
+            }
+
+            renderCropEditorCanvas();
+        });
+
+        function endCropPointer() {
+            cropDragState = null;
+        }
+        canvasCropEl.addEventListener('pointerup', endCropPointer);
+        canvasCropEl.addEventListener('pointercancel', endCropPointer);
+
+        function terapkanCropDanJalankanOcr() {
+            if (!cropImgObj) return;
+
+            const dims = getOrientedImageDimensions();
+            const scaleToReal = dims.w / cropImgBounds.w;
+
+            // Render gambar berotasi penuh di kanvas resolusi asli terlebih dahulu
+            const fullCanvas = document.createElement('canvas');
+            fullCanvas.width = Math.round(dims.w);
+            fullCanvas.height = Math.round(dims.h);
+            const fCtx = fullCanvas.getContext('2d');
+            fCtx.translate(fullCanvas.width / 2, fullCanvas.height / 2);
+            fCtx.rotate(((cropRot90 + cropTiltDeg) * Math.PI) / 180);
+            fCtx.drawImage(cropImgObj, -cropImgObj.width / 2, -cropImgObj.height / 2);
+
+            // Potong sesuai koordinat cropRect
+            const sx = Math.max(0, Math.round((cropRect.x - cropImgBounds.x) * scaleToReal));
+            const sy = Math.max(0, Math.round((cropRect.y - cropImgBounds.y) * scaleToReal));
+            const sw = Math.min(fullCanvas.width - sx, Math.round(cropRect.w * scaleToReal));
+            const sh = Math.min(fullCanvas.height - sy, Math.round(cropRect.h * scaleToReal));
+
+            const outCanvas = document.createElement('canvas');
+            const targetMaxW = 1280;
+            const outScale = sw > targetMaxW ? (targetMaxW / sw) : 1;
+            outCanvas.width = Math.max(100, Math.round(sw * outScale));
+            outCanvas.height = Math.max(60, Math.round(sh * outScale));
+            outCanvas.getContext('2d').drawImage(fullCanvas, sx, sy, sw, sh, 0, 0, outCanvas.width, outCanvas.height);
+
+            ktpBase64 = outCanvas.toDataURL('image/jpeg', 0.92);
+
+            // Tampilkan pratinjau KTP hasil crop di kartu form
             document.getElementById('ktpPreview').innerHTML = `<img src="${ktpBase64}" class="w-full h-full object-cover">`;
             document.getElementById('btnClearKtp').classList.remove('hidden');
+            document.getElementById('btnEditCropKtp').classList.remove('hidden');
+            document.getElementById('modalCropKtp').classList.add('hidden');
+
+            // Jalankan OCR otomatis pada hasil crop
             prosesOcrKtp(ktpBase64);
         }
 
+        // ==============================================================
+        // 4C. PEMINDAIAN OCR e-KTP LOKAL (TESSERACT.JS) + PARSER DATA
+        // ==============================================================
         function jalankanUlangOcrKtp() {
             if (!ktpBase64) return;
             prosesOcrKtp(ktpBase64);
         }
 
-        // ==============================================================
-        // 4B. PRA-PEMROSESAN GAMBAR & ENGINE OCR e-KTP LOKAL (TESSERACT.JS)
-        // ==============================================================
-        function preprocessKtpUntukOcr(dataUrl) {
+        function buatKanvasPreprocessOcr(imageDataUrl) {
             return new Promise((resolve) => {
                 const img = new Image();
                 img.onload = function() {
                     const canvas = document.createElement('canvas');
-                    const targetW = Math.max(1200, Math.min(1800, img.width));
-                    const scale = targetW / img.width;
-                    canvas.width = targetW;
+                    const scale = img.width < 1100 ? 1.5 : 1.0;
+                    canvas.width = Math.round(img.width * scale);
                     canvas.height = Math.round(img.height * scale);
-
                     const ctx = canvas.getContext('2d');
                     ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
 
+                    // Grayscale + peningkatan kontras teks KTP
                     const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-                    const data = imgData.data;
-
-                    const contrast = 1.48;
+                    const d = imgData.data;
+                    const contrast = 1.35;
                     const intercept = 128 * (1 - contrast);
 
-                    for (let i = 0; i < data.length; i += 4) {
-                        const r = data[i];
-                        const g = data[i + 1];
-                        const b = data[i + 2];
-                        let gray = 0.25 * r + 0.65 * g + 0.10 * b;
-                        gray = Math.max(0, Math.min(255, gray * contrast + intercept));
-                        data[i] = gray;
-                        data[i + 1] = gray;
-                        data[i + 2] = gray;
+                    for (let i = 0; i < d.length; i += 4) {
+                        const gray = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+                        const enhanced = Math.min(255, Math.max(0, gray * contrast + intercept));
+                        d[i] = enhanced;
+                        d[i + 1] = enhanced;
+                        d[i + 2] = enhanced;
                     }
                     ctx.putImageData(imgData, 0, 0);
-                    resolve(canvas.toDataURL('image/png'));
+                    resolve(canvas);
                 };
-                img.src = dataUrl;
+                img.src = imageDataUrl;
             });
         }
 
-        function koreksiDigitOcr(str) {
-            return str
+        function normalisasiAngkaOcr(str) {
+            return (str || '')
                 .replace(/[OoQqDd]/g, '0')
-                .replace(/[IiLl|!]/g, '1')
+                .replace(/[Il|!]/g, '1')
                 .replace(/[Zz]/g, '2')
-                .replace(/[Ss$]/g, '5')
+                .replace(/[Ss]/g, '5')
                 .replace(/[Gg]/g, '6')
-                .replace(/[Bb]/g, '8');
-        }
-
-        function toTitleCaseNama(str) {
-            return str
-                .toLowerCase()
-                .replace(/\b\w/g, c => c.toUpperCase())
-                .trim();
+                .replace(/[Bb]/g, '8')
+                .replace(/\D/g, '');
         }
 
         function ekstrakDataDariTeksKtp(rawText) {
-            const hasil = {
-                nik: '',
-                nama: '',
-                jenis_kelamin: '',
-                tanggal_lahir: '',
-                domisili: ''
-            };
+            const hasil = { nik: '', nama: '', jenisKelamin: '', tanggalLahir: '', domisili: '' };
+            if (!rawText) return hasil;
 
             const lines = rawText
                 .split(/\r?\n/)
                 .map(l => l.trim())
-                .filter(l => l.length > 0);
+                .filter(Boolean);
 
-            // 1. EKSTRAK NIK (16 DIGIT)
-            for (const line of lines) {
-                if (/\b(NIK|N1K|HIK|KIK)\b/i.test(line)) {
-                    const afterLabel = line.replace(/^.*?(?:NIK|N1K|HIK|KIK)\s*[:;=\-]?\s*/i, '');
-                    const digits = koreksiDigitOcr(afterLabel).replace(/\D/g, '');
-                    if (digits.length >= 16) {
-                        hasil.nik = digits.slice(0, 16);
-                        break;
-                    }
-                }
+            // 1. Ekstrak NIK 16 Digit
+            const nikLine = lines.find(l => /\bN[I1L]K\b/i.test(l));
+            if (nikLine) {
+                const afterLabel = nikLine.replace(/^.*?\bN[I1L]K\b\s*[:\-]?\s*/i, '');
+                const digits = normalisasiAngkaOcr(afterLabel);
+                if (digits.length >= 16) hasil.nik = digits.slice(0, 16);
             }
             if (!hasil.nik) {
-                for (const line of lines) {
-                    const candidate = koreksiDigitOcr(line).replace(/\D/g, '');
-                    if (candidate.length === 16 && /^[1-9]\d{15}$/.test(candidate)) {
-                        hasil.nik = candidate;
+                for (const l of lines) {
+                    const digits = normalisasiAngkaOcr(l);
+                    if (digits.length === 16 && /^[1-9]\d{15}$/.test(digits)) {
+                        hasil.nik = digits;
                         break;
                     }
                 }
             }
 
-            // 2. EKSTRAK NAMA LENGKAP
+            // 2. Ekstrak Nama Lengkap
             for (let i = 0; i < lines.length; i++) {
-                const line = lines[i];
-                if (/\b(NAMA|HANA|N4MA)\b/i.test(line)) {
-                    let candidate = line.replace(/^.*?(?:NAMA|HANA|N4MA)\s*[:;=\-]?\s*/i, '').trim();
-                    if (candidate.length < 3 && i + 1 < lines.length) {
-                        candidate = lines[i + 1];
-                    }
-                    candidate = candidate
-                        .replace(/[^A-Za-z\s'.,\-]/g, ' ')
+                const m = lines[i].match(/\bNAMA\b\s*[:\-]?\s*(.+)$/i);
+                if (m && m[1]) {
+                    const cleanNama = m[1]
+                        .replace(/[^A-Za-z\s.'-]/g, ' ')
                         .replace(/\s+/g, ' ')
                         .trim();
-                    if (candidate.length >= 3 && !/^(TEMPAT|JENIS|ALAMAT|PROVINSI|KABUPATEN|KOTA)/i.test(candidate)) {
-                        hasil.nama = toTitleCaseNama(candidate);
+                    if (cleanNama.length >= 3) {
+                        hasil.nama = cleanNama;
                         break;
                     }
                 }
             }
 
-            // 3. EKSTRAK TANGGAL LAHIR (DARI TEKS ATAU FALLBACK DARI DIGIT KE 7-12 NIK)
-            const tglMatch = rawText.match(/(\d{2})\s*[\-\/\.]\s*(\d{2})\s*[\-\/\.]\s*((?:19|20)\d{2})/);
+            // 3. Ekstrak Tanggal Lahir (DD-MM-YYYY atau dari 6 digit NIK)
+            const tglMatch = rawText.match(/\b(0[1-9]|[12]\d|3[01])[\-\/\.\s](0[1-9]|1[0-2])[\-\/\.\s](19\d{2}|20\d{2})\b/);
             if (tglMatch) {
-                const dd = parseInt(tglMatch[1], 10);
-                const mm = parseInt(tglMatch[2], 10);
-                const yyyy = parseInt(tglMatch[3], 10);
-                if (dd >= 1 && dd <= 31 && mm >= 1 && mm <= 12 && yyyy >= 1940 && yyyy <= 2015) {
-                    hasil.tanggal_lahir = `${yyyy}-${String(mm).padStart(2, '0')}-${String(dd).padStart(2, '0')}`;
+                hasil.tanggalLahir = `${tglMatch[3]}-${tglMatch[2]}-${tglMatch[1]}`;
+            } else if (hasil.nik.length === 16) {
+                let dd = parseInt(hasil.nik.slice(6, 8), 10);
+                const mm = parseInt(hasil.nik.slice(8, 10), 10);
+                const yy = parseInt(hasil.nik.slice(10, 12), 10);
+                if (dd > 40) dd -= 40;
+                if (dd >= 1 && dd <= 31 && mm >= 1 && mm <= 12) {
+                    const currentYy = new Date().getFullYear() % 100;
+                    const fullYear = yy <= currentYy ? (2000 + yy) : (1900 + yy);
+                    hasil.tanggalLahir = `${fullYear}-${String(mm).padStart(2, '0')}-${String(dd).padStart(2, '0')}`;
                 }
             }
 
-            // 4. EKSTRAK JENIS KELAMIN
-            if (/\b(PEREMPUAN|WANITA)\b/i.test(rawText)) {
-                hasil.jenis_kelamin = 'Wanita';
-            } else if (/\b(LAKI[\s\-]*LAKI|PRIA)\b/i.test(rawText)) {
-                hasil.jenis_kelamin = 'Pria';
-            }
-
-            // Fallback Jenis Kelamin & Tanggal Lahir akurat dari struktur NIK 16 Digit Indonesia
-            if (hasil.nik && hasil.nik.length === 16) {
-                let nikDay = parseInt(hasil.nik.slice(6, 8), 10);
-                const nikMonth = parseInt(hasil.nik.slice(8, 10), 10);
-                const nikYear2 = parseInt(hasil.nik.slice(10, 12), 10);
-
-                if (!hasil.jenis_kelamin && nikDay >= 1 && nikDay <= 71) {
-                    hasil.jenis_kelamin = nikDay > 40 ? 'Wanita' : 'Pria';
-                }
-
-                if (!hasil.tanggal_lahir && nikMonth >= 1 && nikMonth <= 12) {
-                    const realDay = nikDay > 40 ? nikDay - 40 : nikDay;
-                    if (realDay >= 1 && realDay <= 31) {
-                        const current2DigitYear = new Date().getFullYear() % 100;
-                        const fullYear = nikYear2 <= current2DigitYear ? 2000 + nikYear2 : 1900 + nikYear2;
-                        hasil.tanggal_lahir = `${fullYear}-${String(nikMonth).padStart(2, '0')}-${String(realDay).padStart(2, '0')}`;
-                    }
+            // 4. Ekstrak Jenis Kelamin (Teks KTP atau kode tanggal > 40 pada NIK)
+            if (/PEREMPUAN|WANITA/i.test(rawText)) {
+                hasil.jenisKelamin = 'Wanita';
+            } else if (/LAKI[\s\-]*LAKI|PRIA/i.test(rawText)) {
+                hasil.jenisKelamin = 'Pria';
+            } else if (hasil.nik.length === 16) {
+                const ddRaw = parseInt(hasil.nik.slice(6, 8), 10);
+                if (!isNaN(ddRaw) && ddRaw >= 1 && ddRaw <= 71) {
+                    hasil.jenisKelamin = ddRaw > 40 ? 'Wanita' : 'Pria';
                 }
             }
 
-            // 5. EKSTRAK DOMISILI (KOTA / KABUPATEN DARI HEADER KTP ATAU KAB/KOTA)
-            for (const line of lines.slice(0, 4)) {
-                const kabKotaMatch = line.match(/\b(KOTA|KABUPATEN|KAB\.?)\s+([A-Z\s]{3,25})/i);
-                if (kabKotaMatch) {
-                    const prefix = kabKotaMatch[1].toUpperCase().startsWith('KAB') ? 'Kab. ' : 'Kota ';
-                    const namaWilayah = toTitleCaseNama(kabKotaMatch[2].replace(/[^A-Za-z\s]/g, ' ').replace(/\s+/g, ' '));
-                    if (namaWilayah.length >= 3) {
-                        hasil.domisili = `${prefix}${namaWilayah}`;
-                        break;
-                    }
+            // 5. Ekstrak Domisili (Header KOTA/KABUPATEN atau baris Kec/Kota)
+            const kotaHeader = lines.find(l => /^(KOTA|KABUPATEN)\s+[A-Z\s]{3,}/i.test(l));
+            if (kotaHeader) {
+                hasil.domisili = kotaHeader
+                    .replace(/[^A-Za-z\s]/g, ' ')
+                    .replace(/\s+/g, ' ')
+                    .trim();
+            } else {
+                const kecLine = lines.find(l => /\bKEC(AMATAN)?\b/i.test(l));
+                if (kecLine) {
+                    const cleanKec = kecLine
+                        .replace(/^.*?\bKEC(AMATAN)?\b\s*[:\-]?\s*/i, '')
+                        .replace(/[^A-Za-z\s]/g, ' ')
+                        .replace(/\s+/g, ' ')
+                        .trim();
+                    if (cleanKec.length >= 3) hasil.domisili = cleanKec;
                 }
             }
 
             return hasil;
         }
 
-        function flashAndMarkOcrField(inputEl, badgeId) {
-            if (!inputEl) return;
-            inputEl.classList.remove('ocr-filled-flash');
-            void inputEl.offsetWidth;
-            inputEl.classList.add('ocr-filled-flash');
-            if (badgeId) {
-                document.getElementById(badgeId).classList.remove('hidden');
+        function highlightOcrField(inputId, badgeId) {
+            const el = document.getElementById(inputId);
+            const badge = document.getElementById(badgeId);
+            if (badge) badge.classList.remove('hidden');
+            if (el) {
+                el.classList.remove('ocr-filled-flash');
+                void el.offsetWidth;
+                el.classList.add('ocr-filled-flash');
             }
         }
 
@@ -2252,192 +2729,191 @@
             const statusLoading = document.getElementById('ocr_status_loading');
             const statusDone = document.getElementById('ocr_status_done');
             const pctEl = document.getElementById('ocr_progress_pct');
-
-            if (typeof Tesseract === 'undefined') {
-                return;
-            }
+            const doneIcon = document.getElementById('ocr_done_icon');
+            const doneTitle = document.getElementById('ocr_done_title');
+            const doneSummary = document.getElementById('ocr_done_summary');
 
             tipsDefault.classList.add('hidden');
             statusDone.classList.add('hidden');
             statusLoading.classList.remove('hidden');
-            pctEl.textContent = '10%';
+            pctEl.textContent = '5%';
 
             try {
-                const processedDataUrl = await preprocessKtpUntukOcr(imageDataUrl);
-                pctEl.textContent = '25%';
+                if (typeof Tesseract === 'undefined') {
+                    throw new Error('Library Tesseract OCR belum dimuat.');
+                }
 
-                const result = await Tesseract.recognize(processedDataUrl, 'ind+eng', {
+                const processedCanvas = await buatKanvasPreprocessOcr(imageDataUrl);
+                const result = await Tesseract.recognize(processedCanvas, 'ind', {
                     logger: (m) => {
-                        if (m.status === 'recognizing text' && typeof m.progress === 'number') {
-                            const pct = Math.min(99, Math.round(25 + m.progress * 74));
+                        if (m && typeof m.progress === 'number') {
+                            const pct = Math.min(99, Math.max(5, Math.round(m.progress * 100)));
                             pctEl.textContent = `${pct}%`;
                         }
                     }
                 });
 
-                const rawText = (result && result.data && result.data.text) ? result.data.text : '';
-                const parsed = ekstrakDataDariTeksKtp(rawText);
-
-                let filledCount = 0;
+                const teks = (result && result.data && result.data.text) ? result.data.text : '';
+                const parsed = ekstrakDataDariTeksKtp(teks);
+                const terisiList = [];
 
                 if (parsed.nik) {
                     inputNik.value = parsed.nik;
                     updateNikCounter();
-                    flashAndMarkOcrField(inputNik, 'badge_ocr_nik');
-                    filledCount++;
+                    highlightOcrField('nik', 'badge_ocr_nik');
+                    terisiList.push('NIK');
                 }
-
                 if (parsed.nama) {
-                    const namaEl = document.getElementById('nama');
-                    namaEl.value = parsed.nama;
-                    flashAndMarkOcrField(namaEl, 'badge_ocr_nama');
-                    filledCount++;
+                    document.getElementById('nama').value = parsed.nama;
+                    highlightOcrField('nama', 'badge_ocr_nama');
+                    terisiList.push('Nama');
                 }
-
-                if (parsed.jenis_kelamin) {
-                    inputJenisKelamin.value = parsed.jenis_kelamin;
-                    flashAndMarkOcrField(inputJenisKelamin, 'badge_ocr_jk');
-                    filledCount++;
+                if (parsed.jenisKelamin) {
+                    inputJenisKelamin.value = parsed.jenisKelamin;
+                    highlightOcrField('jenis_kelamin', 'badge_ocr_jk');
+                    terisiList.push('Jenis Kelamin');
                 }
-
-                if (parsed.tanggal_lahir) {
+                if (parsed.tanggalLahir) {
                     const tglEl = document.getElementById('tanggal_lahir');
-                    tglEl.value = parsed.tanggal_lahir;
-                    hitungUsiaDariTanggal(parsed.tanggal_lahir);
-                    flashAndMarkOcrField(tglEl, 'badge_ocr_tgl');
-                    filledCount++;
+                    tglEl.value = parsed.tanggalLahir;
+                    hitungUsiaDariTanggal(parsed.tanggalLahir);
+                    highlightOcrField('tanggal_lahir', 'badge_ocr_tgl');
+                    terisiList.push('Tgl Lahir');
                 }
-
                 if (parsed.domisili) {
-                    const domisiliEl = document.getElementById('domisili');
-                    domisiliEl.value = parsed.domisili;
-                    flashAndMarkOcrField(domisiliEl, 'badge_ocr_domisili');
-                    filledCount++;
+                    document.getElementById('domisili').value = parsed.domisili;
+                    highlightOcrField('domisili', 'badge_ocr_domisili');
+                    terisiList.push('Domisili');
                 }
 
-                if (parsed.jenis_kelamin && inputTinggi.value) {
-                    hitungPosturDanIMT();
-                }
+                hitungPosturDanIMT();
 
                 statusLoading.classList.add('hidden');
                 statusDone.classList.remove('hidden');
 
-                const doneIcon = document.getElementById('ocr_done_icon');
-                const doneTitle = document.getElementById('ocr_done_title');
-                const doneSummary = document.getElementById('ocr_done_summary');
-
-                if (filledCount > 0) {
+                if (terisiList.length > 0) {
                     doneIcon.className = 'w-5 h-5 shrink-0 rounded-full bg-emerald-500 text-white font-bold flex items-center justify-center text-[11px] mt-0.5';
                     doneIcon.textContent = '✓';
-                    doneTitle.textContent = `Berhasil Mengekstrak ${filledCount} Kolom dari KTP`;
-                    doneSummary.textContent = 'Periksa kembali hasil pengisian otomatis di bawah dan koreksi langsung jika ada huruf/angka yang kurang sesuai.';
+                    doneTitle.textContent = `OCR Berhasil Mengisi ${terisiList.length} Kolom (${terisiList.join(', ')})`;
+                    doneSummary.textContent = 'Silakan verifikasi kesesuaian dengan foto KTP dan koreksi langsung jika ada karakter yang kurang tepat.';
                 } else {
                     doneIcon.className = 'w-5 h-5 shrink-0 rounded-full bg-amber-500 text-white font-bold flex items-center justify-center text-[11px] mt-0.5';
                     doneIcon.textContent = '!';
                     doneTitle.textContent = 'Teks KTP Belum Terbaca Optimal';
-                    doneSummary.textContent = 'Coba foto ulang dengan posisi lebih dekat & pencahayaan merata tanpa kilau lampu, atau isi kolom secara manual.';
+                    doneSummary.textContent = 'Coba tekan "Atur Crop" agar bingkai pas di tepi kartu KTP atau isi kolom biodata secara manual.';
                 }
             } catch (err) {
+                console.error('OCR Error:', err);
                 statusLoading.classList.add('hidden');
                 statusDone.classList.remove('hidden');
-                document.getElementById('ocr_done_icon').className = 'w-5 h-5 shrink-0 rounded-full bg-amber-500 text-white font-bold flex items-center justify-center text-[11px] mt-0.5';
-                document.getElementById('ocr_done_icon').textContent = '!';
-                document.getElementById('ocr_done_title').textContent = 'Gagal Memproses OCR KTP';
-                document.getElementById('ocr_done_summary').textContent = 'Foto KTP tetap tersimpan untuk diunggah. Silakan isi data kandidat secara manual atau tekan Pindai Ulang.';
+                doneIcon.className = 'w-5 h-5 shrink-0 rounded-full bg-amber-500 text-white font-bold flex items-center justify-center text-[11px] mt-0.5';
+                doneIcon.textContent = '!';
+                doneTitle.textContent = 'Pemindaian Otomatis Dilewati';
+                doneSummary.textContent = 'Foto KTP tetap tersimpan. Silakan lanjutkan pengisian biodata kandidat secara manual.';
             }
         }
 
         // ==============================================================
-        // 5. PENGIRIMAN KE GOOGLE APPS SCRIPT
+        // 5. PENGIRIMAN FORM KE GOOGLE APPS SCRIPT & RESET KANDIDAT
         // ==============================================================
-        form.addEventListener('submit', e => {
+        form.addEventListener('submit', async (e) => {
             e.preventDefault();
 
             if (inputNik.value.length !== 16) {
-                alert('Nomor Induk Kependudukan (NIK) harus terdiri dari tepat 16 digit angka.');
+                alert('NIK harus terdiri dari tepat 16 digit angka.');
                 inputNik.focus();
                 return;
             }
 
-            const signatureData = getActiveSignatureBase64();
-            if (!signatureData) {
+            const ttdBase64 = getActiveSignatureBase64();
+            if (!ttdBase64) {
                 document.getElementById('ttd_error').classList.remove('hidden');
                 document.getElementById('area_ttd_wrapper').scrollIntoView({ behavior: 'smooth', block: 'center' });
                 return;
             }
             document.getElementById('ttd_error').classList.add('hidden');
-            saveTtdToStorage();
 
+            const origText = btnSubmit.textContent;
             btnSubmit.disabled = true;
-            btnSubmit.innerHTML = `<svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white inline-block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Mengunggah...`;
-
-            localStorage.setItem('hr_nama_prog', document.getElementById('nama_program').value);
-            localStorage.setItem('hr_nama_int', document.getElementById('nama_interviewer').value);
-            localStorage.setItem('hr_jab_int', document.getElementById('jabatan_interviewer').value);
-            localStorage.setItem('hr_unit_int', document.getElementById('unit_kerja').value);
+            btnSubmit.textContent = 'Menyimpan Data Evaluasi...';
 
             const formData = new FormData(form);
-            const dataObj = {};
-            formData.forEach((value, key) => { dataObj[key] = value; });
-            
-            dataObj['foto_kandidat_base64'] = photoBase64;
-            dataObj['foto_ktp_base64'] = ktpBase64;
-            dataObj['ttd_interviewer_base64'] = signatureData;
-
-            fetch(scriptURL, { method: 'POST', body: JSON.stringify(dataObj) })
-            .then(res => {
-                document.getElementById('modalSukses').style.display = 'flex';
-                
-                const pName = document.getElementById('nama_program').value;
-                const iName = document.getElementById('nama_interviewer').value;
-                const iJab = document.getElementById('jabatan_interviewer').value;
-                const iUnit = document.getElementById('unit_kerja').value;
-                
-                form.reset();
-                updateNikCounter();
-                hapusFotoKandidat();
-                hapusFotoKtp();
-                
-                document.getElementById('nama_program').value = pName;
-                document.getElementById('nama_interviewer').value = iName;
-                document.getElementById('jabatan_interviewer').value = iJab;
-                document.getElementById('unit_kerja').value = iUnit;
-                
-                document.getElementById('usia').value = "";
-                document.getElementById('imt_notif_card').classList.add('hidden');
-                document.getElementById('status_tinggi').value = "";
-                document.getElementById('imt_nilai').value = "";
-                document.getElementById('imt_status').value = "";
-                
-                // Reset output Kompetensi Inti & skor
-                document.getElementById('badge_sub1_count').textContent = "0/5";
-                document.getElementById('kualifikasi_kompetensi_inti').value = "";
-                document.getElementById('detail_kompetensi_inti').value = "";
-                document.getElementById('ringkasan_kompetensi_inti').value = "";
-                document.getElementById('kompetensi_inti_result_card').className = 'rounded-2xl border border-white/80 bg-white/55 backdrop-blur-md p-4 transition-all duration-300 shadow-sm';
-                document.getElementById('ki_badge_icon').className = 'w-6 h-6 shrink-0 rounded-full bg-slate-500/15 text-slate-600 flex items-center justify-center text-[12px] font-bold';
-                document.getElementById('ki_badge_icon').textContent = '★';
-                document.getElementById('ki_dominan_tag').textContent = 'Terisi 0 dari 5 indikator';
-                document.getElementById('ki_kualifikasi_label').className = 'text-[16px] font-bold text-slate-700 pl-8';
-                document.getElementById('ki_kualifikasi_label').textContent = 'Lengkapi seluruh 5 indikator Kompetensi Inti di atas';
-                document.getElementById('ki_kualifikasi_desc').className = 'text-[12px] text-slate-500 pl-8 mt-0.5';
-                document.getElementById('ki_kualifikasi_desc').textContent = 'Sistem akan otomatis menentukan kualifikasi level kandidat (Staff, Officer, Manager, Group Head, atau Pejabat Eksekutif).';
-
-                document.getElementById('badge_sub2').textContent = "0.00";
-                document.getElementById('badge_sub3').textContent = "0.00";
-                document.getElementById('skor_sasaran_jabatan').value = "0.00";
-                document.getElementById('skor_penilaian_lainnya').value = "0.00";
-                document.getElementById('skor_akhir').value = "0.00";
-                document.getElementById('hasil_akhir').value = "";
-
-                fetchRefCode();
-            })
-            .catch(err => alert('Gagal mengirim data! Periksa koneksi internet Anda.'))
-            .finally(() => {
-                btnSubmit.disabled = false;
-                btnSubmit.textContent = "Simpan Hasil Evaluasi";
+            const payload = {};
+            formData.forEach((value, key) => {
+                payload[key] = value;
             });
+
+            payload.foto_kandidat = photoBase64 || '';
+            payload.foto_ktp = ktpBase64 || '';
+            payload.ttd_interviewer = ttdBase64;
+            payload.waktu_submit = new Date().toISOString();
+
+            // Simpan profil interviewer & nama program ke localStorage agar efisien untuk kandidat berikutnya
+            localStorage.setItem('hr_nama_prog', payload.nama_program || '');
+            localStorage.setItem('hr_nama_int', payload.nama_interviewer || '');
+            localStorage.setItem('hr_jab_int', payload.jabatan_interviewer || '');
+            localStorage.setItem('hr_unit_int', payload.unit_kerja || '');
+            saveTtdToStorage();
+
+            try {
+                const response = await fetch(scriptURL, {
+                    method: 'POST',
+                    body: JSON.stringify(payload)
+                });
+
+                let isSuccess = response.ok;
+                try {
+                    const resJson = await response.json();
+                    if (resJson && resJson.status === 'error') {
+                        throw new Error(resJson.message || 'Gagal menyimpan data ke server.');
+                    }
+                    if (resJson && resJson.status === 'success') {
+                        isSuccess = true;
+                    }
+                } catch (parseErr) {
+                    if (parseErr.message && parseErr.message.includes('Gagal menyimpan')) {
+                        throw parseErr;
+                    }
+                }
+
+                if (isSuccess) {
+                    document.getElementById('modalSukses').style.display = 'flex';
+                    resetFormUntukKandidatBerikutnya();
+                    fetchRefCode();
+                } else {
+                    alert('Terjadi kendala saat menyimpan data. Silakan coba kembali.');
+                }
+            } catch (error) {
+                console.error('Submit Error:', error);
+                alert('Gagal terhubung ke server: ' + error.message);
+            } finally {
+                btnSubmit.disabled = false;
+                btnSubmit.textContent = origText;
+            }
         });
+
+        function resetFormUntukKandidatBerikutnya() {
+            const keepProgram = document.getElementById('nama_program').value;
+            const keepNamaInt = document.getElementById('nama_interviewer').value;
+            const keepJabInt = document.getElementById('jabatan_interviewer').value;
+            const keepUnitInt = document.getElementById('unit_kerja').value;
+
+            form.reset();
+
+            document.getElementById('nama_program').value = keepProgram;
+            document.getElementById('nama_interviewer').value = keepNamaInt;
+            document.getElementById('jabatan_interviewer').value = keepJabInt;
+            document.getElementById('unit_kerja').value = keepUnitInt;
+
+            updateNikCounter();
+            hapusFotoKandidat();
+            hapusFotoKtp();
+            hitungPosturDanIMT();
+            hitungSkor();
+
+            document.getElementById('usia').value = '';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
     </script>
 </body>
 </html>
