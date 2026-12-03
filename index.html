@@ -834,31 +834,11 @@
                 </div>
             </div>
 
-            <!-- BAGIAN 4: KESIMPULAN INTERVIEW (2 KOLOM) -->
+            <!-- BAGIAN 4: HASIL AKHIR, PROYEKSI & KESIMPULAN INTERVIEW -->
             <div class="bg-white/40 backdrop-blur-2xl rounded-[2rem] shadow-[0_8px_32px_rgba(0,0,0,0.04)] border border-white/60 p-6 md:p-8">
                 <h2 class="text-[17px] font-bold text-slate-800 mb-5 tracking-tight flex items-center gap-2">
                     <span class="w-8 h-8 rounded-full bg-white/50 shadow-sm flex items-center justify-center text-apple-blue">4</span> 
-                    Kesimpulan Interview
-                </h2>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                    <div>
-                        <label for="catatan_kandidat" class="block text-[14px] font-medium text-slate-700 mb-2 ml-1">1. Catatan terkait kandidat</label>
-                        <textarea id="catatan_kandidat" name="catatan_kandidat" placeholder="Tuliskan catatan observasi, poin menonjol, atau hal khusus terkait kandidat..." 
-                            class="w-full px-4 py-4 rounded-3xl border border-white/60 bg-white/40 backdrop-blur-md focus:bg-white/70 focus:ring-4 focus:ring-apple-blue/20 outline-none transition-all resize-y min-h-[140px] text-[15px] placeholder-slate-400 shadow-[inset_0_2px_4px_rgba(0,0,0,0.02)]"></textarea>
-                    </div>
-                    <div>
-                        <label for="konklusi" class="block text-[14px] font-medium text-slate-700 mb-2 ml-1">2. Kesimpulan Akhir</label>
-                        <textarea id="konklusi" name="konklusi" required placeholder="Tuliskan rangkuman akhir dan keputusan kelayakan kandidat secara keseluruhan..." 
-                            class="w-full px-4 py-4 rounded-3xl border border-white/60 bg-white/40 backdrop-blur-md focus:bg-white/70 focus:ring-4 focus:ring-apple-blue/20 outline-none transition-all resize-y min-h-[140px] text-[15px] placeholder-slate-400 shadow-[inset_0_2px_4px_rgba(0,0,0,0.02)]"></textarea>
-                    </div>
-                </div>
-            </div>
-
-            <!-- BAGIAN 5: HASIL AKHIR -->
-            <div class="bg-white/40 backdrop-blur-2xl rounded-[2rem] shadow-[0_8px_32px_rgba(0,0,0,0.04)] border border-white/60 p-6 md:p-8">
-                <h2 class="text-[17px] font-bold text-slate-800 mb-5 tracking-tight flex items-center gap-2">
-                    <span class="w-8 h-8 rounded-full bg-white/50 shadow-sm flex items-center justify-center text-apple-blue">5</span> 
-                    Hasil Akhir & Proyeksi
+                    Hasil Akhir, Proyeksi & Kesimpulan Interview
                 </h2>
                 
                 <div class="space-y-5">
@@ -893,13 +873,104 @@
                                 class="w-full px-4 py-3.5 rounded-2xl border border-white/60 bg-white/40 backdrop-blur-md focus:bg-white/70 focus:ring-4 focus:ring-apple-blue/20 outline-none transition-all text-[15px] placeholder-slate-400 shadow-[inset_0_2px_4px_rgba(0,0,0,0.02)]">
                         </div>
                     </div>
+
+                    <!-- URUTAN 4 BOX CATATAN & NARASI UNTUK PELAPORAN PDF -->
+                    <div class="pt-2 space-y-5">
+                        <!-- BOX 1: CATATAN TERKAIT KANDIDAT -->
+                        <div>
+                            <div class="mb-2 ml-1 mr-1">
+                                <label for="catatan_kandidat" class="block text-[14px] font-semibold text-slate-800">
+                                    1. Catatan Terkait Kandidat
+                                </label>
+                                <p class="text-[11px] text-slate-500">Tuliskan catatan observasi, poin menonjol, atau hal khusus yang perlu diperhatikan dari kandidat.</p>
+                            </div>
+                            <textarea id="catatan_kandidat" name="catatan_kandidat" rows="3"
+                                placeholder="Tuliskan catatan observasi, poin menonjol, atau hal khusus terkait kandidat..."
+                                class="w-full px-4 py-3.5 rounded-3xl border border-white/70 bg-white/65 backdrop-blur-md focus:bg-white/90 focus:ring-4 focus:ring-apple-blue/20 outline-none transition-all resize-y min-h-[105px] text-[14px] leading-relaxed text-slate-800 placeholder-slate-400 shadow-[inset_0_2px_4px_rgba(0,0,0,0.02)]"></textarea>
+                        </div>
+
+                        <!-- BOX 2: NARASI PROFIL KOMPETENSI INTI -->
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2 ml-1 mr-1">
+                                <div>
+                                    <label for="narasi_kompetensi_inti" class="block text-[14px] font-semibold text-slate-800">
+                                        2. Narasi Terkait Kompetensi Inti
+                                    </label>
+                                    <p class="text-[11px] text-slate-500">Ringkasan sistematis 1 paragraf berbasis indikator Kompetensi Inti (dapat diedit sebelum dicetak ke PDF).</p>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span id="badge_status_narasi_ki" class="text-[10px] font-semibold text-indigo-700 bg-indigo-500/10 border border-indigo-200/70 px-2.5 py-1 rounded-full">
+                                        Sinkron Otomatis
+                                    </span>
+                                    <button type="button" onclick="resetNarasiKiOtomatis()" title="Generate ulang narasi Kompetensi Inti"
+                                        class="text-[11px] font-semibold text-slate-700 bg-white/85 hover:bg-white border border-slate-200/80 px-3 py-1 rounded-xl shadow-2xs transition-colors cursor-pointer">
+                                        🔄 Generate Ulang
+                                    </button>
+                                </div>
+                            </div>
+                            <textarea id="narasi_kompetensi_inti" name="narasi_kompetensi_inti" rows="4"
+                                placeholder="Narasi 1 paragraf profil Kompetensi Inti akan otomatis tersusun setelah Target Jabatan & indikator Kompetensi Inti diisi..."
+                                class="w-full px-4 py-3.5 rounded-3xl border border-white/70 bg-white/65 backdrop-blur-md focus:bg-white/90 focus:ring-4 focus:ring-indigo-500/20 outline-none transition-all resize-y min-h-[115px] text-[14px] leading-relaxed text-slate-800 placeholder-slate-400 shadow-[inset_0_2px_4px_rgba(0,0,0,0.02)]"></textarea>
+                        </div>
+
+                        <!-- BOX 3: NARASI SASARAN JABATAN & PENILAIAN LAINNYA -->
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2 ml-1 mr-1">
+                                <div>
+                                    <label for="narasi_sasaran_lainnya" class="block text-[14px] font-semibold text-slate-800">
+                                        3. Narasi Sasaran Jabatan & Penilaian Lainnya
+                                    </label>
+                                    <p class="text-[11px] text-slate-500">Kesatuan analisis 1 paragraf yang merangkum kesiapan teknis jabatan serta aspek kepribadian, penampilan & integritas.</p>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span id="badge_status_narasi_sjpl" class="text-[10px] font-semibold text-apple-blue bg-apple-blue/10 border border-apple-blue/20 px-2.5 py-1 rounded-full">
+                                        Sinkron Otomatis
+                                    </span>
+                                    <button type="button" onclick="resetNarasiSjPlOtomatis()" title="Generate ulang narasi Sasaran Jabatan & Penilaian Lainnya"
+                                        class="text-[11px] font-semibold text-slate-700 bg-white/85 hover:bg-white border border-slate-200/80 px-3 py-1 rounded-xl shadow-2xs transition-colors cursor-pointer">
+                                        🔄 Generate Ulang
+                                    </button>
+                                </div>
+                            </div>
+                            <textarea id="narasi_sasaran_lainnya" name="narasi_sasaran_lainnya" rows="4"
+                                placeholder="Narasi 1 paragraf gabungan Sasaran Jabatan & Penilaian Lainnya akan otomatis tersusun setelah indikator penilaian diisi..."
+                                class="w-full px-4 py-3.5 rounded-3xl border border-white/70 bg-white/65 backdrop-blur-md focus:bg-white/90 focus:ring-4 focus:ring-apple-blue/20 outline-none transition-all resize-y min-h-[115px] text-[14px] leading-relaxed text-slate-800 placeholder-slate-400 shadow-[inset_0_2px_4px_rgba(0,0,0,0.02)]"></textarea>
+                        </div>
+
+                        <!-- BOX 4: NARASI KESIMPULAN INTERVIEW (KOMBINASI 1 PARAGRAF RINGKAS) -->
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2 ml-1 mr-1">
+                                <div>
+                                    <label for="konklusi" class="block text-[14px] font-semibold text-slate-800">
+                                        4. Narasi Kesimpulan Interview <span class="text-rose-500">*</span>
+                                    </label>
+                                    <p class="text-[11px] text-slate-500">Ringkasan eksekutif 1 paragraf yang memadukan status hubungan kerja, proyeksi jabatan, penempatan, kompetensi inti, serta penilaian sasaran & lainnya.</p>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span id="badge_status_narasi_konklusi" class="text-[10px] font-semibold text-emerald-700 bg-emerald-500/10 border border-emerald-200/70 px-2.5 py-1 rounded-full">
+                                        Sinkron Otomatis
+                                    </span>
+                                    <button type="button" onclick="resetNarasiKonklusiOtomatis()" title="Generate ulang kesimpulan interview"
+                                        class="text-[11px] font-semibold text-slate-700 bg-white/85 hover:bg-white border border-slate-200/80 px-3 py-1 rounded-xl shadow-2xs transition-colors cursor-pointer">
+                                        🔄 Generate Ulang
+                                    </button>
+                                </div>
+                            </div>
+                            <textarea id="konklusi" name="konklusi" rows="4" required
+                                placeholder="Kesimpulan interview 1 paragraf akan otomatis dirangkai dari status kerja, proyeksi jabatan, penempatan, dan hasil evaluasi..."
+                                class="w-full px-4 py-3.5 rounded-3xl border border-emerald-200/80 bg-emerald-50/45 backdrop-blur-md focus:bg-white/90 focus:ring-4 focus:ring-emerald-500/20 outline-none transition-all resize-y min-h-[120px] text-[14px] leading-relaxed text-slate-800 placeholder-slate-400 shadow-[inset_0_2px_4px_rgba(0,0,0,0.02)]"></textarea>
+                        </div>
+
+                        <!-- Hidden field gabungan untuk kompatibilitas Apps Script lama -->
+                        <input type="hidden" id="narasi_analisis" name="narasi_analisis" value="">
+                    </div>
                 </div>
             </div>
 
-            <!-- BAGIAN 6: INTERVIEWER + TANDA TANGAN DIGITAL / PNG -->
+            <!-- BAGIAN 5: INTERVIEWER + TANDA TANGAN DIGITAL / PNG -->
             <div class="bg-white/40 backdrop-blur-2xl rounded-[2rem] shadow-[0_8px_32px_rgba(0,0,0,0.04)] border border-white/60 p-6 md:p-8">
                 <h2 class="text-[17px] font-bold text-slate-800 mb-5 tracking-tight flex items-center gap-2">
-                    <span class="w-8 h-8 rounded-full bg-white/50 shadow-sm flex items-center justify-center text-apple-blue">6</span> 
+                    <span class="w-8 h-8 rounded-full bg-white/50 shadow-sm flex items-center justify-center text-apple-blue">5</span> 
                     Interviewer
                 </h2>
                 
@@ -2103,6 +2174,406 @@
                 hasilAkhirInput.value = 'TIDAK DISARANKAN';
                 hasilAkhirInput.className = 'w-full px-4 py-4 rounded-2xl border border-rose-300 bg-rose-50/80 text-rose-700 font-bold cursor-not-allowed outline-none text-center text-[16px] shadow-sm';
             }
+
+            // 5. Update otomatis Narasi Analisis Sederhana (kecuali sudah diedit manual oleh interviewer)
+            updateNarasiAnalisisOtomatis(false);
+        }
+
+        // ==============================================================
+        // 4B. GENERATOR 3 BOX NARASI OTOMATIS (MASING-MASING 1 PARAGRAF)
+        //     - Box 2: narasi_kompetensi_inti
+        //     - Box 3: narasi_sasaran_lainnya
+        //     - Box 4: konklusi (Kombinasi Proyeksi, Status Kerja, KI & SJ+PL)
+        // ==============================================================
+        let isNarasiKiEdited = false;
+        let isNarasiSjPlEdited = false;
+        let isNarasiKonklusiEdited = false;
+
+        function sinkronHiddenNarasiGabungan() {
+            const kiVal = (document.getElementById('narasi_kompetensi_inti')?.value || '').trim();
+            const sjplVal = (document.getElementById('narasi_sasaran_lainnya')?.value || '').trim();
+            const hiddenEl = document.getElementById('narasi_analisis');
+            if (hiddenEl) {
+                hiddenEl.value = [kiVal, sjplVal].filter(Boolean).join('\n\n');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const kiEl = document.getElementById('narasi_kompetensi_inti');
+            const sjplEl = document.getElementById('narasi_sasaran_lainnya');
+            const konklusiEl = document.getElementById('konklusi');
+
+            if (kiEl) {
+                kiEl.addEventListener('input', () => {
+                    isNarasiKiEdited = true;
+                    const badge = document.getElementById('badge_status_narasi_ki');
+                    if (badge) {
+                        badge.textContent = 'Diedit Manual Interviewer';
+                        badge.className = 'text-[10px] font-semibold text-amber-700 bg-amber-500/15 border border-amber-300/60 px-2.5 py-1 rounded-full';
+                    }
+                    sinkronHiddenNarasiGabungan();
+                    if (!isNarasiKonklusiEdited) {
+                        updateNarasiAnalisisOtomatis(false, false, false);
+                    }
+                });
+            }
+
+            if (sjplEl) {
+                sjplEl.addEventListener('input', () => {
+                    isNarasiSjPlEdited = true;
+                    const badge = document.getElementById('badge_status_narasi_sjpl');
+                    if (badge) {
+                        badge.textContent = 'Diedit Manual Interviewer';
+                        badge.className = 'text-[10px] font-semibold text-amber-700 bg-amber-500/15 border border-amber-300/60 px-2.5 py-1 rounded-full';
+                    }
+                    sinkronHiddenNarasiGabungan();
+                    if (!isNarasiKonklusiEdited) {
+                        updateNarasiAnalisisOtomatis(false, false, false);
+                    }
+                });
+            }
+
+            if (konklusiEl) {
+                konklusiEl.addEventListener('input', () => {
+                    isNarasiKonklusiEdited = true;
+                    const badge = document.getElementById('badge_status_narasi_konklusi');
+                    if (badge) {
+                        badge.textContent = 'Diedit Manual Interviewer';
+                        badge.className = 'text-[10px] font-semibold text-amber-700 bg-amber-500/15 border border-amber-300/60 px-2.5 py-1 rounded-full';
+                    }
+                });
+            }
+
+            // Sinkronisasi otomatis Box 4 saat Status Kerja, Proyeksi Jabatan, Penempatan, Posisi, atau Nama berubah
+            ['status_kerja', 'proyeksi_jabatan', 'penempatan', 'posisi_lamaran', 'nama'].forEach((fieldId) => {
+                const el = document.getElementById(fieldId);
+                if (el) {
+                    el.addEventListener('input', () => updateNarasiAnalisisOtomatis(false, false, false));
+                    el.addEventListener('change', () => updateNarasiAnalisisOtomatis(false, false, false));
+                }
+            });
+        });
+
+        function resetNarasiKiOtomatis() {
+            isNarasiKiEdited = false;
+            const badge = document.getElementById('badge_status_narasi_ki');
+            if (badge) {
+                badge.textContent = 'Sinkron Otomatis';
+                badge.className = 'text-[10px] font-semibold text-indigo-700 bg-indigo-500/10 border border-indigo-200/70 px-2.5 py-1 rounded-full';
+            }
+            updateNarasiAnalisisOtomatis(true, false, false);
+        }
+
+        function resetNarasiSjPlOtomatis() {
+            isNarasiSjPlEdited = false;
+            const badge = document.getElementById('badge_status_narasi_sjpl');
+            if (badge) {
+                badge.textContent = 'Sinkron Otomatis';
+                badge.className = 'text-[10px] font-semibold text-apple-blue bg-apple-blue/10 border border-apple-blue/20 px-2.5 py-1 rounded-full';
+            }
+            updateNarasiAnalisisOtomatis(false, true, false);
+        }
+
+        function resetNarasiKonklusiOtomatis() {
+            isNarasiKonklusiEdited = false;
+            const badge = document.getElementById('badge_status_narasi_konklusi');
+            if (badge) {
+                badge.textContent = 'Sinkron Otomatis';
+                badge.className = 'text-[10px] font-semibold text-emerald-700 bg-emerald-500/10 border border-emerald-200/70 px-2.5 py-1 rounded-full';
+            }
+            updateNarasiAnalisisOtomatis(false, false, true);
+        }
+
+        function ubahJadiFrasaAktif(teks) {
+            return (teks || '')
+                .replace(/\.$/, '')
+                .replace(/^([A-Z])/, (m) => m.toLowerCase())
+                .trim();
+        }
+
+        function gabungDaftarAlami(arr) {
+            if (!arr || arr.length === 0) return '';
+            if (arr.length === 1) return arr[0];
+            if (arr.length === 2) return `${arr[0]} dan ${arr[1]}`;
+            return `${arr.slice(0, -1).join(', ')}, serta ${arr[arr.length - 1]}`;
+        }
+
+        function formatLabelStatusKerja(val) {
+            const mapStatus = {
+                'Tetap': 'Karyawan Tetap (PKWTT)',
+                'Kontrak': 'Karyawan Kontrak (PKWT)',
+                'Abdi bjb': 'Program Pemagangan Abdi bjb',
+                'Maganghub': 'Program Maganghub',
+                'Outsourcing': 'Tenaga Alih Daya (Outsourcing)'
+            };
+            return mapStatus[val] || val || '';
+        }
+
+        // BOX 2: Narasi Kompetensi Inti (Maksimal 1 Paragraf, Sistematis & Sederhana)
+        function buatNarasiKompetensiIntiSatuParagraf() {
+            const targetJabatan = document.getElementById('target_kualifikasi_jabatan').value;
+            if (!targetJabatan || !MATRIKS_KOMPETENSI_INTI[targetJabatan]) return '';
+
+            const passThreshold = getPassThresholdByTarget(targetJabatan);
+            const namaRaw = (document.getElementById('nama').value || '').trim();
+            const subjek = namaRaw ? `Kandidat (${namaRaw})` : 'Kandidat';
+
+            let terisiKi = 0;
+            let totalKi = 0;
+            const items = [];
+
+            MATRIKS_KOMPETENSI_INTI[targetJabatan].kompetensi.forEach((comp) => {
+                comp.indikator.forEach((ind) => {
+                    const chk = document.querySelector(`input[name="${ind.name}"]:checked`);
+                    if (chk) {
+                        const skor = parseInt(chk.value, 10);
+                        terisiKi++;
+                        totalKi += skor;
+                        items.push({
+                            kompetensi: comp.nama,
+                            skor: skor,
+                            frasa: ubahJadiFrasaAktif(ind.teks)
+                        });
+                    }
+                });
+            });
+
+            if (terisiKi === 0) return '';
+
+            const avgKi = totalKi / 10;
+            const isPass = avgKi >= passThreshold;
+
+            const unggul = items.filter(x => x.skor >= 4).sort((a, b) => b.skor - a.skor);
+            const cukup = items.filter(x => x.skor === 3);
+            const kurang = items.filter(x => x.skor <= 2).sort((a, b) => a.skor - b.skor);
+
+            const kalimat1 = `Pada evaluasi Kompetensi Inti level ${targetJabatan}, ${subjek} meraih skor rata-rata ${avgKi.toFixed(2)} (${totalKi}/50) dan dinyatakan ${isPass ? 'memenuhi standar kualifikasi perilaku yang dipersyaratkan' : 'belum memenuhi standar kualifikasi perilaku yang dipersyaratkan'}.`;
+
+            let kalimat2 = '';
+            if (unggul.length > 0) {
+                const topUnggul = unggul.slice(0, 2).map(x => `${x.frasa} (${x.kompetensi})`);
+                kalimat2 = ` Keunggulan kandidat terlihat dari kemampuannya untuk ${gabungDaftarAlami(topUnggul)}.`;
+            } else if (cukup.length > 0) {
+                const topCukup = cukup.slice(0, 2).map(x => `${x.frasa} (${x.kompetensi})`);
+                kalimat2 = ` Secara perilaku kerja, kandidat menunjukkan kesiapan yang memadai dalam hal ${gabungDaftarAlami(topCukup)}.`;
+            }
+
+            let kalimat3 = '';
+            if (kurang.length > 0) {
+                const topKurang = kurang.slice(0, 2).map(x => `${x.frasa} (${x.kompetensi})`);
+                kalimat3 = ` Namun, kandidat masih memerlukan penguatan pada aspek ${gabungDaftarAlami(topKurang)}.`;
+            } else if (unggul.length > 0 && cukup.length > 0) {
+                kalimat3 = ` Adapun indikator perilaku lainnya sudah berjalan konsisten sesuai standar kerja dasar pada posisi ${targetJabatan}.`;
+            }
+
+            return `${kalimat1}${kalimat2}${kalimat3}`;
+        }
+
+        // BOX 3: Narasi Kesatuan Sasaran Jabatan & Penilaian Lainnya (Maksimal 1 Paragraf)
+        function buatNarasiSasaranDanLainnyaSatuParagraf() {
+            let totalSj = 0, countSj = 0;
+            const listSj = [];
+            MATRIKS_SASARAN_JABATAN.forEach((aspek) => {
+                let sumA = 0, cntA = 0;
+                const subFrasa = [];
+                aspek.indikator.forEach((ind) => {
+                    const chk = document.querySelector(`input[name="${ind.name}"]:checked`);
+                    if (chk) {
+                        const v = parseInt(chk.value, 10);
+                        totalSj += v; countSj++;
+                        sumA += v; cntA++;
+                        subFrasa.push({ skor: v, frasa: ubahJadiFrasaAktif(ind.teks) });
+                    }
+                });
+                if (cntA > 0) {
+                    subFrasa.sort((a, b) => b.skor - a.skor);
+                    listSj.push({
+                        nama: aspek.nama,
+                        avg: sumA / aspek.indikator.length,
+                        bestFrasa: subFrasa[0].frasa
+                    });
+                }
+            });
+
+            let totalPl = 0, countPl = 0;
+            const listPl = [];
+            MATRIKS_PENILAIAN_LAINNYA.forEach((aspek) => {
+                let sumA = 0, cntA = 0;
+                const subFrasa = [];
+                aspek.indikator.forEach((ind) => {
+                    const chk = document.querySelector(`input[name="${ind.name}"]:checked`);
+                    if (chk) {
+                        const v = parseInt(chk.value, 10);
+                        totalPl += v; countPl++;
+                        sumA += v; cntA++;
+                        subFrasa.push({ skor: v, frasa: ubahJadiFrasaAktif(ind.teks) });
+                    }
+                });
+                if (cntA > 0) {
+                    subFrasa.sort((a, b) => b.skor - a.skor);
+                    listPl.push({
+                        nama: aspek.nama,
+                        avg: sumA / aspek.indikator.length,
+                        bestFrasa: subFrasa[0].frasa
+                    });
+                }
+            });
+
+            if (countSj === 0 && countPl === 0) return '';
+
+            const avgSj = countSj > 0 ? (totalSj / 10) : 0;
+            const avgPl = countPl > 0 ? (totalPl / 6) : 0;
+            const skorAkhir = (avgSj * 0.70) + (avgPl * 0.30);
+
+            let labelRekom = 'Dipertimbangkan';
+            if (skorAkhir >= 3.50) labelRekom = 'Disarankan';
+            else if (skorAkhir < 2.50) labelRekom = 'Tidak Disarankan';
+
+            const kalimat1 = `Pada evaluasi Sasaran Jabatan (rata-rata ${avgSj.toFixed(2)}) dan Penilaian Lainnya (rata-rata ${avgPl.toFixed(2)}), kandidat memperoleh skor terbobot akhir ${skorAkhir.toFixed(2)} dengan kategori rekomendasi ${labelRekom}.`;
+
+            let kalimat2 = '';
+            if (listSj.length > 0) {
+                const sjSort = [...listSj].sort((a, b) => b.avg - a.avg);
+                const sjUnggul = sjSort.filter(x => x.avg >= 3.5).slice(0, 2);
+                const sjKurang = sjSort.filter(x => x.avg < 3.0);
+
+                if (sjUnggul.length > 0) {
+                    kalimat2 = ` Dari sisi kesiapan peran, kandidat menonjol pada ${gabungDaftarAlami(sjUnggul.map(x => x.nama))} karena mampu ${sjUnggul[0].bestFrasa}.`;
+                } else {
+                    kalimat2 = ` Dari sisi kesiapan peran, penguasaan teknis pada ${gabungDaftarAlami(sjSort.slice(0, 2).map(x => x.nama))} dinilai cukup memadai untuk menjalankan tugas dasar.`;
+                }
+
+                if (sjKurang.length > 0) {
+                    kalimat2 += ` Namun, pemahaman pada aspek ${gabungDaftarAlami(sjKurang.map(x => x.nama))} masih perlu pendalaman.`;
+                }
+            }
+
+            let kalimat3 = '';
+            if (listPl.length > 0) {
+                const plSort = [...listPl].sort((a, b) => b.avg - a.avg);
+                const plKurang = plSort.filter(x => x.avg < 3.0);
+                if (plKurang.length === 0) {
+                    kalimat3 = ` Sementara itu, dari aspek non-teknis (${gabungDaftarAlami(plSort.map(x => x.nama))}), kandidat menampilkan sikap profesional, penampilan rapi, serta rekam jejak perilaku dan integritas finansial yang baik.`;
+                } else {
+                    kalimat3 = ` Sementara itu, pada aspek non-teknis masih terdapat catatan perhatian terkait ${gabungDaftarAlami(plKurang.map(x => x.nama))} yang perlu diverifikasi lebih lanjut.`;
+                }
+            }
+
+            return `${kalimat1}${kalimat2}${kalimat3}`;
+        }
+
+        // BOX 4: Narasi Kesimpulan Interview (Kombinasi 1 Paragraf Ringkas: Proyeksi Jabatan, Status Kerja, KI & SJ+PL)
+        function buatNarasiKesimpulanInterviewSatuParagraf() {
+            const targetJabatan = document.getElementById('target_kualifikasi_jabatan').value;
+            const statusKerjaRaw = document.getElementById('status_kerja').value;
+            const statusKerjaLabel = formatLabelStatusKerja(statusKerjaRaw);
+            const proyeksiRaw = (document.getElementById('proyeksi_jabatan').value || '').trim();
+            const posisiLamaranRaw = (document.getElementById('posisi_lamaran').value || '').trim();
+            const penempatanRaw = (document.getElementById('penempatan').value || '').trim();
+            const namaRaw = (document.getElementById('nama').value || '').trim();
+            const subjek = namaRaw ? `kandidat (${namaRaw})` : 'kandidat';
+
+            // Ambil skor KI
+            let terisiKi = 0, totalKi = 0;
+            const compKiScores = [];
+            if (targetJabatan && MATRIKS_KOMPETENSI_INTI[targetJabatan]) {
+                MATRIKS_KOMPETENSI_INTI[targetJabatan].kompetensi.forEach((comp) => {
+                    let s = 0, c = 0;
+                    comp.indikator.forEach((ind) => {
+                        const chk = document.querySelector(`input[name="${ind.name}"]:checked`);
+                        if (chk) {
+                            const v = parseInt(chk.value, 10);
+                            terisiKi++; totalKi += v; s += v; c++;
+                        }
+                    });
+                    if (c > 0) compKiScores.push({ nama: comp.nama, avg: s / comp.indikator.length });
+                });
+            }
+
+            // Ambil skor SJ & PL
+            let totalSj = 0, countSj = 0;
+            const aspekSjScores = [];
+            MATRIKS_SASARAN_JABATAN.forEach((aspek) => {
+                let s = 0, c = 0;
+                aspek.indikator.forEach((ind) => {
+                    const chk = document.querySelector(`input[name="${ind.name}"]:checked`);
+                    if (chk) {
+                        const v = parseInt(chk.value, 10);
+                        totalSj += v; countSj++; s += v; c++;
+                    }
+                });
+                if (c > 0) aspekSjScores.push({ nama: aspek.nama, avg: s / aspek.indikator.length });
+            });
+
+            let totalPl = 0, countPl = 0;
+            MATRIKS_PENILAIAN_LAINNYA.forEach((aspek) => {
+                aspek.indikator.forEach((ind) => {
+                    const chk = document.querySelector(`input[name="${ind.name}"]:checked`);
+                    if (chk) {
+                        totalPl += parseInt(chk.value, 10);
+                        countPl++;
+                    }
+                });
+            });
+
+            if (terisiKi === 0 && countSj === 0 && countPl === 0) return '';
+
+            const avgKi = terisiKi > 0 ? (totalKi / 10) : 0;
+            const passThreshold = getPassThresholdByTarget(targetJabatan);
+            const statusKiText = targetJabatan
+                ? `${avgKi >= passThreshold ? 'memenuhi kualifikasi' : 'belum memenuhi kualifikasi'} Kompetensi Inti level ${targetJabatan} (skor ${avgKi.toFixed(2)})`
+                : `meraih rata-rata Kompetensi Inti ${avgKi.toFixed(2)}`;
+
+            const avgSj = countSj > 0 ? (totalSj / 10) : 0;
+            const avgPl = countPl > 0 ? (totalPl / 6) : 0;
+            const skorAkhir = (avgSj * 0.70) + (avgPl * 0.30);
+
+            let kategoriRekom = 'dipertimbangkan';
+            if (skorAkhir >= 3.50) kategoriRekom = 'disarankan';
+            else if (skorAkhir < 2.50) kategoriRekom = 'tidak disarankan';
+
+            // Kalimat 1: Keputusan rekomendasi + Proyeksi Jabatan + Status Hubungan Kerja + Penempatan
+            const posisiTarget = proyeksiRaw || posisiLamaranRaw || (targetJabatan ? `posisi level ${targetJabatan}` : 'posisi yang dilamar');
+            const frasaStatus = statusKerjaLabel ? ` dengan skema ${statusKerjaLabel}` : '';
+            const frasaPenempatan = penempatanRaw ? ` untuk penempatan di ${penempatanRaw}` : '';
+            const kalimat1 = `Berdasarkan hasil evaluasi wawancara secara menyeluruh, ${subjek} ${kategoriRekom} untuk diproyeksikan pada posisi ${posisiTarget}${frasaStatus}${frasaPenempatan}.`;
+
+            // Kalimat 2: Ringkasan gabungan Kompetensi Inti + Sasaran Jabatan & Penilaian Lainnya
+            compKiScores.sort((a, b) => b.avg - a.avg);
+            aspekSjScores.sort((a, b) => b.avg - a.avg);
+
+            const kiTop = compKiScores.length > 0 ? compKiScores[0].nama : '';
+            const sjTop = aspekSjScores.length > 0 ? aspekSjScores[0].nama : '';
+
+            let detailKekuatan = '';
+            if (kiTop && sjTop) {
+                detailKekuatan = ` yang didukung keunggulan pada aspek ${kiTop} dan kesiapan ${sjTop}`;
+            } else if (kiTop) {
+                detailKekuatan = ` dengan kekuatan utama pada aspek ${kiTop}`;
+            } else if (sjTop) {
+                detailKekuatan = ` dengan kesiapan menonjol pada aspek ${sjTop}`;
+            }
+
+            const kalimat2 = ` Kandidat tercatat ${statusKiText} serta memperoleh skor terbobot ${skorAkhir.toFixed(2)} dari kombinasi Sasaran Jabatan (${avgSj.toFixed(2)}) dan Penilaian Lainnya (${avgPl.toFixed(2)})${detailKekuatan}.`;
+
+            return `${kalimat1}${kalimat2}`;
+        }
+
+        function updateNarasiAnalisisOtomatis(forceKi = false, forceSjPl = false, forceKonklusi = false) {
+            const kiEl = document.getElementById('narasi_kompetensi_inti');
+            const sjplEl = document.getElementById('narasi_sasaran_lainnya');
+            const konklusiEl = document.getElementById('konklusi');
+
+            if (kiEl && (!isNarasiKiEdited || forceKi)) {
+                kiEl.value = buatNarasiKompetensiIntiSatuParagraf();
+            }
+            if (sjplEl && (!isNarasiSjPlEdited || forceSjPl)) {
+                sjplEl.value = buatNarasiSasaranDanLainnyaSatuParagraf();
+            }
+            if (konklusiEl && (!isNarasiKonklusiEdited || forceKonklusi)) {
+                konklusiEl.value = buatNarasiKesimpulanInterviewSatuParagraf();
+            }
+            sinkronHiddenNarasiGabungan();
         }
 
         // ==============================================================
@@ -3097,6 +3568,24 @@
                     document.getElementById('modalSukses').style.display = 'flex';
 
                     form.reset();
+                    isNarasiKiEdited = false;
+                    isNarasiSjPlEdited = false;
+                    isNarasiKonklusiEdited = false;
+                    const badgeKi = document.getElementById('badge_status_narasi_ki');
+                    if (badgeKi) {
+                        badgeKi.textContent = 'Sinkron Otomatis';
+                        badgeKi.className = 'text-[10px] font-semibold text-indigo-700 bg-indigo-500/10 border border-indigo-200/70 px-2.5 py-1 rounded-full';
+                    }
+                    const badgeSjPl = document.getElementById('badge_status_narasi_sjpl');
+                    if (badgeSjPl) {
+                        badgeSjPl.textContent = 'Sinkron Otomatis';
+                        badgeSjPl.className = 'text-[10px] font-semibold text-apple-blue bg-apple-blue/10 border border-apple-blue/20 px-2.5 py-1 rounded-full';
+                    }
+                    const badgeKonklusi = document.getElementById('badge_status_narasi_konklusi');
+                    if (badgeKonklusi) {
+                        badgeKonklusi.textContent = 'Sinkron Otomatis';
+                        badgeKonklusi.className = 'text-[10px] font-semibold text-emerald-700 bg-emerald-500/10 border border-emerald-200/70 px-2.5 py-1 rounded-full';
+                    }
                     resetAllScorePills();
                     renderIndikatorKompetensiInti();
                     renderIndikatorSasaranJabatan();
