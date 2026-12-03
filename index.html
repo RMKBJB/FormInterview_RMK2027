@@ -123,6 +123,16 @@
                     'Bagaimana kebiasaan Anda menjaga keamanan data dan informasi digital (seperti kerahasiaan akun, kata sandi, dan dokumen penting) dalam aktivitas sehari-hari?'
                 ]
             },
+            {
+                kategori: 'sasaran',
+                labelKategori: '2. Sasaran Jabatan',
+                indikator: 'Kemampuan Teknis Sasaran Jabatan',
+                pertanyaan: [
+                    'Ceritakan pengalaman kerja, magang, atau proyek spesifik yang paling relevan dengan tanggung jawab teknis posisi yang Anda lamar saat ini. Bagaimana peran dan hasil kerja Anda?',
+                    'Keterampilan teknis, metode kerja, atau tools utama apa yang wajib dikuasai pada posisi sasaran ini, dan bagaimana Anda membuktikan penguasaan Anda?',
+                    'Jika Anda diterima pada posisi ini dan langsung diberikan studi kasus atau target teknis operasional harian, langkah kerja teknis apa yang pertama kali Anda lakukan?'
+                ]
+            },
 
             // --- 3. PENILAIAN LAINNYA ---
             {
@@ -213,7 +223,7 @@
                 container.innerHTML = `
                     <div class="text-center py-10 px-4 rounded-2xl bg-slate-50 border border-dashed border-slate-200">
                         <p class="text-[14px] font-semibold text-slate-700 mb-1">Pertanyaan tidak ditemukan</p>
-                        <p class="text-[12px] text-slate-500">Coba kata kunci lain atau pilih tab kategori "Semua (12)".</p>
+                        <p class="text-[12px] text-slate-500">Coba kata kunci lain atau pilih tab kategori "Semua (13)".</p>
                     </div>`;
                 return;
             }
@@ -287,6 +297,68 @@
                               linear-gradient(-45deg, transparent 75%, rgba(0,0,0,0.04) 75%);
             background-size: 16px 16px;
             background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+        }
+
+        /* ==============================================================
+           SEGMENTED SLIDING PILL (SKOR 0 - 5)
+           ============================================================== */
+        .score-pill-group {
+            position: relative;
+            display: inline-grid;
+            grid-template-columns: repeat(6, 2rem);
+            background: rgba(15, 23, 42, 0.045);
+            padding: 0.25rem;
+            border-radius: 0.85rem;
+            border: 1px solid rgba(255, 255, 255, 0.65);
+            box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.06);
+            user-select: none;
+        }
+        .score-pill-thumb {
+            position: absolute;
+            top: 0.25rem;
+            left: 0.25rem;
+            width: 2rem;
+            height: 2rem;
+            border-radius: 0.65rem;
+            background: #007AFF;
+            box-shadow: 0 2px 8px rgba(0, 122, 255, 0.35), 0 1px 2px rgba(0, 0, 0, 0.12);
+            transition: transform 0.28s cubic-bezier(0.32, 0.72, 0, 1), background-color 0.22s ease, opacity 0.18s ease, box-shadow 0.22s ease;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .score-pill-group.has-selection .score-pill-thumb {
+            opacity: 1;
+        }
+        .score-pill-group.is-zero .score-pill-thumb {
+            background: #475569;
+            box-shadow: 0 2px 8px rgba(71, 85, 105, 0.35), 0 1px 2px rgba(0, 0, 0, 0.12);
+        }
+        .score-pill-group label {
+            position: relative;
+            z-index: 2;
+            cursor: pointer;
+            margin: 0;
+        }
+        .score-pill-group label span {
+            width: 2rem;
+            height: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0.65rem;
+            font-size: 13px;
+            font-weight: 600;
+            color: #475569;
+            transition: color 0.2s ease, background-color 0.15s ease;
+        }
+        .score-pill-group label:hover input:not(:checked) + span {
+            background-color: rgba(255, 255, 255, 0.55);
+            color: #0f172a;
+        }
+        .score-pill-group label input:checked + span {
+            color: #ffffff;
+            font-weight: 700;
         }
     </style>
 </head>
@@ -650,272 +722,115 @@
                     </button>
                 </div>
 
-                <!-- GUIDANCE / DEFINISI UMUM SKORING -->
-                <div class="bg-white/55 backdrop-blur-md rounded-2xl border border-white/80 px-4 py-3.5 md:px-5 md:py-4 shadow-sm">
-                    <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-1 border-b border-slate-200/70">
-                        <span class="text-[13px] font-bold text-slate-800 tracking-tight">Panduan Definisi Skala Penilaian</span>
-                        <span class="text-[11px] font-semibold text-apple-blue bg-apple-blue/10 px-2.5 py-0.5 rounded-full">Sub-Penilaian 1 & 2</span>
-                    </div>
-                    <div class="divide-y divide-slate-200/60 text-[12px]">
-                        <div class="py-2 flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-4">
-                            <div class="sm:w-44 shrink-0 flex items-center gap-2 h-5">
-                                <span class="w-5 h-5 shrink-0 rounded-md bg-slate-600 text-white font-bold flex items-center justify-center text-[11px]">0</span>
-                                <span class="font-bold text-slate-800">Tidak Teramati</span>
-                            </div>
-                            <p class="text-slate-600 leading-5">Perilaku atau indikator yang diharapkan tidak muncul atau tidak teramati selama proses wawancara.</p>
-                        </div>
-                        <div class="py-2 flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-4">
-                            <div class="sm:w-44 shrink-0 flex items-center gap-2 h-5">
-                                <span class="w-5 h-5 shrink-0 rounded-md bg-apple-blue text-white font-bold flex items-center justify-center text-[11px]">1</span>
-                                <span class="font-bold text-slate-800">Basic</span>
-                            </div>
-                            <p class="text-slate-600 leading-5">Mampu memahami konsep dasar serta prinsip kerja terkait kompetensi yang dipersyaratkan.</p>
-                        </div>
-                        <div class="py-2 flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-4">
-                            <div class="sm:w-44 shrink-0 flex items-center gap-2 h-5">
-                                <span class="w-5 h-5 shrink-0 rounded-md bg-apple-blue text-white font-bold flex items-center justify-center text-[11px]">2</span>
-                                <span class="font-bold text-slate-800">Primary</span>
-                            </div>
-                            <p class="text-slate-600 leading-5">Menguasai tingkat <em>Basic</em> serta mampu mengimplementasikan kompetensi tersebut dalam pelaksanaan tugas rutin.</p>
-                        </div>
-                        <div class="py-2 flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-4">
-                            <div class="sm:w-44 shrink-0 flex items-center gap-2 h-5">
-                                <span class="w-5 h-5 shrink-0 rounded-md bg-apple-blue text-white font-bold flex items-center justify-center text-[11px]">3</span>
-                                <span class="font-bold text-slate-800">Intermediate</span>
-                            </div>
-                            <p class="text-slate-600 leading-5">Menguasai tingkat <em>Basic</em> & <em>Primary</em>, serta mampu melakukan analisis, interpretasi data/situasi, dan pemantauan (<em>monitoring</em>).</p>
-                        </div>
-                        <div class="py-2 flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-4">
-                            <div class="sm:w-44 shrink-0 flex items-center gap-2 h-5">
-                                <span class="w-5 h-5 shrink-0 rounded-md bg-apple-blue text-white font-bold flex items-center justify-center text-[11px]">4</span>
-                                <span class="font-bold text-slate-800">Advance</span>
-                            </div>
-                            <p class="text-slate-600 leading-5">Menguasai tingkat sebelumnya serta mampu mengevaluasi efektivitas proses, menyusun rekomendasi, dan memberikan masukan (<em>input</em>) strategis.</p>
-                        </div>
-                        <div class="pt-2 pb-0.5 flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-4">
-                            <div class="sm:w-44 shrink-0 flex items-center gap-2 h-5">
-                                <span class="w-5 h-5 shrink-0 rounded-md bg-apple-blue text-white font-bold flex items-center justify-center text-[11px]">5</span>
-                                <span class="font-bold text-slate-800">Expert</span>
-                            </div>
-                            <p class="text-slate-600 leading-5">Menguasai seluruh tingkatan serta mampu merancang (<em>mendesain</em>), mengembangkan sistem/metode baru, dan menjadi panutan (<em>role model</em>).</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- SUB PENILAIAN 1: KOMPETENSI INTI -->
-                <div class="space-y-3">
+                <!-- SUB PENILAIAN 1: KOMPETENSI INTI (TARGET JABATAN + 10 INDIKATOR TURUNAN DINAMIS) -->
+                <div class="space-y-3.5">
                     <div class="flex flex-wrap items-center justify-between gap-2 px-1">
                         <div>
                             <h3 class="text-[15px] font-bold text-slate-900">1. Kompetensi Inti</h3>
-                            <p class="text-[11px] text-slate-500">0 Tidak Teramati · 1 Basic · 2 Primary · 3 Intermediate · 4 Advance · 5 Expert</p>
+                            <p class="text-[11px] text-slate-500">0 Tidak Teramati · 1 Kurang — 5 Sangat Baik</p>
                         </div>
                         <div class="flex items-center gap-1.5">
-                            <span class="text-[11px] font-semibold text-indigo-700 bg-indigo-500/10 px-2.5 py-0.5 rounded-full">Pemetaan Level</span>
-                            <span id="badge_sub1_count" class="text-[12px] font-mono font-bold text-slate-700 bg-white/70 border border-white/80 px-2.5 py-0.5 rounded-full">0/5</span>
+                            <span id="badge_sub1_total" class="text-[12px] font-mono font-bold text-slate-700 bg-white/80 border border-slate-200/80 px-2.5 py-0.5 rounded-full">Total: 0/50</span>
+                            <span id="badge_sub1_avg" class="text-[12px] font-mono font-bold text-indigo-700 bg-indigo-500/10 border border-indigo-200/70 px-2.5 py-0.5 rounded-full">Rata-rata: 0.00</span>
+                            <span id="badge_sub1_count" class="text-[12px] font-mono font-bold text-slate-700 bg-white/70 border border-white/80 px-2.5 py-0.5 rounded-full">0/10</span>
                         </div>
                     </div>
 
+                    <!-- PILIHAN TARGET KUALIFIKASI JABATAN (TANPA INFO SKOR PASSING) -->
+                    <div class="bg-white/55 backdrop-blur-md rounded-2xl border border-white/80 p-4 shadow-sm">
+                        <label for="target_kualifikasi_jabatan" class="block text-[13px] font-bold text-slate-800 mb-2">
+                            Target Kualifikasi Jabatan <span class="text-rose-500">*</span>
+                        </label>
+                        <select id="target_kualifikasi_jabatan" name="target_kualifikasi_jabatan" required onchange="renderIndikatorKompetensiInti()"
+                            class="w-full px-4 py-3 rounded-xl border border-slate-200/90 bg-white/85 focus:bg-white focus:ring-4 focus:ring-indigo-500/20 focus:border-indigo-500 outline-none transition-all text-[14px] font-semibold text-slate-800 cursor-pointer shadow-sm">
+                            <option value="">-- Pilih Target Kualifikasi Jabatan --</option>
+                            <option value="Staff">Staff</option>
+                            <option value="Officer">Officer</option>
+                            <option value="Manager">Manager</option>
+                            <option value="Group Head">Group Head</option>
+                            <option value="Pejabat Eksekutif">Pejabat Eksekutif</option>
+                        </select>
+                    </div>
+
+                    <!-- Hidden inputs untuk dikirim ke Google Sheets -->
+                    <input type="hidden" id="skor_kompetensi_inti" name="skor_kompetensi_inti" value="0.00">
                     <input type="hidden" id="kualifikasi_kompetensi_inti" name="kualifikasi_kompetensi_inti" value="">
                     <input type="hidden" id="detail_kompetensi_inti" name="detail_kompetensi_inti" value="">
 
-                    <div class="bg-white/40 backdrop-blur-md rounded-2xl border border-white/70 divide-y divide-white/60 overflow-hidden shadow-sm">
-                        <div class="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 hover:bg-white/30 transition-colors">
-                            <span class="text-[14px] font-medium text-slate-800">Strive for Excellence</span>
-                            <div class="inline-flex bg-slate-900/[0.04] p-1 rounded-xl border border-white/60 self-start sm:self-auto">
-                                <label class="cursor-pointer"><input type="radio" name="skala_strive_excellence" value="0" required class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-slate-600 peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">0</span></label>
-                                <label class="cursor-pointer"><input type="radio" name="skala_strive_excellence" value="1" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">1</span></label>
-                                <label class="cursor-pointer"><input type="radio" name="skala_strive_excellence" value="2" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">2</span></label>
-                                <label class="cursor-pointer"><input type="radio" name="skala_strive_excellence" value="3" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">3</span></label>
-                                <label class="cursor-pointer"><input type="radio" name="skala_strive_excellence" value="4" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">4</span></label>
-                                <label class="cursor-pointer"><input type="radio" name="skala_strive_excellence" value="5" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">5</span></label>
-                            </div>
-                        </div>
-
-                        <div class="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 hover:bg-white/30 transition-colors">
-                            <span class="text-[14px] font-medium text-slate-800">Synergistic Collaboration</span>
-                            <div class="inline-flex bg-slate-900/[0.04] p-1 rounded-xl border border-white/60 self-start sm:self-auto">
-                                <label class="cursor-pointer"><input type="radio" name="skala_synergistic_collab" value="0" required class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-slate-600 peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">0</span></label>
-                                <label class="cursor-pointer"><input type="radio" name="skala_synergistic_collab" value="1" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">1</span></label>
-                                <label class="cursor-pointer"><input type="radio" name="skala_synergistic_collab" value="2" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">2</span></label>
-                                <label class="cursor-pointer"><input type="radio" name="skala_synergistic_collab" value="3" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">3</span></label>
-                                <label class="cursor-pointer"><input type="radio" name="skala_synergistic_collab" value="4" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">4</span></label>
-                                <label class="cursor-pointer"><input type="radio" name="skala_synergistic_collab" value="5" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">5</span></label>
-                            </div>
-                        </div>
-
-                        <div class="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 hover:bg-white/30 transition-colors">
-                            <span class="text-[14px] font-medium text-slate-800">Stakeholder Orientation</span>
-                            <div class="inline-flex bg-slate-900/[0.04] p-1 rounded-xl border border-white/60 self-start sm:self-auto">
-                                <label class="cursor-pointer"><input type="radio" name="skala_stakeholder_orient" value="0" required class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-slate-600 peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">0</span></label>
-                                <label class="cursor-pointer"><input type="radio" name="skala_stakeholder_orient" value="1" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">1</span></label>
-                                <label class="cursor-pointer"><input type="radio" name="skala_stakeholder_orient" value="2" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">2</span></label>
-                                <label class="cursor-pointer"><input type="radio" name="skala_stakeholder_orient" value="3" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">3</span></label>
-                                <label class="cursor-pointer"><input type="radio" name="skala_stakeholder_orient" value="4" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">4</span></label>
-                                <label class="cursor-pointer"><input type="radio" name="skala_stakeholder_orient" value="5" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">5</span></label>
-                            </div>
-                        </div>
-
-                        <div class="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 hover:bg-white/30 transition-colors">
-                            <span class="text-[14px] font-medium text-slate-800">Driving Digital Innovation</span>
-                            <div class="inline-flex bg-slate-900/[0.04] p-1 rounded-xl border border-white/60 self-start sm:self-auto">
-                                <label class="cursor-pointer"><input type="radio" name="skala_digital_innovation" value="0" required class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-slate-600 peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">0</span></label>
-                                <label class="cursor-pointer"><input type="radio" name="skala_digital_innovation" value="1" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">1</span></label>
-                                <label class="cursor-pointer"><input type="radio" name="skala_digital_innovation" value="2" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">2</span></label>
-                                <label class="cursor-pointer"><input type="radio" name="skala_digital_innovation" value="3" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">3</span></label>
-                                <label class="cursor-pointer"><input type="radio" name="skala_digital_innovation" value="4" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">4</span></label>
-                                <label class="cursor-pointer"><input type="radio" name="skala_digital_innovation" value="5" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">5</span></label>
-                            </div>
-                        </div>
-
-                        <div class="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 hover:bg-white/30 transition-colors">
-                            <span class="text-[14px] font-medium text-slate-800">Analytical Problem Solving & Planning</span>
-                            <div class="inline-flex bg-slate-900/[0.04] p-1 rounded-xl border border-white/60 self-start sm:self-auto">
-                                <label class="cursor-pointer"><input type="radio" name="skala_analytical_planning" value="0" required class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-slate-600 peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">0</span></label>
-                                <label class="cursor-pointer"><input type="radio" name="skala_analytical_planning" value="1" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">1</span></label>
-                                <label class="cursor-pointer"><input type="radio" name="skala_analytical_planning" value="2" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">2</span></label>
-                                <label class="cursor-pointer"><input type="radio" name="skala_analytical_planning" value="3" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">3</span></label>
-                                <label class="cursor-pointer"><input type="radio" name="skala_analytical_planning" value="4" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">4</span></label>
-                                <label class="cursor-pointer"><input type="radio" name="skala_analytical_planning" value="5" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">5</span></label>
-                            </div>
+                    <!-- CONTAINER DINAMIS 5 KOMPETENSI INTI + 10 INDIKATOR TURUNAN -->
+                    <div id="container_kompetensi_inti_dinamis" class="space-y-3">
+                        <div class="rounded-2xl border border-dashed border-slate-300/90 bg-white/35 p-6 text-center">
+                            <p class="text-[13px] font-semibold text-slate-700">Pilih Target Kualifikasi Jabatan di atas terlebih dahulu</p>
+                            <p class="text-[11px] text-slate-500 mt-1">10 indikator turunan akan otomatis menyesuaikan standar perilaku level jabatan yang dipilih.</p>
                         </div>
                     </div>
 
-                    <!-- OUTPUT OTOMATIS KUALIFIKASI KOMPETENSI INTI KANDIDAT -->
+                    <!-- OUTPUT OTOMATIS STATUS KELAYAKAN KOMPETENSI INTI -->
                     <div id="kompetensi_inti_result_card" class="rounded-2xl border border-white/80 bg-white/55 backdrop-blur-md p-4 transition-all duration-300 shadow-sm">
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
                             <div class="flex items-center gap-2">
                                 <span id="ki_badge_icon" class="w-6 h-6 shrink-0 rounded-full bg-slate-500/15 text-slate-600 flex items-center justify-center text-[12px] font-bold">★</span>
-                                <span class="text-[12px] font-bold uppercase tracking-wider text-slate-500">Hasil Pemetaan Kompetensi Inti Kandidat</span>
+                                <span id="ki_header_threshold" class="text-[12px] font-bold uppercase tracking-wider text-slate-500">Evaluasi Kompetensi Inti</span>
                             </div>
                             <span id="ki_dominan_tag" class="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-full bg-white/80 border border-white text-slate-600">
-                                Terisi 0 dari 5 indikator
+                                Terisi 0 dari 10 indikator
                             </span>
                         </div>
-                        <p id="ki_kualifikasi_label" class="text-[16px] font-bold text-slate-700 pl-8">
-                            Lengkapi seluruh 5 indikator Kompetensi Inti di atas
+                        <p id="ki_kualifikasi_label" class="text-[15px] font-bold text-slate-700 pl-8">
+                            Pilih target jabatan & lengkapi 10 indikator Kompetensi Inti
                         </p>
                         <p id="ki_kualifikasi_desc" class="text-[12px] text-slate-500 pl-8 mt-0.5">
-                            Sistem akan otomatis menentukan kualifikasi level kandidat (Staff, Officer, Manager, Group Head, atau Pejabat Eksekutif).
+                            Lengkapi seluruh indikator perilaku sesuai level jabatan untuk melihat status kelayakan.
                         </p>
                     </div>
                 </div>
 
-                <!-- SUB PENILAIAN 2: PENILAIAN SASARAN JABATAN (BOBOT 70%) -->
-                <div class="space-y-2.5">
+                <!-- SUB PENILAIAN 2: PENILAIAN SASARAN JABATAN (BOBOT 70% - 5 ASPEK x 2 INDIKATOR TURUNAN = 10 INDIKATOR) -->
+                <div class="space-y-3">
                     <div class="flex flex-wrap items-center justify-between gap-2 px-1">
                         <div>
                             <h3 class="text-[15px] font-bold text-slate-900">2. Penilaian Sasaran Jabatan</h3>
-                            <p class="text-[11px] text-slate-500">0 Tidak Teramati · 1 Basic · 2 Primary · 3 Intermediate · 4 Advance · 5 Expert</p>
+                            <p class="text-[11px] text-slate-500">0 Tidak Teramati · 1 Kurang — 5 Sangat Baik (5 Aspek × 2 Indikator Turunan)</p>
                         </div>
                         <div class="flex items-center gap-1.5">
                             <span class="text-[11px] font-semibold text-apple-blue bg-apple-blue/10 px-2.5 py-0.5 rounded-full">70%</span>
-                            <span id="badge_sub2" class="text-[12px] font-mono font-bold text-slate-700 bg-white/70 border border-white/80 px-2.5 py-0.5 rounded-full">0.00</span>
+                            <span id="badge_sub2_total" class="text-[12px] font-mono font-bold text-slate-700 bg-white/80 border border-slate-200/80 px-2.5 py-0.5 rounded-full">Total: 0/50</span>
+                            <span id="badge_sub2" class="text-[12px] font-mono font-bold text-apple-blue bg-white/80 border border-blue-200/80 px-2.5 py-0.5 rounded-full">Rata-rata: 0.00</span>
                         </div>
                     </div>
+                    <!-- Hidden inputs untuk dikirim ke Google Sheets (termasuk backward compatibility) -->
                     <input type="hidden" id="skor_sasaran_jabatan" name="skor_sasaran_jabatan" value="0.00">
+                    <input type="hidden" id="detail_sasaran_jabatan" name="detail_sasaran_jabatan" value="">
+                    <input type="hidden" id="skala_org_product" name="skala_org_product" value="0.00">
+                    <input type="hidden" id="skala_risk_regulation" name="skala_risk_regulation" value="0.00">
+                    <input type="hidden" id="skala_communication" name="skala_communication" value="0.00">
+                    <input type="hidden" id="skala_tech_savvy" name="skala_tech_savvy" value="0.00">
+                    <input type="hidden" id="skala_teknis_jabatan" name="skala_teknis_jabatan" value="0.00">
 
-                    <div class="bg-white/40 backdrop-blur-md rounded-2xl border border-white/70 divide-y divide-white/60 overflow-hidden shadow-sm">
-                        <div class="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 hover:bg-white/30 transition-colors">
-                            <span class="text-[14px] font-medium text-slate-800">Organizational & Product Knowledge</span>
-                            <div class="inline-flex bg-slate-900/[0.04] p-1 rounded-xl border border-white/60 self-start sm:self-auto">
-                                <label class="cursor-pointer"><input type="radio" name="skala_org_product" value="0" required class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-slate-600 peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">0</span></label>
-                                <label class="cursor-pointer"><input type="radio" name="skala_org_product" value="1" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">1</span></label>
-                                <label class="cursor-pointer"><input type="radio" name="skala_org_product" value="2" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">2</span></label>
-                                <label class="cursor-pointer"><input type="radio" name="skala_org_product" value="3" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">3</span></label>
-                                <label class="cursor-pointer"><input type="radio" name="skala_org_product" value="4" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">4</span></label>
-                                <label class="cursor-pointer"><input type="radio" name="skala_org_product" value="5" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">5</span></label>
-                            </div>
-                        </div>
-
-                        <div class="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 hover:bg-white/30 transition-colors">
-                            <span class="text-[14px] font-medium text-slate-800">Risk & Regulation Awareness</span>
-                            <div class="inline-flex bg-slate-900/[0.04] p-1 rounded-xl border border-white/60 self-start sm:self-auto">
-                                <label class="cursor-pointer"><input type="radio" name="skala_risk_regulation" value="0" required class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-slate-600 peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">0</span></label>
-                                <label class="cursor-pointer"><input type="radio" name="skala_risk_regulation" value="1" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">1</span></label>
-                                <label class="cursor-pointer"><input type="radio" name="skala_risk_regulation" value="2" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">2</span></label>
-                                <label class="cursor-pointer"><input type="radio" name="skala_risk_regulation" value="3" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">3</span></label>
-                                <label class="cursor-pointer"><input type="radio" name="skala_risk_regulation" value="4" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">4</span></label>
-                                <label class="cursor-pointer"><input type="radio" name="skala_risk_regulation" value="5" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">5</span></label>
-                            </div>
-                        </div>
-
-                        <div class="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 hover:bg-white/30 transition-colors">
-                            <span class="text-[14px] font-medium text-slate-800">Communication Skill</span>
-                            <div class="inline-flex bg-slate-900/[0.04] p-1 rounded-xl border border-white/60 self-start sm:self-auto">
-                                <label class="cursor-pointer"><input type="radio" name="skala_communication" value="0" required class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-slate-600 peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">0</span></label>
-                                <label class="cursor-pointer"><input type="radio" name="skala_communication" value="1" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">1</span></label>
-                                <label class="cursor-pointer"><input type="radio" name="skala_communication" value="2" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">2</span></label>
-                                <label class="cursor-pointer"><input type="radio" name="skala_communication" value="3" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">3</span></label>
-                                <label class="cursor-pointer"><input type="radio" name="skala_communication" value="4" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">4</span></label>
-                                <label class="cursor-pointer"><input type="radio" name="skala_communication" value="5" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">5</span></label>
-                            </div>
-                        </div>
-
-                        <div class="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 hover:bg-white/30 transition-colors">
-                            <span class="text-[14px] font-medium text-slate-800">Technology Savvy</span>
-                            <div class="inline-flex bg-slate-900/[0.04] p-1 rounded-xl border border-white/60 self-start sm:self-auto">
-                                <label class="cursor-pointer"><input type="radio" name="skala_tech_savvy" value="0" required class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-slate-600 peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">0</span></label>
-                                <label class="cursor-pointer"><input type="radio" name="skala_tech_savvy" value="1" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">1</span></label>
-                                <label class="cursor-pointer"><input type="radio" name="skala_tech_savvy" value="2" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">2</span></label>
-                                <label class="cursor-pointer"><input type="radio" name="skala_tech_savvy" value="3" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">3</span></label>
-                                <label class="cursor-pointer"><input type="radio" name="skala_tech_savvy" value="4" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">4</span></label>
-                                <label class="cursor-pointer"><input type="radio" name="skala_tech_savvy" value="5" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">5</span></label>
-                            </div>
-                        </div>
-                    </div>
+                    <div id="container_sasaran_jabatan" class="space-y-3"></div>
                 </div>
 
-                <!-- SUB PENILAIAN 3: PENILAIAN LAINNYA (BOBOT 30%) -->
-                <div class="space-y-2.5">
+                <!-- SUB PENILAIAN 3: PENILAIAN LAINNYA (BOBOT 30% - 3 ASPEK x 2 INDIKATOR TURUNAN = 6 INDIKATOR) -->
+                <div class="space-y-3">
                     <div class="flex flex-wrap items-center justify-between gap-2 px-1">
                         <div>
                             <h3 class="text-[15px] font-bold text-slate-900">3. Penilaian Lainnya</h3>
-                            <p class="text-[11px] text-slate-500">0 Tidak Teramati · 1 Kurang — 5 Sangat Baik</p>
+                            <p class="text-[11px] text-slate-500">0 Tidak Teramati · 1 Kurang — 5 Sangat Baik (3 Aspek × 2 Indikator Turunan)</p>
                         </div>
                         <div class="flex items-center gap-1.5">
                             <span class="text-[11px] font-semibold text-apple-blue bg-apple-blue/10 px-2.5 py-0.5 rounded-full">30%</span>
-                            <span id="badge_sub3" class="text-[12px] font-mono font-bold text-slate-700 bg-white/70 border border-white/80 px-2.5 py-0.5 rounded-full">0.00</span>
+                            <span id="badge_sub3_total" class="text-[12px] font-mono font-bold text-slate-700 bg-white/80 border border-slate-200/80 px-2.5 py-0.5 rounded-full">Total: 0/30</span>
+                            <span id="badge_sub3" class="text-[12px] font-mono font-bold text-emerald-700 bg-white/80 border border-emerald-200/80 px-2.5 py-0.5 rounded-full">Rata-rata: 0.00</span>
                         </div>
                     </div>
+                    <!-- Hidden inputs untuk dikirim ke Google Sheets (termasuk backward compatibility) -->
                     <input type="hidden" id="skor_penilaian_lainnya" name="skor_penilaian_lainnya" value="0.00">
+                    <input type="hidden" id="detail_penilaian_lainnya" name="detail_penilaian_lainnya" value="">
+                    <input type="hidden" id="skala_personality" name="skala_personality" value="0.00">
+                    <input type="hidden" id="skala_penampilan" name="skala_penampilan" value="0.00">
+                    <input type="hidden" id="skala_perilaku_finansial" name="skala_perilaku_finansial" value="0.00">
 
-                    <div class="bg-white/40 backdrop-blur-md rounded-2xl border border-white/70 divide-y divide-white/60 overflow-hidden shadow-sm">
-                        <div class="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 hover:bg-white/30 transition-colors">
-                            <span class="text-[14px] font-medium text-slate-800">Personality</span>
-                            <div class="inline-flex bg-slate-900/[0.04] p-1 rounded-xl border border-white/60 self-start sm:self-auto">
-                                <label class="cursor-pointer"><input type="radio" name="skala_personality" value="0" required class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-slate-600 peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">0</span></label>
-                                <label class="cursor-pointer"><input type="radio" name="skala_personality" value="1" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">1</span></label>
-                                <label class="cursor-pointer"><input type="radio" name="skala_personality" value="2" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">2</span></label>
-                                <label class="cursor-pointer"><input type="radio" name="skala_personality" value="3" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">3</span></label>
-                                <label class="cursor-pointer"><input type="radio" name="skala_personality" value="4" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">4</span></label>
-                                <label class="cursor-pointer"><input type="radio" name="skala_personality" value="5" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">5</span></label>
-                            </div>
-                        </div>
-
-                        <div class="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 hover:bg-white/30 transition-colors">
-                            <span class="text-[14px] font-medium text-slate-800">Penampilan</span>
-                            <div class="inline-flex bg-slate-900/[0.04] p-1 rounded-xl border border-white/60 self-start sm:self-auto">
-                                <label class="cursor-pointer"><input type="radio" name="skala_penampilan" value="0" required class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-slate-600 peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">0</span></label>
-                                <label class="cursor-pointer"><input type="radio" name="skala_penampilan" value="1" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">1</span></label>
-                                <label class="cursor-pointer"><input type="radio" name="skala_penampilan" value="2" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">2</span></label>
-                                <label class="cursor-pointer"><input type="radio" name="skala_penampilan" value="3" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">3</span></label>
-                                <label class="cursor-pointer"><input type="radio" name="skala_penampilan" value="4" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">4</span></label>
-                                <label class="cursor-pointer"><input type="radio" name="skala_penampilan" value="5" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">5</span></label>
-                            </div>
-                        </div>
-
-                        <div class="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 hover:bg-white/30 transition-colors">
-                            <span class="text-[14px] font-medium text-slate-800">Catatan Perilaku & Finansial</span>
-                            <div class="inline-flex bg-slate-900/[0.04] p-1 rounded-xl border border-white/60 self-start sm:self-auto">
-                                <label class="cursor-pointer"><input type="radio" name="skala_perilaku_finansial" value="0" required class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-slate-600 peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">0</span></label>
-                                <label class="cursor-pointer"><input type="radio" name="skala_perilaku_finansial" value="1" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">1</span></label>
-                                <label class="cursor-pointer"><input type="radio" name="skala_perilaku_finansial" value="2" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">2</span></label>
-                                <label class="cursor-pointer"><input type="radio" name="skala_perilaku_finansial" value="3" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">3</span></label>
-                                <label class="cursor-pointer"><input type="radio" name="skala_perilaku_finansial" value="4" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">4</span></label>
-                                <label class="cursor-pointer"><input type="radio" name="skala_perilaku_finansial" value="5" class="sr-only peer"><span class="w-8 h-8 flex items-center justify-center rounded-lg text-[13px] font-semibold text-slate-600 transition-all peer-checked:bg-apple-blue peer-checked:text-white peer-checked:shadow-sm hover:bg-white/60">5</span></label>
-                            </div>
-                        </div>
-                    </div>
+                    <div id="container_penilaian_lainnya" class="space-y-3"></div>
                 </div>
             </div>
 
@@ -948,7 +863,7 @@
                 
                 <div class="space-y-5">
                     <div>
-                        <label for="ringkasan_kompetensi_inti" class="block text-[14px] font-medium text-slate-700 mb-2 ml-1">Kualifikasi Kompetensi Inti (Pemetaan Level)</label>
+                        <label id="label_ringkasan_ki" for="ringkasan_kompetensi_inti" class="block text-[14px] font-medium text-slate-700 mb-2 ml-1">Status Kualifikasi Kompetensi Inti</label>
                         <input type="text" id="ringkasan_kompetensi_inti" readonly placeholder="Terisi otomatis dari Sub-Penilaian 1..."
                             class="w-full px-4 py-3.5 rounded-2xl border border-white/40 bg-white/30 backdrop-blur-lg text-indigo-700 font-bold cursor-not-allowed outline-none text-center text-[15px] shadow-sm">
                     </div>
@@ -960,8 +875,8 @@
                                 class="w-full px-4 py-4 rounded-2xl border border-white/40 bg-white/30 backdrop-blur-lg text-slate-800 font-mono font-bold cursor-not-allowed outline-none text-center text-[16px] shadow-sm">
                         </div>
                         <div class="md:col-span-2">
-                            <label for="hasil_akhir" class="block text-[14px] font-medium text-slate-700 mb-2 ml-1">Sistem Rekomendasi</label>
-                            <input type="text" id="hasil_akhir" name="hasil_akhir" readonly placeholder="Terisi berdasarkan penilaian 2 & 3..."
+                            <label for="hasil_akhir" class="block text-[14px] font-medium text-slate-700 mb-2 ml-1">Sistem Rekomendasi (Penilaian 2 & 3)</label>
+                            <input type="text" id="hasil_akhir" name="hasil_akhir" readonly placeholder="Terisi berdasarkan total terbobot Penilaian 2 & 3..."
                                 class="w-full px-4 py-4 rounded-2xl border border-white/40 bg-white/30 backdrop-blur-lg text-apple-blue font-bold cursor-not-allowed outline-none text-center text-[16px] shadow-sm">
                         </div>
                     </div>
@@ -1104,7 +1019,7 @@
             <div class="px-5 sm:px-6 py-3 bg-slate-50/70 border-b border-slate-200/60 space-y-2.5 shrink-0">
                 <div class="relative">
                     <input type="text" id="searchPanduanPertanyaan" oninput="renderDaftarPertanyaan()"
-                        placeholder="Cari indikator atau kata kunci pertanyaan (misal: Risk, Digital, Konflik)..."
+                        placeholder="Cari indikator atau kata kunci pertanyaan (misal: Risk, Digital, Teknis)..."
                         class="w-full pl-9 pr-9 py-2 rounded-xl border border-slate-200/90 bg-white focus:ring-2 focus:ring-apple-blue/30 focus:border-apple-blue outline-none text-[13px] text-slate-800 placeholder-slate-400">
                     <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
@@ -1118,7 +1033,7 @@
                 <div class="flex flex-wrap gap-1.5" id="tabKategoriPertanyaan">
                     <button type="button" data-tab="all" onclick="pilihTabPertanyaan('all')"
                         class="tab-pq px-3 py-1.5 rounded-xl text-[12px] font-semibold bg-apple-blue text-white shadow-sm transition-all">
-                        Semua (12)
+                        Semua (13)
                     </button>
                     <button type="button" data-tab="inti" onclick="pilihTabPertanyaan('inti')"
                         class="tab-pq px-3 py-1.5 rounded-xl text-[12px] font-semibold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200/70 transition-all">
@@ -1126,7 +1041,7 @@
                     </button>
                     <button type="button" data-tab="sasaran" onclick="pilihTabPertanyaan('sasaran')"
                         class="tab-pq px-3 py-1.5 rounded-xl text-[12px] font-semibold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200/70 transition-all">
-                        2. Sasaran Jabatan (4)
+                        2. Sasaran Jabatan (5)
                     </button>
                     <button type="button" data-tab="lainnya" onclick="pilihTabPertanyaan('lainnya')"
                         class="tab-pq px-3 py-1.5 rounded-xl text-[12px] font-semibold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200/70 transition-all">
@@ -1218,7 +1133,8 @@
             </button>
         </div>
     </div>
-<!-- JavaScript & Logika Lengkap -->
+
+    <!-- JavaScript & Logika Lengkap -->
     <script>
         // URL Deployment Google Apps Script Aktif
         const scriptURL = 'https://script.google.com/macros/s/AKfycbx8oouETj4s2twa5PX_FIDMFY1Xop8F-Z2TH8Qo0Dpst8ygAduZ3W24uGCy3nbXmkf4LA/exec';
@@ -1512,63 +1428,527 @@
         }
 
         // ==============================================================
-        // 4. PERHITUNGAN SKOR PENILAIAN & PEMETAAN KOMPETENSI INTI
+        // 4. MATRIKS PENILAIAN 1 (KOMPETENSI INTI), 2 (SASARAN JABATAN),
+        //    DAN 3 (PENILAIAN LAINNYA) — MASING-MASING 2 INDIKATOR TURUNAN
         // ==============================================================
-        const NAMA_LEVEL_KOMPETENSI = {
+        const LABEL_SKALA_SERAGAM = {
             0: 'Tidak Teramati',
-            1: 'Basic',
-            2: 'Primary',
-            3: 'Intermediate',
-            4: 'Advance',
-            5: 'Expert'
+            1: 'Kurang',
+            2: 'Cukup',
+            3: 'Baik',
+            4: 'Sangat Baik (4)',
+            5: 'Sangat Baik'
         };
 
-        const INDIKATOR_KOMPETENSI_INTI = [
-            { name: 'skala_strive_excellence', label: 'Strive for Excellence' },
-            { name: 'skala_synergistic_collab', label: 'Synergistic Collaboration' },
-            { name: 'skala_stakeholder_orient', label: 'Stakeholder Orientation' },
-            { name: 'skala_digital_innovation', label: 'Driving Digital Innovation' },
-            { name: 'skala_analytical_planning', label: 'Analytical Problem Solving & Planning' }
+        // Helper ambang batas kelulusan Sub-Penilaian 1 (Staff >= 3.00, lainnya >= 3.50)
+        function getPassThresholdByTarget(target) {
+            return target === 'Staff' ? 3.00 : 3.50;
+        }
+
+        const MATRIKS_KOMPETENSI_INTI = {
+            'Staff': {
+                levelRef: 'Basic (Level 1)',
+                kompetensi: [
+                    {
+                        nama: 'Strive for Excellence',
+                        indikator: [
+                            { name: 'skala_ki_1_1', teks: 'Memahami konsep dasar standar kualitas kerja, prosedur operasional, dan target individu yang ditetapkan.' },
+                            { name: 'skala_ki_1_2', teks: 'Menunjukkan ketelitian dan kemauan menyelesaikan pekerjaan sesuai ketentuan dasar serta memperbaiki kesalahan yang ditemukan.' }
+                        ]
+                    },
+                    {
+                        nama: 'Synergistic Collaboration',
+                        indikator: [
+                            { name: 'skala_ki_2_1', teks: 'Memahami peran dan tanggung jawab diri sendiri dalam mendukung tugas tim sehari-hari.' },
+                            { name: 'skala_ki_2_2', teks: 'Bersikap kooperatif, terbuka menerima arahan, dan bersedia membantu rekan kerja pada lingkup tugas dasar.' }
+                        ]
+                    },
+                    {
+                        nama: 'Stakeholder Orientation',
+                        indikator: [
+                            { name: 'skala_ki_3_1', teks: 'Memahami konsep dasar pelayanan prima dan identifikasi kebutuhan nasabah maupun rekan lintas unit.' },
+                            { name: 'skala_ki_3_2', teks: 'Merespons pertanyaan atau permintaan layanan secara sopan, cepat, dan sesuai standar operasional dasar.' }
+                        ]
+                    },
+                    {
+                        nama: 'Driving Digital Innovation',
+                        indikator: [
+                            { name: 'skala_ki_4_1', teks: 'Memahami fungsi dasar perangkat digital, aplikasi kerja, dan sistem informasi yang digunakan perusahaan.' },
+                            { name: 'skala_ki_4_2', teks: 'Menunjukkan keterbukaan untuk mempelajari tools digital baru guna mempermudah pekerjaan administrasi maupun operasional.' }
+                        ]
+                    },
+                    {
+                        nama: 'Analytical Problem Solving & Planning',
+                        indikator: [
+                            { name: 'skala_ki_5_1', teks: 'Memahami tahapan dasar identifikasi masalah harian dan mengumpulkan informasi faktual yang relevan.' },
+                            { name: 'skala_ki_5_2', teks: 'Mampu menyusun urutan prioritas tugas harian sederhana sesuai tenggat waktu yang ditentukan atasan.' }
+                        ]
+                    }
+                ]
+            },
+            'Officer': {
+                levelRef: 'Primary (Level 2)',
+                kompetensi: [
+                    {
+                        nama: 'Strive for Excellence',
+                        indikator: [
+                            { name: 'skala_ki_1_1', teks: 'Mengimplementasikan standar mutu secara konsisten dalam pelaksanaan tugas rutin guna melampaui target individu.' },
+                            { name: 'skala_ki_1_2', teks: 'Proaktif melakukan pengecekan ulang dan perbaikan metode kerja pribadi agar hasil lebih akurat dan efisien.' }
+                        ]
+                    },
+                    {
+                        nama: 'Synergistic Collaboration',
+                        indikator: [
+                            { name: 'skala_ki_2_1', teks: 'Membangun koordinasi kerja rutin yang efektif dengan rekan satu tim maupun unit terkait untuk kelancaran proses.' },
+                            { name: 'skala_ki_2_2', teks: 'Aktif berbagi informasi dan berkontribusi dalam menyelesaikan hambatan operasional bersama tim.' }
+                        ]
+                    },
+                    {
+                        nama: 'Stakeholder Orientation',
+                        indikator: [
+                            { name: 'skala_ki_3_1', teks: 'Menindaklanjuti kebutuhan dan keluhan stakeholder/nasabah secara tuntas dalam pelaksanaan tugas operasional.' },
+                            { name: 'skala_ki_3_2', teks: 'Menjaga keandalan layanan serta memberikan solusi yang sesuai ketentuan tanpa mengorbankan kepatuhan.' }
+                        ]
+                    },
+                    {
+                        nama: 'Driving Digital Innovation',
+                        indikator: [
+                            { name: 'skala_ki_4_1', teks: 'Mengaplikasikan fitur teknologi dan sistem digital secara optimal untuk mempercepat alur kerja rutin.' },
+                            { name: 'skala_ki_4_2', teks: 'Mengusulkan perbaikan teknis sederhana berbasis digital untuk mengurangi proses manual yang berulang.' }
+                        ]
+                    },
+                    {
+                        nama: 'Analytical Problem Solving & Planning',
+                        indikator: [
+                            { name: 'skala_ki_5_1', teks: 'Menguraikan penyebab permasalahan operasional rutin berdasarkan data kerja dan menyusun langkah penyelesaiannya.' },
+                            { name: 'skala_ki_5_2', teks: 'Menyusun rencana kerja mingguan/bulanan secara terstruktur serta mengantisipasi potensi kendala teknis.' }
+                        ]
+                    }
+                ]
+            },
+            'Manager': {
+                levelRef: 'Intermediate (Level 3)',
+                kompetensi: [
+                    {
+                        nama: 'Strive for Excellence',
+                        indikator: [
+                            { name: 'skala_ki_1_1', teks: 'Menganalisis capaian kinerja tim, mengidentifikasi gap produktivitas, serta menetapkan standar peningkatan mutu unit.' },
+                            { name: 'skala_ki_1_2', teks: 'Melakukan pemantauan (monitoring) berkala terhadap pencapaian target kerja agar tetap on-track di tengah tekanan.' }
+                        ]
+                    },
+                    {
+                        nama: 'Synergistic Collaboration',
+                        indikator: [
+                            { name: 'skala_ki_2_1', teks: 'Menyelaraskan pembagian peran dan alur kerja lintas fungsi untuk mencegah silo serta mempercepat pencapaian target bersama.' },
+                            { name: 'skala_ki_2_2', teks: 'Memfasilitasi penyelesaian perbedaan pendapat di dalam tim secara konstruktif berbasis data dan tujuan organisasi.' }
+                        ]
+                    },
+                    {
+                        nama: 'Stakeholder Orientation',
+                        indikator: [
+                            { name: 'skala_ki_3_1', teks: 'Menganalisis pola kebutuhan dan umpan balik stakeholder untuk meningkatkan kualitas layanan unit kerja.' },
+                            { name: 'skala_ki_3_2', teks: 'Mengelola ekspektasi stakeholder dalam situasi kompleks atau sensitif dengan tetap menjaga kepatuhan regulasi.' }
+                        ]
+                    },
+                    {
+                        nama: 'Driving Digital Innovation',
+                        indikator: [
+                            { name: 'skala_ki_4_1', teks: 'Menganalisis efektivitas proses bisnis saat ini dan mengintegrasikan pemanfaatan otomasi/digitalisasi di lingkup tim.' },
+                            { name: 'skala_ki_4_2', teks: 'Mendorong dan memantau adopsi pemanfaatan data serta perangkat digital oleh anggota tim dalam bekerja.' }
+                        ]
+                    },
+                    {
+                        nama: 'Analytical Problem Solving & Planning',
+                        indikator: [
+                            { name: 'skala_ki_5_1', teks: 'Melakukan analisis akar masalah (root-cause analysis) berbasis data multi-variabel untuk menyelesaikan isu operasional kompleks.' },
+                            { name: 'skala_ki_5_2', teks: 'Menyusun rencana kerja unit beserta skenario mitigasi (contingency plan) dan memantau realisasinya secara sistematis.' }
+                        ]
+                    }
+                ]
+            },
+            'Group Head': {
+                levelRef: 'Advance (Level 4)',
+                kompetensi: [
+                    {
+                        nama: 'Strive for Excellence',
+                        indikator: [
+                            { name: 'skala_ki_1_1', teks: 'Mengevaluasi efektivitas standar kinerja lintas unit dan merumuskan rekomendasi peningkatan daya saing bisnis.' },
+                            { name: 'skala_ki_1_2', teks: 'Membangun budaya akuntabilitas dan perbaikan berkelanjutan (continuous improvement) di seluruh lini yang dipimpin.' }
+                        ]
+                    },
+                    {
+                        nama: 'Synergistic Collaboration',
+                        indikator: [
+                            { name: 'skala_ki_2_1', teks: 'Mengevaluasi hambatan kolaborasi antar-divisi dan memberikan masukan strategis untuk memperkuat sinergi organisasi.' },
+                            { name: 'skala_ki_2_2', teks: 'Membangun aliansi kerja lintas grup untuk menyukseskan inisiatif strategis berskala luas.' }
+                        ]
+                    },
+                    {
+                        nama: 'Stakeholder Orientation',
+                        indikator: [
+                            { name: 'skala_ki_3_1', teks: 'Mengevaluasi tingkat kepuasan dan pengalaman stakeholder secara menyeluruh untuk merumuskan penyempurnaan kebijakan layanan.' },
+                            { name: 'skala_ki_3_2', teks: 'Membangun kemitraan jangka panjang yang saling menguntungkan dengan stakeholder utama internal maupun eksternal.' }
+                        ]
+                    },
+                    {
+                        nama: 'Driving Digital Innovation',
+                        indikator: [
+                            { name: 'skala_ki_4_1', teks: 'Mengevaluasi kesiapan digital unit kerja dan menyusun rekomendasi inisiatif transformasi proses bisnis berbasis teknologi.' },
+                            { name: 'skala_ki_4_2', teks: 'Memberikan masukan strategis berbasis analitik data untuk mendukung pengambilan keputusan bisnis yang adaptif.' }
+                        ]
+                    },
+                    {
+                        nama: 'Analytical Problem Solving & Planning',
+                        indikator: [
+                            { name: 'skala_ki_5_1', teks: 'Mengevaluasi dampak sistemik dari permasalahan lintas fungsi dan merumuskan opsi keputusan strategis beserta risikonya.' },
+                            { name: 'skala_ki_5_2', teks: 'Menyusun peta jalan (roadmap) perencanaan taktis-strategis grup dan mengevaluasi kesesuaiannya dengan arah korporasi.' }
+                        ]
+                    }
+                ]
+            },
+            'Pejabat Eksekutif': {
+                levelRef: 'Expert (Level 5)',
+                kompetensi: [
+                    {
+                        nama: 'Strive for Excellence',
+                        indikator: [
+                            { name: 'skala_ki_1_1', teks: 'Merancang kerangka tata kelola kinerja unggul berskala korporasi untuk menciptakan keunggulan kompetitif berkelanjutan.' },
+                            { name: 'skala_ki_1_2', teks: 'Menjadi role model dalam menetapkan standar integritas, ketangguhan eksekusi, dan pencapaian hasil puncak bagi organisasi.' }
+                        ]
+                    },
+                    {
+                        nama: 'Synergistic Collaboration',
+                        indikator: [
+                            { name: 'skala_ki_2_1', teks: 'Mendesain ekosistem kolaborasi lintas direktorat maupun mitra eksternal strategis guna mengakselerasi visi perusahaan.' },
+                            { name: 'skala_ki_2_2', teks: 'Menjadi panutan dalam menyatukan kepentingan berbagai pemangku kepentingan tingkat tinggi demi tujuan korporasi.' }
+                        ]
+                    },
+                    {
+                        nama: 'Stakeholder Orientation',
+                        indikator: [
+                            { name: 'skala_ki_3_1', teks: 'Merancang arsitektur nilai dan standar pengalaman stakeholder tingkat korporasi yang adaptif terhadap dinamika industri.' },
+                            { name: 'skala_ki_3_2', teks: 'Memimpin diplomasi dan relasi strategis dengan regulator, pemegang saham, serta mitra utama pada level institusional.' }
+                        ]
+                    },
+                    {
+                        nama: 'Driving Digital Innovation',
+                        indikator: [
+                            { name: 'skala_ki_4_1', teks: 'Merancang visi dan arsitektur transformasi digital korporasi untuk menciptakan model bisnis dan layanan masa depan.' },
+                            { name: 'skala_ki_4_2', teks: 'Menjadi role model dalam memimpin perubahan budaya digital dan adopsi teknologi baru di seluruh organisasi.' }
+                        ]
+                    },
+                    {
+                        nama: 'Analytical Problem Solving & Planning',
+                        indikator: [
+                            { name: 'skala_ki_5_1', teks: 'Merancang kerangka pengambilan keputusan strategis pada situasi ketidakpastian tinggi dan krisis berskala institusional.' },
+                            { name: 'skala_ki_5_2', teks: 'Merumuskan rencana jangka panjang korporasi (corporate plan) yang visioner, terukur, dan berketahanan terhadap risiko.' }
+                        ]
+                    }
+                ]
+            }
+        };
+
+        // SUB-PENILAIAN 2: SASARAN JABATAN (5 ASPEK x 2 INDIKATOR TURUNAN)
+        const MATRIKS_SASARAN_JABATAN = [
+            {
+                id: 'org_product',
+                hiddenName: 'skala_org_product',
+                nama: 'Organizational & Product Knowledge',
+                indikator: [
+                    { name: 'skala_sj_1_1', teks: 'Memahami profil institusi, visi-misi, struktur bisnis, serta posisi daya saing bank bjb di industri perbankan.' },
+                    { name: 'skala_sj_1_2', teks: 'Menguasai fitur produk/layanan utama serta keterkaitan peran posisi yang dilamar terhadap target bisnis perusahaan.' }
+                ]
+            },
+            {
+                id: 'risk_regulation',
+                hiddenName: 'skala_risk_regulation',
+                nama: 'Risk & Regulation Awareness',
+                indikator: [
+                    { name: 'skala_sj_2_1', teks: 'Memahami prinsip kepatuhan terhadap SOP, ketentuan perbankan, serta ketelitian dalam meminimalkan risiko operasional/human error.' },
+                    { name: 'skala_sj_2_2', teks: 'Menunjukkan sikap kehati-hatian (prudential) dan ketegasan menjaga integritas prosedur saat menghadapi tekanan target maupun jalan pintas.' }
+                ]
+            },
+            {
+                id: 'communication',
+                hiddenName: 'skala_communication',
+                nama: 'Communication Skill',
+                indikator: [
+                    { name: 'skala_sj_3_1', teks: 'Mampu menyampaikan gagasan, alur penjelasan, dan jawaban secara terstruktur, jelas, serta mudah dipahami.' },
+                    { name: 'skala_sj_3_2', teks: 'Menunjukkan kemampuan menyimak aktif dan menyesuaikan gaya komunikasi secara persuasif sesuai lawan bicara.' }
+                ]
+            },
+            {
+                id: 'tech_savvy',
+                hiddenName: 'skala_tech_savvy',
+                nama: 'Technology Savvy',
+                indikator: [
+                    { name: 'skala_sj_4_1', teks: 'Menguasai aplikasi produktivitas, perangkat digital kerja, dan pengolahan data yang relevan dengan tuntutan pekerjaan modern.' },
+                    { name: 'skala_sj_4_2', teks: 'Cepat beradaptasi terhadap sistem baru, mandiri mengatasi kendala teknis dasar, serta peduli pada keamanan data/informasi.' }
+                ]
+            },
+            {
+                id: 'teknis_jabatan',
+                hiddenName: 'skala_teknis_jabatan',
+                nama: 'Kemampuan Teknis Sasaran Jabatan',
+                indikator: [
+                    { name: 'skala_sj_5_1', teks: 'Menguasai konsep, metodologi kerja, dan keterampilan teknis utama yang dipersyaratkan pada posisi sasaran.' },
+                    { name: 'skala_sj_5_2', teks: 'Mampu mengaplikasikan kompetensi teknis tersebut dalam studi kasus, portofolio, maupun pengalaman kerja/proyek relevan.' }
+                ]
+            }
         ];
 
-        const INDIKATOR_SASARAN_JABATAN = [
-            'skala_org_product',
-            'skala_risk_regulation',
-            'skala_communication',
-            'skala_tech_savvy'
+        // SUB-PENILAIAN 3: PENILAIAN LAINNYA (3 ASPEK x 2 INDIKATOR TURUNAN)
+        const MATRIKS_PENILAIAN_LAINNYA = [
+            {
+                id: 'personality',
+                hiddenName: 'skala_personality',
+                nama: 'Personality',
+                indikator: [
+                    { name: 'skala_pl_1_1', teks: 'Menunjukkan kematangan emosi, keterbukaan terhadap umpan balik/kritik, serta ketahanan diri (resilience) di bawah tekanan.' },
+                    { name: 'skala_pl_1_2', teks: 'Memiliki motivasi kerja yang positif, inisiatif belajar tinggi, dan kemampuan beradaptasi dengan lingkungan maupun aturan baru.' }
+                ]
+            },
+            {
+                id: 'penampilan',
+                hiddenName: 'skala_penampilan',
+                nama: 'Penampilan',
+                indikator: [
+                    { name: 'skala_pl_2_1', teks: 'Berbusana rapi, bersih, dan sesuai standar etika berpakaian profesional (grooming) institusi perbankan.' },
+                    { name: 'skala_pl_2_2', teks: 'Menampilkan postur tubuh tegap, kontak mata baik, ekspresi ramah, dan pembawaan diri yang percaya diri serta sigap.' }
+                ]
+            },
+            {
+                id: 'perilaku_finansial',
+                hiddenName: 'skala_perilaku_finansial',
+                nama: 'Catatan Perilaku & Finansial',
+                indikator: [
+                    { name: 'skala_pl_3_1', teks: 'Menunjukkan pengelolaan keuangan pribadi yang sehat, bertanggung jawab, dan bebas dari riwayat kredit/pinjaman bermasalah.' },
+                    { name: 'skala_pl_3_2', teks: 'Memiliki rekam jejak perilaku yang jujur, disiplin, dan menjunjung tinggi nilai integritas serta kepercayaan publik.' }
+                ]
+            }
         ];
 
-        const INDIKATOR_PENILAIAN_LAINNYA = [
-            'skala_personality',
-            'skala_penampilan',
-            'skala_perilaku_finansial'
-        ];
+        function createScorePillHTML(radioName, requiredAttr = true) {
+            const req = requiredAttr ? 'required' : '';
+            let optionsHtml = '';
+            for (let v = 0; v <= 5; v++) {
+                optionsHtml += `<label><input type="radio" name="${radioName}" value="${v}" ${v === 0 ? req : ''} class="sr-only"><span>${v}</span></label>`;
+            }
+            return `
+                <div class="score-pill-group self-start sm:self-auto shrink-0">
+                    <div class="score-pill-thumb"></div>
+                    ${optionsHtml}
+                </div>
+            `;
+        }
 
-        document.querySelectorAll('input[type="radio"]').forEach(radio => {
-            radio.addEventListener('change', hitungSkor);
+        function updateScorePillUI(radioEl) {
+            const group = radioEl.closest('.score-pill-group');
+            if (!group) return;
+            const thumb = group.querySelector('.score-pill-thumb');
+            const val = parseInt(radioEl.value, 10);
+            if (isNaN(val) || !thumb) return;
+
+            group.classList.add('has-selection');
+            if (val === 0) {
+                group.classList.add('is-zero');
+            } else {
+                group.classList.remove('is-zero');
+            }
+            thumb.style.transform = `translateX(${val * 2}rem)`;
+        }
+
+        function resetAllScorePills() {
+            document.querySelectorAll('.score-pill-group').forEach(group => {
+                group.classList.remove('has-selection', 'is-zero');
+                const thumb = group.querySelector('.score-pill-thumb');
+                if (thumb) thumb.style.transform = 'translateX(0rem)';
+            });
+        }
+
+        // Render Sub-Penilaian 1 (Kompetensi Inti - Dinamis per Target Jabatan + Total Skor per Kompetensi)
+        function renderIndikatorKompetensiInti() {
+            const target = document.getElementById('target_kualifikasi_jabatan').value;
+            const container = document.getElementById('container_kompetensi_inti_dinamis');
+
+            if (!target || !MATRIKS_KOMPETENSI_INTI[target]) {
+                container.innerHTML = `
+                    <div class="rounded-2xl border border-dashed border-slate-300/90 bg-white/35 p-6 text-center">
+                        <p class="text-[13px] font-semibold text-slate-700">Pilih Target Kualifikasi Jabatan di atas terlebih dahulu</p>
+                        <p class="text-[11px] text-slate-500 mt-1">10 indikator turunan akan otomatis menyesuaikan standar perilaku level jabatan yang dipilih.</p>
+                    </div>`;
+                hitungSkor();
+                return;
+            }
+
+            const dataLevel = MATRIKS_KOMPETENSI_INTI[target];
+            container.innerHTML = dataLevel.kompetensi.map((comp, idx) => `
+                <div class="bg-white/45 backdrop-blur-md rounded-2xl border border-white/75 overflow-hidden shadow-sm">
+                    <div class="px-4 py-2.5 bg-indigo-500/[0.07] border-b border-white/70 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="w-5 h-5 rounded-md bg-indigo-600 text-white text-[11px] font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
+                            <span class="text-[13px] font-bold text-slate-900">${comp.nama}</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="hidden sm:inline text-[10px] font-semibold text-indigo-700 bg-white/80 border border-indigo-200/70 px-2 py-0.5 rounded-full">
+                                ${target}
+                            </span>
+                            <span id="badge_ki_comp_total_${idx}" class="text-[11px] font-mono font-bold text-indigo-700 bg-white/90 border border-indigo-200/80 px-2.5 py-0.5 rounded-full shadow-2xs">
+                                Total: 0/10 (0.00)
+                            </span>
+                        </div>
+                    </div>
+                    <div class="divide-y divide-white/60">
+                        ${comp.indikator.map((ind, subIdx) => `
+                            <div class="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-white/35 transition-colors">
+                                <div class="flex items-start gap-2.5 pr-1">
+                                    <span class="text-[11px] font-mono font-bold text-indigo-600 bg-indigo-500/10 px-1.5 py-0.5 rounded mt-0.5 shrink-0">${idx + 1}.${subIdx + 1}</span>
+                                    <p class="text-[13px] text-slate-700 leading-snug">${ind.teks}</p>
+                                </div>
+                                ${createScorePillHTML(ind.name, true)}
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+
+            hitungSkor();
+        }
+
+        // Render Sub-Penilaian 2 (Sasaran Jabatan - 5 Aspek x 2 Indikator Turunan)
+        function renderIndikatorSasaranJabatan() {
+            const container = document.getElementById('container_sasaran_jabatan');
+            if (!container) return;
+
+            container.innerHTML = MATRIKS_SASARAN_JABATAN.map((aspek, idx) => `
+                <div class="bg-white/45 backdrop-blur-md rounded-2xl border border-white/75 overflow-hidden shadow-sm">
+                    <div class="px-4 py-2.5 bg-apple-blue/[0.07] border-b border-white/70 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="w-5 h-5 rounded-md bg-apple-blue text-white text-[11px] font-bold flex items-center justify-center shrink-0">2.${idx + 1}</span>
+                            <span class="text-[13px] font-bold text-slate-900">${aspek.nama}</span>
+                        </div>
+                        <span id="badge_sj_comp_total_${idx}" class="text-[11px] font-mono font-bold text-apple-blue bg-white/90 border border-blue-200/80 px-2.5 py-0.5 rounded-full">
+                            Total: 0/10 (0.00)
+                        </span>
+                    </div>
+                    <div class="divide-y divide-white/60">
+                        ${aspek.indikator.map((ind, subIdx) => `
+                            <div class="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-white/35 transition-colors">
+                                <div class="flex items-start gap-2.5 pr-1">
+                                    <span class="text-[11px] font-mono font-bold text-apple-blue bg-apple-blue/10 px-1.5 py-0.5 rounded mt-0.5 shrink-0">${idx + 1}.${subIdx + 1}</span>
+                                    <p class="text-[13px] text-slate-700 leading-snug">${ind.teks}</p>
+                                </div>
+                                ${createScorePillHTML(ind.name, true)}
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Render Sub-Penilaian 3 (Penilaian Lainnya - 3 Aspek x 2 Indikator Turunan)
+        function renderIndikatorPenilaianLainnya() {
+            const container = document.getElementById('container_penilaian_lainnya');
+            if (!container) return;
+
+            container.innerHTML = MATRIKS_PENILAIAN_LAINNYA.map((aspek, idx) => `
+                <div class="bg-white/45 backdrop-blur-md rounded-2xl border border-white/75 overflow-hidden shadow-sm">
+                    <div class="px-4 py-2.5 bg-emerald-500/[0.07] border-b border-white/70 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="w-5 h-5 rounded-md bg-emerald-600 text-white text-[11px] font-bold flex items-center justify-center shrink-0">3.${idx + 1}</span>
+                            <span class="text-[13px] font-bold text-slate-900">${aspek.nama}</span>
+                        </div>
+                        <span id="badge_pl_comp_total_${idx}" class="text-[11px] font-mono font-bold text-emerald-700 bg-white/90 border border-emerald-200/80 px-2.5 py-0.5 rounded-full">
+                            Total: 0/10 (0.00)
+                        </span>
+                    </div>
+                    <div class="divide-y divide-white/60">
+                        ${aspek.indikator.map((ind, subIdx) => `
+                            <div class="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-white/35 transition-colors">
+                                <div class="flex items-start gap-2.5 pr-1">
+                                    <span class="text-[11px] font-mono font-bold text-emerald-700 bg-emerald-500/10 px-1.5 py-0.5 rounded mt-0.5 shrink-0">${idx + 1}.${subIdx + 1}</span>
+                                    <p class="text-[13px] text-slate-700 leading-snug">${ind.teks}</p>
+                                </div>
+                                ${createScorePillHTML(ind.name, true)}
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        document.addEventListener('change', (e) => {
+            if (e.target && e.target.matches('.score-pill-group input[type="radio"]')) {
+                updateScorePillUI(e.target);
+                hitungSkor();
+            }
         });
 
         function hitungSkor() {
-            // 1. Pemetaan Level Kompetensi Inti (Modus / Pembulatan Rata-rata)
+            const targetJabatan = document.getElementById('target_kualifikasi_jabatan').value;
+            const passThreshold = getPassThresholdByTarget(targetJabatan);
+            const thresholdStr = passThreshold.toFixed(2);
+
+            // Update label dinamis Sub-Penilaian 1 (Kompetensi Inti)
+            const headerThresholdEl = document.getElementById('ki_header_threshold');
+            const labelRingkasanKiEl = document.getElementById('label_ringkasan_ki');
+            if (targetJabatan) {
+                headerThresholdEl.textContent = `Evaluasi Kompetensi Inti (${targetJabatan})`;
+                labelRingkasanKiEl.textContent = `Status Kualifikasi Kompetensi Inti (${targetJabatan})`;
+            } else {
+                headerThresholdEl.textContent = 'Evaluasi Kompetensi Inti';
+                labelRingkasanKiEl.textContent = 'Status Kualifikasi Kompetensi Inti';
+            }
+
+            // 1. Hitung Kompetensi Inti (5 Kompetensi x 2 Indikator = 10 Indikator)
             let terisiKi = 0;
             let totalKi = 0;
-            const freq = { 0: 0, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
-            const detailList = [];
+            const detailListKi = [];
 
-            INDIKATOR_KOMPETENSI_INTI.forEach(item => {
-                const checked = document.querySelector(`input[name="${item.name}"]:checked`);
-                if (checked) {
-                    const val = parseInt(checked.value, 10);
-                    terisiKi++;
-                    totalKi += val;
-                    freq[val] = (freq[val] || 0) + 1;
-                    detailList.push(`${item.label}: ${val} (${NAMA_LEVEL_KOMPETENSI[val]})`);
-                }
-            });
+            if (targetJabatan && MATRIKS_KOMPETENSI_INTI[targetJabatan]) {
+                MATRIKS_KOMPETENSI_INTI[targetJabatan].kompetensi.forEach((comp, cIdx) => {
+                    let compSum = 0;
+                    let compCount = 0;
 
-            document.getElementById('badge_sub1_count').textContent = `${terisiKi}/5`;
-            document.getElementById('ki_dominan_tag').textContent = `Terisi ${terisiKi} dari 5 indikator`;
-            document.getElementById('detail_kompetensi_inti').value = detailList.join(' | ');
+                    comp.indikator.forEach((ind, iIdx) => {
+                        const checked = document.querySelector(`input[name="${ind.name}"]:checked`);
+                        if (checked) {
+                            const val = parseInt(checked.value, 10);
+                            terisiKi++;
+                            totalKi += val;
+                            compSum += val;
+                            compCount++;
+                            detailListKi.push(`${comp.nama} [${cIdx + 1}.${iIdx + 1}]: ${val}`);
+                        }
+                    });
+
+                    // Update badge total skor per masing-masing kompetensi inti
+                    const compBadge = document.getElementById(`badge_ki_comp_total_${cIdx}`);
+                    if (compBadge) {
+                        const compAvg = compCount > 0 ? (compSum / comp.indikator.length) : 0;
+                        compBadge.textContent = `Total: ${compSum}/10 (${compAvg.toFixed(2)})`;
+                        if (compCount === comp.indikator.length) {
+                            if (compAvg >= passThreshold) {
+                                compBadge.className = 'text-[11px] font-mono font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full';
+                            } else {
+                                compBadge.className = 'text-[11px] font-mono font-bold text-rose-700 bg-rose-50 border border-rose-200 px-2.5 py-0.5 rounded-full';
+                            }
+                        } else {
+                            compBadge.className = 'text-[11px] font-mono font-bold text-indigo-700 bg-white/90 border border-indigo-200/80 px-2.5 py-0.5 rounded-full';
+                        }
+                    }
+                });
+            }
+
+            const avgKi = terisiKi > 0 ? (totalKi / 10) : 0;
+            document.getElementById('badge_sub1_total').textContent = `Total: ${totalKi}/50`;
+            document.getElementById('badge_sub1_avg').textContent = `Rata-rata: ${avgKi.toFixed(2)}`;
+            document.getElementById('badge_sub1_count').textContent = `${terisiKi}/10`;
+            document.getElementById('ki_dominan_tag').textContent = `Total ${totalKi}/50 · Terisi ${terisiKi}/10`;
+            document.getElementById('skor_kompetensi_inti').value = avgKi.toFixed(2);
+            document.getElementById('detail_kompetensi_inti').value = targetJabatan
+                ? `Target: ${targetJabatan} | Total: ${totalKi}/50 | Rata-rata: ${avgKi.toFixed(2)} | ${detailListKi.join(' ; ')}`
+                : '';
 
             const kiCard = document.getElementById('kompetensi_inti_result_card');
             const kiIcon = document.getElementById('ki_badge_icon');
@@ -1577,79 +1957,135 @@
             const hiddenKi = document.getElementById('kualifikasi_kompetensi_inti');
             const ringkasanKiInput = document.getElementById('ringkasan_kompetensi_inti');
 
-            if (terisiKi === 5) {
-                let maxFreq = 0;
-                let modusCandidates = [];
-                for (let lvl = 0; lvl <= 5; lvl++) {
-                    if (freq[lvl] > maxFreq) {
-                        maxFreq = freq[lvl];
-                        modusCandidates = [lvl];
-                    } else if (freq[lvl] === maxFreq && maxFreq > 0) {
-                        modusCandidates.push(lvl);
-                    }
+            if (targetJabatan && terisiKi === 10) {
+                const memenuhiKi = avgKi >= passThreshold;
+                if (memenuhiKi) {
+                    const statusText = `PASS ${targetJabatan.toUpperCase()} (Skor ${avgKi.toFixed(2)})`;
+                    kiCard.className = 'rounded-2xl border border-emerald-300/80 bg-emerald-50/85 p-4 transition-all duration-300 shadow-sm';
+                    kiIcon.className = 'w-6 h-6 shrink-0 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[12px] font-bold';
+                    kiIcon.textContent = '✓';
+                    kiLabel.className = 'text-[15px] font-bold text-emerald-900 pl-8';
+                    kiLabel.textContent = statusText;
+                    kiDesc.className = 'text-[12px] text-emerald-700 pl-8 mt-0.5';
+                    kiDesc.textContent = `Total skor ${totalKi}/50 (rata-rata ${avgKi.toFixed(2)}) memenuhi standar kualifikasi level ${targetJabatan}.`;
+
+                    hiddenKi.value = statusText;
+                    ringkasanKiInput.value = statusText;
+                    ringkasanKiInput.className = 'w-full px-4 py-3.5 rounded-2xl border border-emerald-300 bg-emerald-50/80 text-emerald-700 font-bold cursor-not-allowed outline-none text-center text-[15px] shadow-sm';
+                } else {
+                    const statusText = `TIDAK PASS ${targetJabatan.toUpperCase()} (Skor ${avgKi.toFixed(2)})`;
+                    kiCard.className = 'rounded-2xl border border-rose-300/80 bg-rose-50/85 p-4 transition-all duration-300 shadow-sm';
+                    kiIcon.className = 'w-6 h-6 shrink-0 rounded-full bg-rose-600 text-white flex items-center justify-center text-[12px] font-bold';
+                    kiIcon.textContent = '!';
+                    kiLabel.className = 'text-[15px] font-bold text-rose-900 pl-8';
+                    kiLabel.textContent = statusText;
+                    kiDesc.className = 'text-[12px] text-rose-700 pl-8 mt-0.5';
+                    kiDesc.textContent = `Total skor ${totalKi}/50 (rata-rata ${avgKi.toFixed(2)}) belum mencapai standar kualifikasi level ${targetJabatan}.`;
+
+                    hiddenKi.value = statusText;
+                    ringkasanKiInput.value = statusText;
+                    ringkasanKiInput.className = 'w-full px-4 py-3.5 rounded-2xl border border-rose-300 bg-rose-50/80 text-rose-700 font-bold cursor-not-allowed outline-none text-center text-[15px] shadow-sm';
                 }
-                const avgKi = totalKi / 5;
-                const levelFinal = modusCandidates.length === 1 ? modusCandidates[0] : Math.round(avgKi);
-
-                const petaJabatan = {
-                    0: { title: 'Belum Memenuhi Kualifikasi (Tidak Teramati)', desc: 'Indikator perilaku belum teramati secara memadai selama sesi wawancara.' },
-                    1: { title: 'Kualifikasi Level Staff / Pelaksana (Basic)', desc: `Dominan Level 1 (Basic) · Rata-rata skor ${avgKi.toFixed(2)}/5.00.` },
-                    2: { title: 'Kualifikasi Level Officer / Senior Staff (Primary)', desc: `Dominan Level 2 (Primary) · Rata-rata skor ${avgKi.toFixed(2)}/5.00.` },
-                    3: { title: 'Kualifikasi Level Manager / Supervisor (Intermediate)', desc: `Dominan Level 3 (Intermediate) · Rata-rata skor ${avgKi.toFixed(2)}/5.00.` },
-                    4: { title: 'Kualifikasi Level Group Head / AVP (Advance)', desc: `Dominan Level 4 (Advance) · Rata-rata skor ${avgKi.toFixed(2)}/5.00.` },
-                    5: { title: 'Kualifikasi Level Pejabat Eksekutif / VP+ (Expert)', desc: `Dominan Level 5 (Expert) · Rata-rata skor ${avgKi.toFixed(2)}/5.00.` }
-                };
-
-                const hasilKi = petaJabatan[levelFinal];
-                kiCard.className = 'rounded-2xl border border-indigo-300/80 bg-indigo-50/80 p-4 transition-all duration-300 shadow-sm';
-                kiIcon.className = 'w-6 h-6 shrink-0 rounded-full bg-indigo-600 text-white flex items-center justify-center text-[12px] font-bold';
-                kiLabel.className = 'text-[16px] font-bold text-indigo-900 pl-8';
-                kiLabel.textContent = hasilKi.title;
-                kiDesc.className = 'text-[12px] text-indigo-700 pl-8 mt-0.5';
-                kiDesc.textContent = hasilKi.desc;
-
-                hiddenKi.value = hasilKi.title;
-                ringkasanKiInput.value = hasilKi.title;
             } else {
                 kiCard.className = 'rounded-2xl border border-white/80 bg-white/55 backdrop-blur-md p-4 transition-all duration-300 shadow-sm';
                 kiIcon.className = 'w-6 h-6 shrink-0 rounded-full bg-slate-500/15 text-slate-600 flex items-center justify-center text-[12px] font-bold';
-                kiLabel.className = 'text-[16px] font-bold text-slate-700 pl-8';
-                kiLabel.textContent = 'Lengkapi seluruh 5 indikator Kompetensi Inti di atas';
+                kiIcon.textContent = '★';
+                kiLabel.className = 'text-[15px] font-bold text-slate-700 pl-8';
+                kiLabel.textContent = targetJabatan
+                    ? `Lengkapi 10 indikator Kompetensi Inti level ${targetJabatan} (${terisiKi}/10 terisi)`
+                    : 'Pilih target jabatan & lengkapi 10 indikator Kompetensi Inti';
                 kiDesc.className = 'text-[12px] text-slate-500 pl-8 mt-0.5';
-                kiDesc.textContent = 'Sistem akan otomatis menentukan kualifikasi level kandidat (Staff, Officer, Manager, Group Head, atau Pejabat Eksekutif).';
+                kiDesc.textContent = 'Lengkapi seluruh indikator perilaku sesuai level jabatan untuk melihat status kelayakan.';
                 hiddenKi.value = '';
                 ringkasanKiInput.value = '';
+                ringkasanKiInput.className = 'w-full px-4 py-3.5 rounded-2xl border border-white/40 bg-white/30 backdrop-blur-lg text-indigo-700 font-bold cursor-not-allowed outline-none text-center text-[15px] shadow-sm';
             }
 
-            // 2. Hitung Sub-Penilaian 2 (Bobot 70%)
-            let sumSub2 = 0;
+            // 2. Hitung Sub-Penilaian 2: Sasaran Jabatan (5 Aspek x 2 Indikator Turunan = 10 Indikator, Bobot 70%)
+            let totalSub2 = 0;
             let countSub2 = 0;
-            INDIKATOR_SASARAN_JABATAN.forEach(name => {
-                const checked = document.querySelector(`input[name="${name}"]:checked`);
-                if (checked) {
-                    sumSub2 += parseFloat(checked.value);
-                    countSub2++;
+            const detailListSj = [];
+
+            MATRIKS_SASARAN_JABATAN.forEach((aspek, aIdx) => {
+                let aspekSum = 0;
+                let aspekCount = 0;
+
+                aspek.indikator.forEach((ind, iIdx) => {
+                    const checked = document.querySelector(`input[name="${ind.name}"]:checked`);
+                    if (checked) {
+                        const val = parseInt(checked.value, 10);
+                        totalSub2 += val;
+                        countSub2++;
+                        aspekSum += val;
+                        aspekCount++;
+                        detailListSj.push(`${aspek.nama} [2.${aIdx + 1}.${iIdx + 1}]: ${val}`);
+                    }
+                });
+
+                const aspekAvg = aspekCount > 0 ? (aspekSum / aspek.indikator.length) : 0;
+                const hiddenAspekEl = document.getElementById(aspek.hiddenName);
+                if (hiddenAspekEl) hiddenAspekEl.value = aspekAvg.toFixed(2);
+
+                const badgeAspek = document.getElementById(`badge_sj_comp_total_${aIdx}`);
+                if (badgeAspek) {
+                    badgeAspek.textContent = `Total: ${aspekSum}/10 (${aspekAvg.toFixed(2)})`;
                 }
             });
-            const avgSub2 = countSub2 > 0 ? (sumSub2 / INDIKATOR_SASARAN_JABATAN.length) : 0;
-            document.getElementById('badge_sub2').textContent = avgSub2.toFixed(2);
+
+            const totalIndikatorSub2 = MATRIKS_SASARAN_JABATAN.length * 2; // 10 indikator
+            const avgSub2 = countSub2 > 0 ? (totalSub2 / totalIndikatorSub2) : 0;
+            document.getElementById('badge_sub2_total').textContent = `Total: ${totalSub2}/50`;
+            document.getElementById('badge_sub2').textContent = `Rata-rata: ${avgSub2.toFixed(2)}`;
             document.getElementById('skor_sasaran_jabatan').value = avgSub2.toFixed(2);
+            document.getElementById('detail_sasaran_jabatan').value = countSub2 > 0
+                ? `Total: ${totalSub2}/50 | Rata-rata: ${avgSub2.toFixed(2)} | ${detailListSj.join(' ; ')}`
+                : '';
 
-            // 3. Hitung Sub-Penilaian 3 (Bobot 30%)
-            let sumSub3 = 0;
+            // 3. Hitung Sub-Penilaian 3: Penilaian Lainnya (3 Aspek x 2 Indikator Turunan = 6 Indikator, Bobot 30%)
+            let totalSub3 = 0;
             let countSub3 = 0;
-            INDIKATOR_PENILAIAN_LAINNYA.forEach(name => {
-                const checked = document.querySelector(`input[name="${name}"]:checked`);
-                if (checked) {
-                    sumSub3 += parseFloat(checked.value);
-                    countSub3++;
+            const detailListPl = [];
+
+            MATRIKS_PENILAIAN_LAINNYA.forEach((aspek, aIdx) => {
+                let aspekSum = 0;
+                let aspekCount = 0;
+
+                aspek.indikator.forEach((ind, iIdx) => {
+                    const checked = document.querySelector(`input[name="${ind.name}"]:checked`);
+                    if (checked) {
+                        const val = parseInt(checked.value, 10);
+                        totalSub3 += val;
+                        countSub3++;
+                        aspekSum += val;
+                        aspekCount++;
+                        detailListPl.push(`${aspek.nama} [3.${aIdx + 1}.${iIdx + 1}]: ${val}`);
+                    }
+                });
+
+                const aspekAvg = aspekCount > 0 ? (aspekSum / aspek.indikator.length) : 0;
+                const hiddenAspekEl = document.getElementById(aspek.hiddenName);
+                if (hiddenAspekEl) hiddenAspekEl.value = aspekAvg.toFixed(2);
+
+                const badgeAspek = document.getElementById(`badge_pl_comp_total_${aIdx}`);
+                if (badgeAspek) {
+                    badgeAspek.textContent = `Total: ${aspekSum}/10 (${aspekAvg.toFixed(2)})`;
                 }
             });
-            const avgSub3 = countSub3 > 0 ? (sumSub3 / INDIKATOR_PENILAIAN_LAINNYA.length) : 0;
-            document.getElementById('badge_sub3').textContent = avgSub3.toFixed(2);
-            document.getElementById('skor_penilaian_lainnya').value = avgSub3.toFixed(2);
 
-            // 4. Skor Terbobot Akhir (Skala 0.00 - 5.00)
+            const totalIndikatorSub3 = MATRIKS_PENILAIAN_LAINNYA.length * 2; // 6 indikator
+            const avgSub3 = countSub3 > 0 ? (totalSub3 / totalIndikatorSub3) : 0;
+            document.getElementById('badge_sub3_total').textContent = `Total: ${totalSub3}/30`;
+            document.getElementById('badge_sub3').textContent = `Rata-rata: ${avgSub3.toFixed(2)}`;
+            document.getElementById('skor_penilaian_lainnya').value = avgSub3.toFixed(2);
+            document.getElementById('detail_penilaian_lainnya').value = countSub3 > 0
+                ? `Total: ${totalSub3}/30 | Rata-rata: ${avgSub3.toFixed(2)} | ${detailListPl.join(' ; ')}`
+                : '';
+
+            // 4. Skor Terbobot Akhir Penilaian 2 (70%) + Penilaian 3 (30%) pada Skala 0.00 - 5.00
+            //    Tanpa kategorisasi level jabatan — dibagi ke dalam 3 output rekomendasi:
+            //    - Tidak Disarankan (< 2.50)
+            //    - Dipertimbangkan (2.50 - 3.49)
+            //    - Disarankan (>= 3.50)
             const skorTerbobot = (avgSub2 * 0.70) + (avgSub3 * 0.30);
             document.getElementById('skor_akhir').value = skorTerbobot.toFixed(2);
 
@@ -1658,13 +2094,13 @@
                 hasilAkhirInput.value = '';
                 hasilAkhirInput.className = 'w-full px-4 py-4 rounded-2xl border border-white/40 bg-white/30 backdrop-blur-lg text-apple-blue font-bold cursor-not-allowed outline-none text-center text-[16px] shadow-sm';
             } else if (skorTerbobot >= 3.50) {
-                hasilAkhirInput.value = 'DIREKOMENDASIKAN (Sangat Baik)';
+                hasilAkhirInput.value = 'DISARANKAN';
                 hasilAkhirInput.className = 'w-full px-4 py-4 rounded-2xl border border-emerald-300 bg-emerald-50/80 text-emerald-700 font-bold cursor-not-allowed outline-none text-center text-[16px] shadow-sm';
             } else if (skorTerbobot >= 2.50) {
-                hasilAkhirInput.value = 'DIPERTIMBANGKAN (Memenuhi Standar)';
-                hasilAkhirInput.className = 'w-full px-4 py-4 rounded-2xl border border-blue-300 bg-blue-50/80 text-apple-blue font-bold cursor-not-allowed outline-none text-center text-[16px] shadow-sm';
+                hasilAkhirInput.value = 'DIPERTIMBANGKAN';
+                hasilAkhirInput.className = 'w-full px-4 py-4 rounded-2xl border border-amber-300 bg-amber-50/80 text-amber-700 font-bold cursor-not-allowed outline-none text-center text-[16px] shadow-sm';
             } else {
-                hasilAkhirInput.value = 'TIDAK DIREKOMENDASIKAN (Di Bawah Standar)';
+                hasilAkhirInput.value = 'TIDAK DISARANKAN';
                 hasilAkhirInput.className = 'w-full px-4 py-4 rounded-2xl border border-rose-300 bg-rose-50/80 text-rose-700 font-bold cursor-not-allowed outline-none text-center text-[16px] shadow-sm';
             }
         }
@@ -2575,6 +3011,8 @@
             muatDataProgram();
             muatDataPendidikan();
             loadSavedTtd();
+            renderIndikatorSasaranJabatan();
+            renderIndikatorPenilaianLainnya();
             hitungSkor();
         });
 
@@ -2659,6 +3097,10 @@
                     document.getElementById('modalSukses').style.display = 'flex';
 
                     form.reset();
+                    resetAllScorePills();
+                    renderIndikatorKompetensiInti();
+                    renderIndikatorSasaranJabatan();
+                    renderIndikatorPenilaianLainnya();
                     updateNikCounter();
                     hapusFotoKandidat();
                     hapusFotoKtp();
